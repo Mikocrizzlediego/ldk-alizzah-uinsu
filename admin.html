@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Admin CRUD • UKM LDK Al-Izzah UINSU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --sage: #52AEA3;
+      --sage-dark: #2E7D73;
+      --teal-deep: #18423D;
+      --mint: #AEDDCB;
+      --mint-soft: #E5F5EE;
+      --ivory: #F7F8F3;
+      --lime: #AADF87;
+      --lime-soft: #EEF9E5;
+      --ink: #1B5E20;
+      --text-main: #183632;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background: linear-gradient(135deg, #E5F5EE 0%, #F7F8F3 55%, #E8F6EE 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, h4 { font-family: "Space Grotesk", sans-serif; }
+
+    .admin-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--mint);
+      border-radius: 22px;
+      box-shadow: 0 14px 34px -10px rgba(46, 125, 115, 0.14);
+    }
+
+    .soft-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: var(--mint-soft);
+      border: 1px solid rgba(82, 174, 163, 0.4);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+
+    .btn-sage {
+      background: var(--sage);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+    .btn-sage:hover { background: var(--sage-dark); color: #FFFFFF; }
+
+    .btn-mint-soft {
+      background: var(--mint-soft);
+      color: var(--text-main);
+      border: 1px solid var(--mint);
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+    .btn-mint-soft.active {
+      background: var(--sage);
+      color: #FFFFFF;
+      border-color: var(--sage);
+    }
+
+    .form-control, .form-select {
+      border-radius: 13px;
+      border: 1.5px solid var(--mint);
+      background: var(--ivory);
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .form-control:focus, .form-select:focus {
+      border-color: var(--sage);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(82, 174, 163, 0.16);
+    }
+
+    .preview-flyer-box {
+      width: 100%;
+      max-width: 240px;
+      aspect-ratio: 4 / 5;
+      margin: 0 auto;
+      border-radius: 16px;
+      border: 1.5px dashed var(--sage);
+      background: var(--ivory);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .preview-flyer-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .table-thumb-ig {
+      width: 56px;
+      height: 70px;
+      object-fit: contain;
+      background: var(--ivory);
+      border-radius: 10px;
+      border: 1px solid var(--mint);
+    }
+
+    .pengurus-foto-mini {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      object-fit: cover;
+      object-position: top center;
+      border: 1.5px solid var(--sage);
+      background: var(--mint-soft);
+    }
+
+    .pin-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(24, 66, 61, 0.88);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Gate Masuk Admin (Firebase Auth + PIN SHA-256) -->
+  <div id="pinGate" class="pin-gate">
+    <div class="admin-card p-4 p-md-5 text-center" style="max-width: 430px; width: 100%;">
+      <img src="LDK.jpg" alt="Logo LDK Al-Izzah" class="mb-3" style="height: 68px; width: auto; border-radius: 10px;" />
+      <h2 class="h4 fw-bold mb-1">Panel Admin LDK Al-Izzah</h2>
+      <p class="small text-secondary mb-3">Masuk memakai akun Firebase Auth atau PIN akses admin</p>
+
+      <div class="d-flex justify-content-center gap-2 mb-3">
+        <button type="button" class="btn btn-mint-soft btn-sm active" id="authModeBtnEmail">
+          <i class="bi bi-envelope-lock me-1"></i> Akun Firebase
+        </button>
+        <button type="button" class="btn btn-mint-soft btn-sm" id="authModeBtnPin">
+          <i class="bi bi-shield-lock me-1"></i> PIN Admin
+        </button>
+      </div>
+
+      <!-- Form Login Email & Password Firebase Auth -->
+      <form id="firebaseAuthForm">
+        <div class="mb-2 text-start">
+          <label for="authEmailInput" class="form-label small fw-bold mb-1">Email Admin</label>
+          <input type="email" id="authEmailInput" class="form-control" placeholder="admin@ldkalizzah.ac.id" autocomplete="username" required />
+        </div>
+        <div class="mb-3 text-start">
+          <label for="authPasswordInput" class="form-label small fw-bold mb-1">Password</label>
+          <input type="password" id="authPasswordInput" class="form-control" placeholder="Masukkan password akun" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="btn btn-sage w-100" id="firebaseLoginSubmitBtn">
+          <i class="bi bi-box-arrow-in-right me-1"></i> Masuk dengan Firebase Auth
+        </button>
+      </form>
+
+      <!-- Form Login PIN SHA-256 -->
+      <form id="pinForm" class="d-none">
+        <input type="password" id="pinInput" class="form-control text-center mb-3" placeholder="Masukkan PIN akses admin" autocomplete="off" required />
+        <button type="submit" class="btn btn-sage w-100">Masuk dengan PIN</button>
+      </form>
+
+      <div id="pinError" class="text-danger small fw-bold mt-2 d-none">Kredensial salah, silakan coba lagi.</div>
+
+      <a href="index.html" class="d-inline-block mt-3 small fw-bold text-decoration-none" style="color: var(--sage-dark);">
+        <i class="bi bi-arrow-left"></i> Kembali ke Halaman Utama
+      </a>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="py-3 border-bottom bg-white" style="border-color: var(--mint) !important;">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div class="d-flex align-items-center gap-2">
+        <img src="LDK.jpg" alt="Logo LDK" style="height: 40px; width: auto; border-radius: 8px;" />
+        <div>
+          <div class="fw-bold lh-1">Dashboard CRUD Kepengurusan, Konten &amp; Kader</div>
+          <small class="text-secondary fw-semibold" id="adminSessionStatus">UKM LDK Al-Izzah UIN Sumatera Utara</small>
+        </div>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <a href="index.html" class="btn btn-mint-soft btn-sm"><i class="bi bi-globe me-1"></i> Lihat Halaman Utama</a>
+        <button type="button" id="logoutPinBtn" class="btn btn-outline-danger btn-sm rounded-pill fw-bold px-3">Kunci</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container py-4">
+    <div class="alert rounded-4 border py-2 px-3 mb-4 small fw-semibold d-none" id="globalAdminAlert" style="background: var(--lime-soft); border-color: var(--sage) !important; color: var(--ink);"></div>
+
+    <div class="d-flex flex-wrap gap-2 mb-4">
+      <button type="button" class="btn btn-mint-soft active" id="tabBtnPengurus">
+        <i class="bi bi-diagram-3-fill me-1"></i> Upload Kepengurusan Baru
+      </button>
+      <button type="button" class="btn btn-mint-soft" id="tabBtnAgenda">
+        <i class="bi bi-newspaper me-1"></i> Manajemen Kegiatan, Artikel &amp; Berita
+      </button>
+      <button type="button" class="btn btn-mint-soft" id="tabBtnKader">
+        <i class="bi bi-people-fill me-1"></i> Manajemen Daftar Peserta
+      </button>
+    </div>
+
+    <!-- =========================================================
+         PANEL 0: UPLOAD & KELOLA KEPENGURUSAN BARU
+    ========================================================= -->
+    <div id="panelPengurus" class="row g-4">
+      <div class="col-lg-5">
+        <div class="admin-card p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="soft-badge" id="pengurusFormBadge"><i class="bi bi-person-plus-fill"></i> Tambah / Edit Pengurus</span>
+            <button type="button" id="resetPengurusBtn" class="btn btn-sm btn-link text-decoration-none fw-bold d-none" style="color: var(--sage-dark);">
+              Batal Edit
+            </button>
+          </div>
+
+          <form id="pengurusForm">
+            <input type="hidden" id="editPengurusId" value="" />
+
+            <div class="mb-3">
+              <label for="pPeriode" class="form-label fw-bold small">Periode / Masa Bakti</label>
+              <input type="text" class="form-control" id="pPeriode" value="Masa Bakti 2026" required />
+            </div>
+
+            <div class="mb-3">
+              <label for="pKelompok" class="form-label fw-bold small">Kelompok Struktur</label>
+              <select class="form-select" id="pKelompok" required>
+                <option value="Inti">Pengurus Inti (Ketua / Bendahara / Sekretaris Umum)</option>
+                <option value="Kaderisasi">Kaderisasi</option>
+                <option value="Syiar & Media">Syiar &amp; Media</option>
+                <option value="Kajian & Pelatihan">Kajian &amp; Pelatihan</option>
+                <option value="Humas & Jaringan">Humas &amp; Jaringan</option>
+                <option value="Keakhwatan">Keakhwatan</option>
+                <option value="Dana & Usaha">Dana &amp; Usaha</option>
+                <option value="Departemen Kesekretariatan">Departemen Kesekretariatan</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="pJabatan" class="form-label fw-bold small">Jabatan</label>
+              <input type="text" class="form-control" id="pJabatan" placeholder="Contoh: Ketua Umum / Koordinator / Sekretaris" required />
+            </div>
+
+            <div class="mb-3">
+              <label for="pNama" class="form-label fw-bold small">Nama Pengurus</label>
+              <input type="text" class="form-control" id="pNama" placeholder="Masukkan nama lengkap pengurus" required />
+            </div>
+
+            <div class="mb-3">
+              <label for="pInfo" class="form-label fw-bold small">Keterangan / Prodi &amp; Angkatan</label>
+              <input type="text" class="form-control" id="pInfo" placeholder="Contoh: Ilmu Komputer / 2024" />
+            </div>
+
+            <div class="mb-3">
+              <label for="pFotoFile" class="form-label fw-bold small">Upload Foto Pengurus</label>
+              <input type="file" class="form-control mb-2" id="pFotoFile" accept="image/*" />
+              <div class="text-center">
+                <img id="pFotoPreview" src="LDK.jpg" alt="Pratinjau Foto Pengurus" class="pengurus-foto-mini" style="width: 84px; height: 84px; border-radius: 18px;" />
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-sage w-100" id="savePengurusBtn">
+              <i class="bi bi-cloud-arrow-up-fill me-1"></i> Simpan ke Kepengurusan
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="admin-card p-4">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+              <h3 class="h5 fw-bold m-0">Daftar Pengurus Tersimpan (Realtime ke index.html)</h3>
+              <small class="text-secondary">Data yang disimpan akan muncul pada struktur kepengurusan di halaman utama.</small>
+            </div>
+            <span class="soft-badge" id="totalPengurusBadge">0 Pengurus</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table align-middle small">
+              <thead>
+                <tr class="text-secondary">
+                  <th>Foto</th>
+                  <th>Jabatan &amp; Nama</th>
+                  <th>Kelompok</th>
+                  <th class="text-end">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="pengurusTableBody">
+                <tr><td colspan="4" class="text-center text-secondary py-4">Memuat data kepengurusan...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         PANEL 1: CRUD AGENDA, KEGIATAN & ARTIKEL
+    ========================================================= -->
+    <div id="panelAgenda" class="row g-4 d-none">
+      <div class="col-lg-5">
+        <div class="admin-card p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="soft-badge" id="formModeBadge"><i class="bi bi-plus-circle-fill"></i> Create • Tambah Konten</span>
+            <button type="button" id="resetFormBtn" class="btn btn-sm btn-link text-decoration-none fw-bold d-none" style="color: var(--sage-dark);">
+              Batal Edit
+            </button>
+          </div>
+
+          <form id="contentForm">
+            <input type="hidden" id="editDocId" value="" />
+
+            <div class="mb-3">
+              <label for="fTitle" class="form-label fw-bold small">Judul Agenda / Artikel / Berita</label>
+              <input type="text" class="form-control" id="fTitle" placeholder="Contoh: Kajian Akbar & Silaturahmi Kader" required />
+            </div>
+
+            <div class="row g-2 mb-3">
+              <div class="col-sm-6">
+                <label for="fCategory" class="form-label fw-bold small">Kategori</label>
+                <select class="form-select" id="fCategory" required>
+                  <option value="Kaderisasi">Kaderisasi</option>
+                  <option value="Syiar & Kajian">Syiar &amp; Kajian</option>
+                  <option value="Keakhwatan">Keakhwatan</option>
+                  <option value="Sosial & Kolaborasi">Sosial &amp; Kolaborasi</option>
+                  <option value="Berita">Berita</option>
+                </select>
+              </div>
+              <div class="col-sm-6">
+                <label for="fStatus" class="form-label fw-bold small">Status</label>
+                <input type="text" class="form-control" id="fStatus" value="Terbuka untuk Mahasiswa" required />
+              </div>
+            </div>
+
+            <div class="row g-2 mb-3">
+              <div class="col-sm-6">
+                <label for="fDate" class="form-label fw-bold small">Tanggal / Waktu</label>
+                <input type="text" class="form-control" id="fDate" placeholder="Sabtu • 09.00 WIB" required />
+              </div>
+              <div class="col-sm-6">
+                <label for="fPlace" class="form-label fw-bold small">Tempat</label>
+                <input type="text" class="form-control" id="fPlace" placeholder="Aula UINSU Tuntungan" required />
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="fDept" class="form-label fw-bold small">Bidang / Penyelenggara</label>
+              <input type="text" class="form-control" id="fDept" value="LDK Al-Izzah UINSU" required />
+            </div>
+
+            <div class="mb-3">
+              <label for="fImageFile" class="form-label fw-bold small">Upload Flyer IG / Gambar Kegiatan</label>
+              <input type="file" class="form-control mb-2" id="fImageFile" accept="image/*" />
+              <div class="preview-flyer-box">
+                <img id="fImagePreview" src="LDK.jpg" alt="Pratinjau Flyer IG" />
+              </div>
+              <small class="text-muted d-block text-center mt-1">Rasio gambar dijaga utuh tanpa terpotong.</small>
+            </div>
+
+            <div class="mb-3">
+              <label for="fDesc" class="form-label fw-bold small">Isi Artikel / Berita / Deskripsi Lengkap</label>
+              <textarea class="form-control" id="fDesc" rows="5" placeholder="Tulis isi artikel, berita, atau keterangan kegiatan..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-sage w-100" id="saveContentBtn">
+              <i class="bi bi-cloud-arrow-up-fill me-1"></i> Simpan &amp; Publikasikan ke index.html
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="admin-card p-4">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+              <h3 class="h5 fw-bold m-0">Daftar Kegiatan, Artikel &amp; Berita</h3>
+              <small class="text-secondary">Semua perubahan langsung muncul di halaman utama (index.html).</small>
+            </div>
+            <span class="soft-badge" id="totalCountBadge">0 Konten</span>
+          </div>
+
+          <div class="mb-3">
+            <input type="text" id="adminSearchInput" class="form-control" placeholder="Cari judul, kategori, atau lokasi..." />
+          </div>
+
+          <div class="table-responsive">
+            <table class="table align-middle">
+              <thead>
+                <tr class="small text-secondary">
+                  <th>Flyer</th>
+                  <th>Judul &amp; Detail</th>
+                  <th>Kategori</th>
+                  <th class="text-end">Aksi CRUD</th>
+                </tr>
+              </thead>
+              <tbody id="adminTableBody">
+                <tr>
+                  <td colspan="4" class="text-center text-secondary py-4 small">Memuat data dari Firestore...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         PANEL 2: CRUD DATA PENDAFTAR KADER
+    ========================================================= -->
+    <div id="panelKader" class="row g-4 d-none">
+      <div class="col-lg-4">
+        <div class="admin-card p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="soft-badge" id="kaderFormBadge"><i class="bi bi-person-plus-fill"></i> Tambah / Edit Peserta</span>
+            <button type="button" id="resetKaderBtn" class="btn btn-sm btn-link text-decoration-none fw-bold d-none">Batal</button>
+          </div>
+          <form id="kaderAdminForm">
+            <input type="hidden" id="editKaderId" value="" />
+            <input type="hidden" id="editKaderSource" value="pendaftaran_kader" />
+            <div class="mb-2">
+              <label class="form-label fw-bold small">Nama Lengkap</label>
+              <input type="text" class="form-control" id="kNama" required />
+            </div>
+            <div class="mb-2">
+              <label class="form-label fw-bold small">NIM</label>
+              <input type="text" class="form-control" id="kNim" required />
+            </div>
+            <div class="mb-2">
+              <label class="form-label fw-bold small">Fakultas</label>
+              <input type="text" class="form-control" id="kFakultas" required />
+            </div>
+            <div class="mb-2">
+              <label class="form-label fw-bold small">Prodi / Kampus</label>
+              <input type="text" class="form-control" id="kKampus" placeholder="Contoh: Ilmu Komputer / Tuntungan" required />
+            </div>
+            <div class="mb-2">
+              <label class="form-label fw-bold small">Bidang / Departemen Minat</label>
+              <input type="text" class="form-control" id="kDepartemen" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold small">Nomor WhatsApp</label>
+              <input type="text" class="form-control" id="kWhatsapp" required />
+            </div>
+            <button type="submit" class="btn btn-sage w-100" id="saveKaderBtn">Simpan Data Peserta</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-8">
+        <div class="admin-card p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 class="h5 fw-bold m-0">Database Pendaftar Kader</h3>
+            <span class="soft-badge" id="totalKaderBadge">0 Peserta</span>
+          </div>
+          <div class="table-responsive">
+            <table class="table align-middle small">
+              <thead>
+                <tr class="text-secondary">
+                  <th>Nama &amp; NIM</th>
+                  <th>Fakultas &amp; Prodi</th>
+                  <th>Minat / Dept</th>
+                  <th>WhatsApp</th>
+                  <th class="text-end">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="kaderTableBody">
+                <tr><td colspan="5" class="text-center text-secondary py-4">Memuat pendaftar...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      doc,
+      onSnapshot,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCjvhF-XZbW4E-M-ooT3t2P2H07XTX011s",
+      authDomain: "ldk-al-izzah-uinsu.firebaseapp.com",
+      projectId: "ldk-al-izzah-uinsu",
+      storageBucket: "ldk-al-izzah-uinsu.firebasestorage.app",
+      messagingSenderId: "815095721416",
+      appId: "1:815095721416:web:a67f6270a10369352224fd",
+      measurementId: "G-33Z4ZDQDZ6"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const colKegiatan = collection(db, "kegiatan_ldk");
+    const colPengurus = collection(db, "kepengurusan_ldk");
+    const colKaderUtama = collection(db, "pendaftaran_kader");
+    const colKaderLama = collection(db, "pendaftar_kader");
+
+    const globalAlert = document.getElementById("globalAdminAlert");
+    function showAlert(msg) {
+      globalAlert.textContent = msg;
+      globalAlert.classList.remove("d-none");
+      setTimeout(() => globalAlert.classList.add("d-none"), 3600);
+    }
+
+    // =========================================================
+    // GATE MASUK: FIREBASE AUTH (EMAIL/PASSWORD) & PIN SHA-256
+    // =========================================================
+    const pinGate = document.getElementById("pinGate");
+    const pinError = document.getElementById("pinError");
+    const authModeBtnEmail = document.getElementById("authModeBtnEmail");
+    const authModeBtnPin = document.getElementById("authModeBtnPin");
+    const firebaseAuthForm = document.getElementById("firebaseAuthForm");
+    const pinForm = document.getElementById("pinForm");
+    const adminSessionStatus = document.getElementById("adminSessionStatus");
+
+    authModeBtnEmail.addEventListener("click", () => {
+      authModeBtnEmail.classList.add("active");
+      authModeBtnPin.classList.remove("active");
+      firebaseAuthForm.classList.remove("d-none");
+      pinForm.classList.add("d-none");
+      pinError.classList.add("d-none");
+    });
+
+    authModeBtnPin.addEventListener("click", () => {
+      authModeBtnPin.classList.add("active");
+      authModeBtnEmail.classList.remove("active");
+      pinForm.classList.remove("d-none");
+      firebaseAuthForm.classList.add("d-none");
+      pinError.classList.add("d-none");
+    });
+
+    function syncGateVisibility() {
+      const hasFirebaseUser = Boolean(auth.currentUser);
+      const hasPinSession = sessionStorage.getItem("ldk_admin_unlocked") === "1";
+
+      if (hasFirebaseUser || hasPinSession) {
+        pinGate.classList.add("d-none");
+        pinError.classList.add("d-none");
+        adminSessionStatus.textContent = hasFirebaseUser
+          ? `Login: ${auth.currentUser.email}`
+          : "UKM LDK Al-Izzah UIN Sumatera Utara • Sesi PIN";
+      } else {
+        pinGate.classList.remove("d-none");
+        adminSessionStatus.textContent = "UKM LDK Al-Izzah UIN Sumatera Utara";
+      }
+    }
+
+    onAuthStateChanged(auth, () => {
+      syncGateVisibility();
+    });
+    syncGateVisibility();
+
+    firebaseAuthForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("authEmailInput").value.trim();
+      const password = document.getElementById("authPasswordInput").value;
+      const submitBtn = document.getElementById("firebaseLoginSubmitBtn");
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Memverifikasi akun...";
+      pinError.classList.add("d-none");
+
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        document.getElementById("authPasswordInput").value = "";
+        syncGateVisibility();
+      } catch (err) {
+        pinError.textContent = err?.code === "auth/invalid-credential"
+          ? "Email atau password Firebase Auth salah."
+          : (err?.message || "Gagal login Firebase Auth.");
+        pinError.classList.remove("d-none");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = `<i class="bi bi-box-arrow-in-right me-1"></i> Masuk dengan Firebase Auth`;
+      }
+    });
+
+    async function hashPinSha256(plainText) {
+      if (!window.crypto || !window.crypto.subtle) {
+        throw new Error("Akses Web Crypto membutuhkan koneksi aman (https:// atau localhost).");
+      }
+      const encoded = new TextEncoder().encode(plainText);
+      const hashBuffer = await window.crypto.subtle.digest("SHA-256", encoded);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    const EXPECTED_PIN_HASH = "7e0f79da4bb590a2a9c00201f361533f90b34db3ed17a3688fe0c6a4a12c387f";
+
+    pinForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const inputEl = document.getElementById("pinInput");
+      try {
+        const inputHash = await hashPinSha256(inputEl.value.trim());
+        if (inputHash === EXPECTED_PIN_HASH) {
+          sessionStorage.setItem("ldk_admin_unlocked", "1");
+          inputEl.value = "";
+          syncGateVisibility();
+        } else {
+          pinError.textContent = "PIN salah, silakan coba lagi.";
+          pinError.classList.remove("d-none");
+        }
+      } catch (err) {
+        pinError.textContent = err.message || "Gagal memverifikasi PIN.";
+        pinError.classList.remove("d-none");
+      }
+    });
+
+    document.getElementById("logoutPinBtn").addEventListener("click", async () => {
+      sessionStorage.removeItem("ldk_admin_unlocked");
+      if (auth.currentUser) {
+        try {
+          await signOut(auth);
+        } catch {
+          // Abaikan error signOut bila sesi lokal
+        }
+      }
+      document.getElementById("pinInput").value = "";
+      document.getElementById("authPasswordInput").value = "";
+      syncGateVisibility();
+    });
+
+    // =========================================================
+    // NAVIGASI TAB ADMIN
+    // =========================================================
+    const tabBtnPengurus = document.getElementById("tabBtnPengurus");
+    const tabBtnAgenda = document.getElementById("tabBtnAgenda");
+    const tabBtnKader = document.getElementById("tabBtnKader");
+    const panelPengurus = document.getElementById("panelPengurus");
+    const panelAgenda = document.getElementById("panelAgenda");
+    const panelKader = document.getElementById("panelKader");
+
+    function activateAdminTab(activeKey) {
+      tabBtnPengurus.classList.toggle("active", activeKey === "pengurus");
+      tabBtnAgenda.classList.toggle("active", activeKey === "agenda");
+      tabBtnKader.classList.toggle("active", activeKey === "kader");
+
+      panelPengurus.classList.toggle("d-none", activeKey !== "pengurus");
+      panelAgenda.classList.toggle("d-none", activeKey !== "agenda");
+      panelKader.classList.toggle("d-none", activeKey !== "kader");
+    }
+
+    tabBtnPengurus.addEventListener("click", () => activateAdminTab("pengurus"));
+    tabBtnAgenda.addEventListener("click", () => activateAdminTab("agenda"));
+    tabBtnKader.addEventListener("click", () => activateAdminTab("kader"));
+
+    function compressImagePreserveRatio(file, maxSide = 900, quality = 0.8) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const ratio = Math.min(1, maxSide / Math.max(img.width, img.height));
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * ratio);
+            canvas.height = Math.round(img.height * ratio);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // =========================================================
+    // 0. UPLOAD & KELOLA KEPENGURUSAN BARU
+    // =========================================================
+    let currentPengurusFoto = "LDK.jpg";
+    let cachedPengurus = [];
+    const pengurusForm = document.getElementById("pengurusForm");
+    const editPengurusIdEl = document.getElementById("editPengurusId");
+    const resetPengurusBtn = document.getElementById("resetPengurusBtn");
+    const savePengurusBtn = document.getElementById("savePengurusBtn");
+
+    document.getElementById("pFotoFile").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        currentPengurusFoto = await compressImagePreserveRatio(file, 720, 0.82);
+        document.getElementById("pFotoPreview").src = currentPengurusFoto;
+      } catch {
+        alert("Gagal membaca foto pengurus.");
+      }
+    });
+
+    function resetPengurusForm() {
+      pengurusForm.reset();
+      editPengurusIdEl.value = "";
+      currentPengurusFoto = "LDK.jpg";
+      document.getElementById("pPeriode").value = "Masa Bakti 2026";
+      document.getElementById("pFotoPreview").src = "LDK.jpg";
+      document.getElementById("pengurusFormBadge").innerHTML = `<i class="bi bi-person-plus-fill"></i> Tambah / Edit Pengurus`;
+      savePengurusBtn.innerHTML = `<i class="bi bi-cloud-arrow-up-fill me-1"></i> Simpan ke Kepengurusan`;
+      resetPengurusBtn.classList.add("d-none");
+    }
+
+    resetPengurusBtn.addEventListener("click", resetPengurusForm);
+
+    pengurusForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = editPengurusIdEl.value;
+      const payload = {
+        periode: document.getElementById("pPeriode").value.trim() || "Masa Bakti 2026",
+        kelompok: document.getElementById("pKelompok").value,
+        jabatan: document.getElementById("pJabatan").value.trim(),
+        nama: document.getElementById("pNama").value.trim(),
+        info: document.getElementById("pInfo").value.trim(),
+        foto: currentPengurusFoto || "LDK.jpg"
+      };
+
+      savePengurusBtn.disabled = true;
+      savePengurusBtn.textContent = "Menyimpan...";
+
+      try {
+        if (id) {
+          await updateDoc(doc(db, "kepengurusan_ldk", id), { ...payload, diperbaruiPada: serverTimestamp() });
+          showAlert("Data pengurus diperbarui dan otomatis tersinkron ke halaman utama.");
+        } else {
+          await addDoc(colPengurus, { ...payload, dibuatPada: serverTimestamp() });
+          showAlert("Pengurus baru berhasil diupload dan siap tampil di halaman utama.");
+        }
+        resetPengurusForm();
+      } catch (err) {
+        alert("Gagal menyimpan pengurus: " + (err.message || err));
+      } finally {
+        savePengurusBtn.disabled = false;
+        savePengurusBtn.innerHTML = `<i class="bi bi-cloud-arrow-up-fill me-1"></i> Simpan ke Kepengurusan`;
+      }
+    });
+
+    function renderPengurusTable() {
+      const tbody = document.getElementById("pengurusTableBody");
+      document.getElementById("totalPengurusBadge").textContent = `${cachedPengurus.length} Pengurus`;
+
+      if (!cachedPengurus.length) {
+        tbody.innerHTML = `<tr><td colspan="4" class="text-center text-secondary py-4">Belum ada data pengurus diupload.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = cachedPengurus.map((org) => `
+        <tr>
+          <td><img src="${org.foto || "LDK.jpg"}" alt="${org.nama}" class="pengurus-foto-mini" onerror="this.src='LDK.jpg'" /></td>
+          <td>
+            <div class="fw-bold text-dark">${org.nama || "-"}</div>
+            <div class="text-secondary">${org.jabatan || "-"} ${org.info ? "• " + org.info : ""}</div>
+          </td>
+          <td><span class="soft-badge">${org.kelompok || "Inti"}</span></td>
+          <td class="text-end text-nowrap">
+            <button type="button" class="btn btn-sm btn-outline-success rounded-pill fw-bold me-1" data-pedit="${org.id}">Edit</button>
+            <button type="button" class="btn btn-sm btn-outline-danger rounded-pill fw-bold" data-pdel="${org.id}"><i class="bi bi-trash3"></i></button>
+          </td>
+        </tr>
+      `).join("");
+
+      tbody.querySelectorAll("[data-pedit]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = cachedPengurus.find((x) => x.id === btn.dataset.pedit);
+          if (!item) return;
+          editPengurusIdEl.value = item.id;
+          document.getElementById("pPeriode").value = item.periode || "Masa Bakti 2026";
+          document.getElementById("pKelompok").value = item.kelompok || "Inti";
+          document.getElementById("pJabatan").value = item.jabatan || "";
+          document.getElementById("pNama").value = item.nama || "";
+          document.getElementById("pInfo").value = item.info || "";
+          currentPengurusFoto = item.foto || "LDK.jpg";
+          document.getElementById("pFotoPreview").src = currentPengurusFoto;
+          document.getElementById("pengurusFormBadge").innerHTML = `<i class="bi bi-pencil-fill"></i> Edit Pengurus`;
+          savePengurusBtn.innerHTML = `<i class="bi bi-check2-circle me-1"></i> Simpan Perubahan Pengurus`;
+          resetPengurusBtn.classList.remove("d-none");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      tbody.querySelectorAll("[data-pdel]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          if (!confirm("Hapus data pengurus ini?")) return;
+          await deleteDoc(doc(db, "kepengurusan_ldk", btn.dataset.pdel));
+          showAlert("Data pengurus dihapus.");
+        });
+      });
+    }
+
+    onSnapshot(query(colPengurus, orderBy("dibuatPada", "desc")), (snap) => {
+      cachedPengurus = [];
+      snap.forEach((d) => cachedPengurus.push({ id: d.id, ...d.data() }));
+      renderPengurusTable();
+    });
+
+    // =========================================================
+    // 1. CRUD AGENDA, KEGIATAN & ARTIKEL
+    // =========================================================
+    let currentImageDataUrl = "LDK.jpg";
+    const contentForm = document.getElementById("contentForm");
+    const editDocIdEl = document.getElementById("editDocId");
+    const formModeBadge = document.getElementById("formModeBadge");
+    const resetFormBtn = document.getElementById("resetFormBtn");
+    const saveContentBtn = document.getElementById("saveContentBtn");
+
+    document.getElementById("fImageFile").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        currentImageDataUrl = await compressImagePreserveRatio(file, 1080, 0.8);
+        document.getElementById("fImagePreview").src = currentImageDataUrl;
+      } catch {
+        alert("Gagal membaca gambar.");
+      }
+    });
+
+    function resetFormMode() {
+      contentForm.reset();
+      editDocIdEl.value = "";
+      currentImageDataUrl = "LDK.jpg";
+      document.getElementById("fImagePreview").src = "LDK.jpg";
+      document.getElementById("fDept").value = "LDK Al-Izzah UINSU";
+      document.getElementById("fStatus").value = "Terbuka untuk Mahasiswa";
+      formModeBadge.innerHTML = `<i class="bi bi-plus-circle-fill"></i> Create • Tambah Konten`;
+      saveContentBtn.innerHTML = `<i class="bi bi-cloud-arrow-up-fill me-1"></i> Simpan &amp; Publikasikan ke index.html`;
+      resetFormBtn.classList.add("d-none");
+    }
+
+    resetFormBtn.addEventListener("click", resetFormMode);
+
+    contentForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const docId = editDocIdEl.value;
+      const payload = {
+        title: document.getElementById("fTitle").value.trim(),
+        category: document.getElementById("fCategory").value,
+        status: document.getElementById("fStatus").value.trim(),
+        date: document.getElementById("fDate").value.trim(),
+        place: document.getElementById("fPlace").value.trim(),
+        dept: document.getElementById("fDept").value.trim(),
+        desc: document.getElementById("fDesc").value.trim(),
+        imageUrl: currentImageDataUrl || "LDK.jpg"
+      };
+
+      saveContentBtn.disabled = true;
+      saveContentBtn.textContent = "Menyimpan...";
+
+      try {
+        if (docId) {
+          await updateDoc(doc(db, "kegiatan_ldk", docId), { ...payload, diperbaruiPada: serverTimestamp() });
+          showAlert("Update berhasil! Perubahan langsung tampil di index.html.");
+        } else {
+          await addDoc(colKegiatan, { ...payload, dibuatPada: serverTimestamp() });
+          showAlert("Publikasi berhasil! Konten baru langsung tampil di index.html.");
+        }
+        resetFormMode();
+      } catch (err) {
+        alert("Gagal menyimpan: " + (err.message || err));
+      } finally {
+        saveContentBtn.disabled = false;
+        saveContentBtn.innerHTML = `<i class="bi bi-cloud-arrow-up-fill me-1"></i> Simpan &amp; Publikasikan ke index.html`;
+      }
+    });
+
+    let cachedItems = [];
+    let adminFilterKw = "";
+
+    function renderAdminTable() {
+      const tbody = document.getElementById("adminTableBody");
+      const kw = adminFilterKw.trim().toLowerCase();
+      const list = cachedItems.filter((item) =>
+        !kw ||
+        (item.title || "").toLowerCase().includes(kw) ||
+        (item.category || "").toLowerCase().includes(kw) ||
+        (item.place || "").toLowerCase().includes(kw)
+      );
+
+      document.getElementById("totalCountBadge").textContent = `${cachedItems.length} Konten`;
+
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="4" class="text-center text-secondary py-4 small">Belum ada konten tersimpan.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map((item) => `
+        <tr>
+          <td><img src="${item.imageUrl || "LDK.jpg"}" alt="Flyer" class="table-thumb-ig" onerror="this.src='LDK.jpg'" /></td>
+          <td>
+            <div class="fw-bold small">${item.title}</div>
+            <div class="text-secondary" style="font-size: 0.74rem;">${item.date} • ${item.place}</div>
+          </td>
+          <td><span class="soft-badge" style="font-size: 0.7rem;">${item.category}</span></td>
+          <td class="text-end text-nowrap">
+            <button type="button" class="btn btn-sm btn-outline-success rounded-pill fw-bold me-1" data-edit="${item.id}">
+              <i class="bi bi-pencil-square"></i> Edit
+            </button>
+            <button type="button" class="btn btn-sm btn-outline-danger rounded-pill fw-bold" data-del="${item.id}">
+              <i class="bi bi-trash3"></i>
+            </button>
+          </td>
+        </tr>
+      `).join("");
+
+      tbody.querySelectorAll("[data-edit]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = cachedItems.find((x) => x.id === btn.dataset.edit);
+          if (!target) return;
+          editDocIdEl.value = target.id;
+          document.getElementById("fTitle").value = target.title || "";
+          document.getElementById("fCategory").value = target.category || "Kaderisasi";
+          document.getElementById("fStatus").value = target.status || "";
+          document.getElementById("fDate").value = target.date || "";
+          document.getElementById("fPlace").value = target.place || "";
+          document.getElementById("fDept").value = target.dept || "";
+          document.getElementById("fDesc").value = target.desc || "";
+          currentImageDataUrl = target.imageUrl || "LDK.jpg";
+          document.getElementById("fImagePreview").src = currentImageDataUrl;
+
+          formModeBadge.innerHTML = `<i class="bi bi-pencil-fill"></i> Update • Mode Edit`;
+          saveContentBtn.innerHTML = `<i class="bi bi-check2-circle me-1"></i> Simpan Perubahan (Update)`;
+          resetFormBtn.classList.remove("d-none");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      tbody.querySelectorAll("[data-del]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          if (!confirm("Hapus konten ini secara permanen?")) return;
+          await deleteDoc(doc(db, "kegiatan_ldk", btn.dataset.del));
+          showAlert("Konten berhasil dihapus.");
+        });
+      });
+    }
+
+    document.getElementById("adminSearchInput").addEventListener("input", (e) => {
+      adminFilterKw = e.target.value;
+      renderAdminTable();
+    });
+
+    onSnapshot(query(colKegiatan, orderBy("dibuatPada", "desc")), (snap) => {
+      cachedItems = [];
+      snap.forEach((d) => cachedItems.push({ id: d.id, ...d.data() }));
+      renderAdminTable();
+    });
+
+    // =========================================================
+    // 2. CRUD PENDAFTAR KADER (SINKRON DENGAN daftar.html)
+    // =========================================================
+    let listUtama = [];
+    let listLama = [];
+    let cachedKader = [];
+
+    const kaderForm = document.getElementById("kaderAdminForm");
+    const editKaderIdEl = document.getElementById("editKaderId");
+    const editKaderSourceEl = document.getElementById("editKaderSource");
+    const resetKaderBtn = document.getElementById("resetKaderBtn");
+
+    function normalizeKaderRow(raw, sourceCollection) {
+      return {
+        id: raw.id,
+        sourceCollection,
+        nama: raw.namaLengkap || raw.nama || "-",
+        nim: raw.nim || "-",
+        fakultas: raw.fakultas || "-",
+        kampus: raw.programStudi || raw.kampus || "-",
+        departemen: raw.bidangMinat || raw.departemen || "-",
+        whatsapp: raw.whatsapp || "-"
+      };
+    }
+
+    function mergeAndRenderKader() {
+      cachedKader = [
+        ...listUtama.map((x) => normalizeKaderRow(x, "pendaftaran_kader")),
+        ...listLama.map((x) => normalizeKaderRow(x, "pendaftar_kader"))
+      ];
+
+      document.getElementById("totalKaderBadge").textContent = `${cachedKader.length} Peserta`;
+      const tbody = document.getElementById("kaderTableBody");
+
+      if (!cachedKader.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="text-center text-secondary py-4">Belum ada data pendaftar.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = cachedKader.map((k) => `
+        <tr>
+          <td><strong>${k.nama}</strong><br><span class="text-secondary">${k.nim}</span></td>
+          <td>${k.fakultas}<br><span class="text-secondary">${k.kampus}</span></td>
+          <td><span class="soft-badge" style="font-size:0.7rem;">${k.departemen}</span></td>
+          <td>${k.whatsapp}</td>
+          <td class="text-end text-nowrap">
+            <button type="button" class="btn btn-sm btn-outline-success rounded-pill fw-bold me-1" data-kedit="${k.id}" data-ksrc="${k.sourceCollection}">Edit</button>
+            <button type="button" class="btn btn-sm btn-outline-danger rounded-pill fw-bold" data-kdel="${k.id}" data-ksrc="${k.sourceCollection}"><i class="bi bi-trash3"></i></button>
+          </td>
+        </tr>
+      `).join("");
+
+      tbody.querySelectorAll("[data-kedit]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = cachedKader.find((x) => x.id === btn.dataset.kedit && x.sourceCollection === btn.dataset.ksrc);
+          if (!item) return;
+          editKaderIdEl.value = item.id;
+          editKaderSourceEl.value = item.sourceCollection;
+          document.getElementById("kNama").value = item.nama === "-" ? "" : item.nama;
+          document.getElementById("kNim").value = item.nim === "-" ? "" : item.nim;
+          document.getElementById("kFakultas").value = item.fakultas === "-" ? "" : item.fakultas;
+          document.getElementById("kKampus").value = item.kampus === "-" ? "" : item.kampus;
+          document.getElementById("kDepartemen").value = item.departemen === "-" ? "" : item.departemen;
+          document.getElementById("kWhatsapp").value = item.whatsapp === "-" ? "" : item.whatsapp;
+          resetKaderBtn.classList.remove("d-none");
+        });
+      });
+
+      tbody.querySelectorAll("[data-kdel]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          if (!confirm("Hapus data pendaftar ini?")) return;
+          await deleteDoc(doc(db, btn.dataset.ksrc, btn.dataset.kdel));
+          showAlert("Data peserta dihapus.");
+        });
+      });
+    }
+
+    function resetKaderForm() {
+      kaderForm.reset();
+      editKaderIdEl.value = "";
+      editKaderSourceEl.value = "pendaftaran_kader";
+      resetKaderBtn.classList.add("d-none");
+    }
+
+    resetKaderBtn.addEventListener("click", resetKaderForm);
+
+    kaderForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = editKaderIdEl.value;
+      const targetColName = editKaderSourceEl.value || "pendaftaran_kader";
+
+      const data = {
+        namaLengkap: document.getElementById("kNama").value.trim(),
+        nim: document.getElementById("kNim").value.trim(),
+        fakultas: document.getElementById("kFakultas").value.trim(),
+        programStudi: document.getElementById("kKampus").value.trim(),
+        bidangMinat: document.getElementById("kDepartemen").value.trim(),
+        whatsapp: document.getElementById("kWhatsapp").value.trim()
+      };
+
+      if (id) {
+        await updateDoc(doc(db, targetColName, id), data);
+        showAlert("Data peserta diperbarui.");
+      } else {
+        await addDoc(colKaderUtama, { ...data, sumber: "admin-panel", dibuatPada: serverTimestamp() });
+        showAlert("Data peserta baru ditambahkan.");
+      }
+      resetKaderForm();
+    });
+
+    onSnapshot(query(colKaderUtama, orderBy("dibuatPada", "desc")), (snap) => {
+      listUtama = [];
+      snap.forEach((d) => listUtama.push({ id: d.id, ...d.data() }));
+      mergeAndRenderKader();
+    });
+
+    onSnapshot(query(colKaderLama, orderBy("dibuatPada", "desc")), (snap) => {
+      listLama = [];
+      snap.forEach((d) => listLama.push({ id: d.id, ...d.data() }));
+      mergeAndRenderKader();
+    });
+  </script>
+</body>
+</html>

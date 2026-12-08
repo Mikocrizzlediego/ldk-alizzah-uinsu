@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pendaftaran Kader • UKM LDK Al-Izzah UIN Sumatera Utara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #010302;
+      --sage: #52AEA3;
+      --sage-dark: #2E7D73;
+      --teal-deep: #18423D;
+      --mint: #AEDDCB;
+      --mint-soft: #E5F5EE;
+      --ivory: #F7F8F3;
+      --lime: #AADF87;
+      --lime-soft: #EEF9E5;
+      --coral-accent: #FA576B;
+      --ink: #1B5E20;
+      --ink-soft: #3D5A48;
+      --text-main: #183632;
+      --text-muted: #56736E;
+      --shadow-soft: 0 12px 30px -8px rgba(82, 174, 163, 0.16);
+      --shadow-card: 0 18px 42px -12px rgba(0, 0, 0, 0.48);
+      --shadow-hover: 0 24px 52px rgba(82, 174, 163, 0.28);
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: "Space Grotesk", sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* =========================================================
+       LATAR KOSMOS BINTANG & RASI BINTANG (SAMA DENGAN BERANDA)
+    ========================================================= */
+    .vangogh-cosmos {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      background-color: #010302;
+    }
+
+    .cosmos-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .swirl-slow { animation: swirlMotionA 16s ease-in-out infinite alternate; transform-origin: center; }
+    .swirl-reverse { animation: swirlMotionB 20s ease-in-out infinite alternate; transform-origin: center; }
+
+    @keyframes swirlMotionA {
+      0% { transform: translate3d(-1.5%, -6px, 0) rotate(-0.8deg) scale(0.99); }
+      100% { transform: translate3d(1.5%, 8px, 0) rotate(0.9deg) scale(1.025); }
+    }
+    @keyframes swirlMotionB {
+      0% { transform: translate3d(1.5%, 6px, 0) rotate(0.7deg) scale(1.02); }
+      100% { transform: translate3d(-1.5%, -8px, 0) rotate(-0.8deg) scale(0.99); }
+    }
+
+    .dome-breathe {
+      animation: domePulse 9s ease-in-out infinite alternate;
+      transform-origin: center;
+    }
+
+    @keyframes domePulse {
+      0% { opacity: 0.72; transform: scale(0.97); }
+      100% { opacity: 1; transform: scale(1.04); }
+    }
+
+    .constellation-cluster {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: constellationRandomFloat var(--dur, 18s) ease-in-out infinite alternate;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes constellationRandomFloat {
+      0% { transform: translate3d(0px, 0px, 0) rotate(0deg) scale(1); }
+      50% { transform: translate3d(var(--mx1, 18px), var(--my1, -14px), 0) rotate(var(--rot1, 4deg)) scale(1.03); }
+      100% { transform: translate3d(var(--mx2, -22px), var(--my2, 16px), 0) rotate(var(--rot2, -5deg)) scale(0.97); }
+    }
+
+    .constellation-line {
+      fill: none;
+      stroke: url(#constellationLineGrad);
+      stroke-width: 1.35;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      animation: lineShimmer var(--ldur, 5s) ease-in-out infinite alternate;
+      animation-delay: var(--ldelay, 0s);
+    }
+
+    @keyframes lineShimmer {
+      0% { opacity: 0.32; }
+      100% { opacity: 0.9; }
+    }
+
+    .constellation-star {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: starTwinkleConstellation 3.6s ease-in-out infinite;
+    }
+
+    .constellation-star:nth-child(even) { animation-delay: 1.3s; }
+
+    @keyframes starTwinkleConstellation {
+      0%, 100% { opacity: 0.55; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.35); }
+    }
+
+    .star-point {
+      position: absolute;
+      border-radius: 50%;
+      background: #FFF9E6;
+      box-shadow: 0 0 8px rgba(255, 236, 179, 0.95), 0 0 16px rgba(96, 165, 250, 0.65);
+      animation: blinkStar var(--d, 3.2s) ease-in-out infinite;
+    }
+
+    @keyframes blinkStar {
+      0%, 100% { opacity: 0.2; transform: scale(0.75); }
+      50% { opacity: 1; transform: scale(1.35); }
+    }
+
+    .content-wrapper {
+      position: relative;
+      z-index: 1;
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* =========================================================
+       NAVBAR PILL (SAMA DENGAN BERANDA)
+    ========================================================= */
+    .navbar-wrap { position: sticky; top: 14px; z-index: 1030; padding: 0 12px; }
+    .nav-pill-bar {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid var(--mint);
+      border-radius: 999px;
+      box-shadow: var(--shadow-soft);
+      transition: box-shadow 0.3s ease, background 0.3s ease;
+    }
+    .nav-pill-bar.scrolled { background: rgba(255, 255, 255, 0.98); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45); }
+
+    .brand-logo-box {
+      width: 42px; height: 46px; border-radius: 8px; background: #FFFFFF;
+      border: 1px solid rgba(27, 94, 32, 0.18); padding: 2px;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .brand-logo-box img { width: 100%; height: 100%; object-fit: contain; }
+
+    .nav-link-pill { color: #374151 !important; font-weight: 600; font-size: 0.85rem; padding: 7px 14px !important; border-radius: 999px; transition: all 0.22s ease; }
+    .nav-link-pill:hover, .nav-link-pill.active {
+      background: var(--sage); color: #FFFFFF !important; box-shadow: 0 6px 16px rgba(82, 174, 163, 0.35);
+    }
+
+    .soft-badge {
+      display: inline-flex; align-items: center; gap: 7px; padding: 6px 15px; border-radius: 999px;
+      background: rgba(174, 221, 203, 0.94); border: 1px solid rgba(82, 174, 163, 0.45);
+      color: var(--ink); font-weight: 700; font-size: 0.78rem;
+    }
+
+    .btn-sage {
+      background: var(--sage); color: #FFFFFF; border: none; border-radius: 999px; padding: 10px 20px;
+      font-weight: 700; font-size: 0.88rem; box-shadow: 0 8px 20px rgba(82, 174, 163, 0.35);
+      transition: transform 0.22s var(--ease-spring), background 0.22s ease;
+    }
+    .btn-sage:hover { background: var(--sage-dark); color: #FFFFFF; transform: translateY(-2px); }
+
+    .btn-mint-soft {
+      background: rgba(174, 221, 203, 0.94); color: var(--text-main); border: 1px solid rgba(82, 174, 163, 0.4);
+      border-radius: 999px; padding: 10px 20px; font-weight: 700; font-size: 0.88rem; transition: all 0.22s ease;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .btn-mint-soft:hover { background: var(--lime); color: var(--ink); transform: translateY(-2px); }
+
+    /* =========================================================
+       KARTU FORM PENDAFTARAN TERPUSAT DI TENGAH
+    ========================================================= */
+    .register-center-main {
+      flex: 1 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 16px 48px;
+    }
+
+    .register-center-wrap {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .glass-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(247, 248, 243, 0.97) 100%);
+      border: 1.5px solid var(--mint);
+      border-radius: 28px;
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .ambient-blob {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(2px);
+      animation: blobDrift 11s ease-in-out infinite alternate;
+    }
+
+    .ambient-blob.blob-mint {
+      width: 240px; height: 240px; top: -70px; right: -60px;
+      background: radial-gradient(circle, rgba(174, 221, 203, 0.45) 0%, rgba(174, 221, 203, 0) 72%);
+    }
+
+    .ambient-blob.blob-lime {
+      width: 210px; height: 210px; bottom: -65px; left: -55px;
+      background: radial-gradient(circle, rgba(170, 223, 135, 0.36) 0%, rgba(170, 223, 135, 0) 72%);
+      animation-delay: -4s;
+    }
+
+    @keyframes blobDrift {
+      0% { transform: translate(0px, 0px) scale(0.96); }
+      100% { transform: translate(16px, -14px) scale(1.06); }
+    }
+
+    .card-content-layer { position: relative; z-index: 1; }
+
+    .reg-header-banner {
+      background: linear-gradient(135deg, var(--teal-deep) 0%, var(--sage-dark) 55%, var(--sage) 100%);
+      border-radius: 22px;
+      padding: 22px 24px;
+      color: #FFFFFF;
+      margin-bottom: 24px;
+      box-shadow: 0 14px 30px -10px rgba(24, 66, 61, 0.34);
+    }
+
+    .reg-logo-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      padding: 4px;
+      border: 2px solid var(--mint);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+    }
+
+    .reg-logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .form-label {
+      color: var(--teal-deep);
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+    }
+
+    .form-control, .form-select {
+      border-radius: 16px;
+      border: 1.5px solid var(--mint);
+      background-color: var(--ivory);
+      padding: 11px 15px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .form-control:focus, .form-select:focus {
+      border-color: var(--sage);
+      background-color: #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(82, 174, 163, 0.18);
+    }
+
+    .btn-submit-kader {
+      background: linear-gradient(135deg, var(--sage) 0%, var(--sage-dark) 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-weight: 800;
+      font-size: 0.94rem;
+      box-shadow: 0 12px 24px -8px rgba(46, 125, 115, 0.45);
+      transition: transform 0.25s var(--ease-spring), box-shadow 0.25s ease;
+    }
+
+    .btn-submit-kader:hover {
+      color: #FFFFFF;
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px -8px rgba(46, 125, 115, 0.55);
+    }
+  </style>
+</head>
+<body>
+  <div class="vangogh-cosmos" id="vangoghCosmos" aria-hidden="true">
+    <svg class="cosmos-svg" id="cosmosSvg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="auroraCobaltSage" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#1D4ED8" stop-opacity="0.18" />
+          <stop offset="25%" stop-color="#38BDF8" stop-opacity="0.58" />
+          <stop offset="52%" stop-color="#52AEA3" stop-opacity="0.68" />
+          <stop offset="78%" stop-color="#6366F1" stop-opacity="0.52" />
+          <stop offset="100%" stop-color="#FBBF24" stop-opacity="0.22" />
+        </linearGradient>
+        <linearGradient id="swirlGoldBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.62" />
+          <stop offset="42%" stop-color="#38BDF8" stop-opacity="0.46" />
+          <stop offset="76%" stop-color="#52AEA3" stop-opacity="0.52" />
+          <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.1" />
+        </linearGradient>
+        <linearGradient id="swirlIndigoTeal" x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#818CF8" stop-opacity="0.48" />
+          <stop offset="50%" stop-color="#52AEA3" stop-opacity="0.44" />
+          <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.18" />
+        </linearGradient>
+        <radialGradient id="planetSapphire" cx="32%" cy="28%" r="68%">
+          <stop offset="0%" stop-color="#BAE6FD" />
+          <stop offset="45%" stop-color="#2563EB" />
+          <stop offset="82%" stop-color="#1E1B4B" />
+          <stop offset="100%" stop-color="#030712" />
+        </radialGradient>
+        <radialGradient id="planetSunGold" cx="30%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#FFFBEB" />
+          <stop offset="45%" stop-color="#FBBF24" />
+          <stop offset="85%" stop-color="#D97706" />
+          <stop offset="100%" stop-color="#1C1917" />
+        </radialGradient>
+        <radialGradient id="domeSapphireGlow" cx="50%" cy="46%" r="54%">
+          <stop offset="0%" stop-color="#2563EB" stop-opacity="0.68" />
+          <stop offset="40%" stop-color="#1E3A8A" stop-opacity="0.44" />
+          <stop offset="75%" stop-color="#091636" stop-opacity="0.2" />
+          <stop offset="100%" stop-color="#010302" stop-opacity="0.95" />
+        </radialGradient>
+        <radialGradient id="domeCenterBeam" cx="50%" cy="44%" r="28%">
+          <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28" />
+          <stop offset="55%" stop-color="#2563EB" stop-opacity="0.12" />
+          <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="constellationLineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.9" />
+          <stop offset="50%" stop-color="#7DD3FC" stop-opacity="0.72" />
+          <stop offset="100%" stop-color="#BAE6FD" stop-opacity="0.88" />
+        </linearGradient>
+        <filter id="impastoBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8" /></filter>
+        <filter id="domeBlur" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="14" /></filter>
+        <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="13" result="blur" />
+          <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+        <filter id="starGlow" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="2.8" result="blur" />
+          <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
+
+      <rect width="1440" height="900" fill="url(#domeSapphireGlow)" />
+      <ellipse cx="720" cy="400" rx="520" ry="340" fill="url(#domeCenterBeam)" filter="url(#domeBlur)" class="dome-breathe" />
+
+      <g class="swirl-slow">
+        <path fill="url(#auroraCobaltSage)" filter="url(#impastoBlur)"
+          d="M-60,-20 L1500,-20 L1500,175 C1320,110 1210,245 1040,180 C870,115 760,210 560,130 C360,50 180,205 -60,130 Z" />
+        <path fill="none" stroke="url(#swirlGoldBlue)" stroke-width="11" stroke-linecap="round" opacity="0.72"
+          d="M60,155 C165,75 315,75 395,145 C465,205 385,285 315,245 C265,215 285,150 345,155" />
+        <path fill="none" stroke="#FDE047" stroke-width="3.5" stroke-linecap="round" stroke-opacity="0.75"
+          d="M90,130 C185,60 315,65 380,125 C435,175 375,245 322,218" />
+        <path fill="none" stroke="url(#swirlGoldBlue)" stroke-width="12" stroke-linecap="round" opacity="0.68"
+          d="M1045,150 C1155,70 1305,75 1375,145 C1435,205 1350,285 1280,242 C1232,212 1255,148 1315,154" />
+        <path fill="none" stroke="#7DD3FC" stroke-width="4" stroke-linecap="round" stroke-opacity="0.7"
+          d="M1075,125 C1165,58 1295,62 1355,122" />
+      </g>
+
+      <g class="swirl-reverse">
+        <path fill="none" stroke="url(#swirlIndigoTeal)" stroke-width="9" stroke-linecap="round" opacity="0.58"
+          d="M-40,365 C190,305 360,445 565,375 C770,305 940,430 1165,355 C1305,308 1395,350 1480,320" />
+        <path fill="none" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="14 10" stroke-opacity="0.52"
+          d="M35,388 C210,335 370,468 575,398 C780,328 950,452 1175,378" />
+        <path fill="none" stroke="#52AEA3" stroke-width="4" stroke-linecap="round" stroke-opacity="0.5"
+          d="M180,535 C380,485 590,575 810,515 C1030,455 1220,545 1420,485" />
+      </g>
+
+      <g opacity="0.92">
+        <circle cx="190" cy="195" r="24" fill="url(#planetSapphire)" />
+        <ellipse cx="190" cy="195" rx="44" ry="10" transform="rotate(-18 190 195)" fill="none" stroke="#7DD3FC" stroke-width="2.2" stroke-opacity="0.72" />
+        <circle cx="1260" cy="225" r="18" fill="url(#planetSunGold)" filter="url(#softGlow)" />
+        <circle cx="115" cy="510" r="12" fill="url(#planetSapphire)" />
+      </g>
+
+      <g id="constellationLayer" filter="url(#starGlow)"></g>
+    </svg>
+  </div>
+
+  <div class="content-wrapper">
+    <div class="navbar-wrap">
+      <nav class="navbar navbar-expand-lg nav-pill-bar container px-3 py-2" id="mainNav">
+        <a class="navbar-brand d-flex align-items-center gap-2 m-0" href="index.html">
+          <div class="brand-logo-box">
+            <img src="LDK.jpg" alt="Logo UKM LDK Al-Izzah UIN SU" />
+          </div>
+          <div>
+            <div class="fw-bold lh-1" style="font-size: 0.96rem; color: #1A2E26;">LDK Al-Izzah</div>
+            <small class="fw-semibold" style="font-size: 0.72rem; color: var(--sage-dark);">UIN Sumatera Utara</small>
+          </div>
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navMenuCollapse" aria-controls="navMenuCollapse" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMenuCollapse">
+          <ul class="navbar-nav mx-auto align-items-lg-center gap-1 my-2 my-lg-0">
+            <li class="nav-item">
+              <a class="nav-link nav-link-pill" href="index.html#beranda">Beranda</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-link-pill" href="index.html#tentang-kami">Tentang Kami</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-link-pill" href="index.html#kegiatan">Kegiatan &amp; Berita</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-link-pill active" href="daftar.html">Daftar Kader</a>
+            </li>
+          </ul>
+
+          <div class="d-flex align-items-center gap-2">
+            <a href="index.html" class="btn-mint-soft btn-sm px-3 py-2">
+              <i class="bi bi-arrow-left me-1"></i> Kembali ke Beranda
+            </a>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <main class="register-center-main">
+      <div class="register-center-wrap" data-aos="fade-up">
+        <div class="glass-card p-4 p-md-5">
+          <div class="ambient-blob blob-mint"></div>
+          <div class="ambient-blob blob-lime"></div>
+
+          <div class="card-content-layer">
+            <div class="reg-header-banner">
+              <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-3">
+                <div class="reg-logo-badge">
+                  <img src="LDK.jpg" alt="Logo UKM LDK Al-Izzah UIN SU" />
+                </div>
+                <div>
+                  <span class="soft-badge mb-2" style="background: var(--lime); border-color: var(--lime);">
+                    <i class="bi bi-person-plus-fill"></i> Form Pendaftaran Kader
+                  </span>
+                  <h1 class="h4 fw-bold mb-1 text-white">Bergabung Bersama UKM LDK Al-Izzah</h1>
+                  <p class="small mb-0" style="color: rgba(255, 255, 255, 0.92);">
+                    Universitas Islam Negeri Sumatera Utara • Medan
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <form id="formDaftarKader">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="namaLengkap" class="form-label">Nama Lengkap *</label>
+                  <input type="text" class="form-control" id="namaLengkap" placeholder="Contoh: Ahmad Fauzi" required />
+                </div>
+
+                <div class="col-md-6">
+                  <label for="nimMahasiswa" class="form-label">NIM *</label>
+                  <input type="text" class="form-control" id="nimMahasiswa" placeholder="Contoh: 070123xxxx" required />
+                </div>
+
+                <div class="col-md-6">
+                  <label for="fakultasAsal" class="form-label">Fakultas *</label>
+                  <select class="form-select" id="fakultasAsal" required>
+                    <option value="" selected disabled>Pilih Fakultas UINSU</option>
+                    <option value="Fakultas Sains dan Teknologi (FST)">Fakultas Sains dan Teknologi (FST)</option>
+                    <option value="Fakultas Ilmu Tarbiyah dan Keguruan (FITK)">Fakultas Ilmu Tarbiyah dan Keguruan (FITK)</option>
+                    <option value="Fakultas Syariah dan Hukum (FSH)">Fakultas Syariah dan Hukum (FSH)</option>
+                    <option value="Fakultas Ekonomi dan Bisnis Islam (FEBI)">Fakultas Ekonomi dan Bisnis Islam (FEBI)</option>
+                    <option value="Fakultas Dakwah dan Komunikasi (FDK)">Fakultas Dakwah dan Komunikasi (FDK)</option>
+                    <option value="Fakultas Ushuluddin dan Studi Islam (FUSI)">Fakultas Ushuluddin dan Studi Islam (FUSI)</option>
+                    <option value="Fakultas Ilmu Kesehatan Masyarakat (FKM)">Fakultas Ilmu Kesehatan Masyarakat (FKM)</option>
+                    <option value="Fakultas Ilmu Sosial (FIS)">Fakultas Ilmu Sosial (FIS)</option>
+                  </select>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="programStudi" class="form-label">Program Studi &amp; Angkatan *</label>
+                  <input type="text" class="form-control" id="programStudi" placeholder="Contoh: Ilmu Komputer / 2024" required />
+                </div>
+
+                <div class="col-md-6">
+                  <label for="noWhatsApp" class="form-label">Nomor WhatsApp *</label>
+                  <input type="tel" class="form-control" id="noWhatsApp" placeholder="Contoh: 0822xxxxxxxx" required />
+                </div>
+
+                <div class="col-md-6">
+                  <label for="emailKampus" class="form-label">Email Aktif *</label>
+                  <input type="email" class="form-control" id="emailKampus" placeholder="nama@uinsu.ac.id" required />
+                </div>
+
+                <div class="col-12">
+                  <label for="bidangMinat" class="form-label">Bidang / Minat Pembinaan *</label>
+                  <select class="form-select" id="bidangMinat" required>
+                    <option value="" selected disabled>Pilih Bidang Minat</option>
+                    <option value="Kaderisasi & Pembinaan">Kaderisasi &amp; Pembinaan</option>
+                    <option value="Syiar, Kajian & Media">Syiar, Kajian &amp; Media</option>
+                    <option value="Keakhwatan & Muslimah">Keakhwatan &amp; Muslimah</option>
+                    <option value="Humas, Sosial & Kolaborasi LDF">Humas, Sosial &amp; Kolaborasi LDF</option>
+                    <option value="Kewirausahaan & Dana Usaha">Kewirausahaan &amp; Dana Usaha</option>
+                  </select>
+                </div>
+
+                <div class="col-12">
+                  <label for="motivasiBergabung" class="form-label">Motivasi Bergabung dengan LDK Al-Izzah *</label>
+                  <textarea class="form-control" id="motivasiBergabung" rows="3" placeholder="Ceritakan singkat motivasimu dalam berdakwah dan bertumbuh bersama LDK Al-Izzah..." required></textarea>
+                </div>
+
+                <div class="col-12 pt-2">
+                  <button type="submit" class="btn btn-submit-kader w-100" id="btnSubmitDaftar">
+                    <i class="bi bi-check-circle-fill me-1"></i> Kirim Pendaftaran Kader
+                  </button>
+                </div>
+              </div>
+
+              <div class="alert mt-3 mb-0 d-none rounded-4 fw-semibold small" id="daftarAlertBox" style="background: rgba(174, 221, 203, 0.88); border-color: var(--sage); color: var(--ink);"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="py-3 border-top" style="border-color: rgba(82, 174, 163, 0.25) !important;">
+      <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+        <div class="d-flex align-items-center gap-2">
+          <img src="LDK.jpg" alt="Logo LDK Al-Izzah" style="height: 26px; width: auto; border-radius: 6px;" />
+          <span class="small fw-semibold" style="color: rgba(236, 248, 241, 0.92);">UKM LDK Al-Izzah UIN Sumatera Utara • Medan</span>
+        </div>
+        <a href="index.html" class="soft-badge text-decoration-none"><i class="bi bi-house-fill"></i> Beranda Utama</a>
+      </div>
+    </footer>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCjvhF-XZbW4E-M-ooT3t2P2H07XTX011s",
+      authDomain: "ldk-al-izzah-uinsu.firebaseapp.com",
+      projectId: "ldk-al-izzah-uinsu",
+      storageBucket: "ldk-al-izzah-uinsu.firebasestorage.app",
+      messagingSenderId: "815095721416",
+      appId: "1:815095721416:web:a67f6270a10369352224fd",
+      measurementId: "G-33Z4ZDQDZ6"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    window.simpanPendaftaranKaderFirestore = async function (payload) {
+      const docRef = await addDoc(collection(db, "pendaftaran_kader"), {
+        ...payload,
+        status: "Menunggu Verifikasi",
+        sumber: "daftar-ldk-al-izzah",
+        dibuatPada: serverTimestamp()
+      });
+      return docRef.id;
+    };
+  </script>
+
+  <script>
+    AOS.init({ duration: 650, easing: "ease-out-cubic", once: true });
+
+    window.addEventListener("scroll", () => {
+      const nav = document.getElementById("mainNav");
+      if (nav) {
+        if (window.scrollY > 24) nav.classList.add("scrolled");
+        else nav.classList.remove("scrolled");
+      }
+    });
+
+    (function populateStarryCosmos() {
+      const cosmos = document.getElementById("vangoghCosmos");
+      const constellationLayer = document.getElementById("constellationLayer");
+      const svgNS = "http://www.w3.org/2000/svg";
+
+      const shapes = [
+        { pts: [[0, 20], [45, 0], [95, 25], [70, 75], [20, 65]], branch: [[95, 25], [135, 50]] },
+        { pts: [[10, 40], [55, 10], [105, 42], [80, 90], [30, 82]], branch: [[55, 10], [65, -25]] },
+        { pts: [[0, 15], [50, 0], [90, 35], [65, 80]], branch: [[50, 0], [85, -20]] },
+        { pts: [[0, 30], [40, 5], [85, 20], [120, 0], [105, 55]], branch: [[85, 20], [70, 65]] },
+        { pts: [[15, 0], [60, 25], [40, 70], [85, 95], [125, 65]], branch: null },
+        { pts: [[0, 45], [42, 15], [88, 30], [125, 5]], branch: [[42, 15], [30, -20]] },
+        { pts: [[20, 0], [70, 12], [95, 55], [45, 80], [0, 50], [20, 0]], branch: [[95, 55], [130, 75]] },
+        { pts: [[0, 10], [48, 38], [92, 14], [130, 48]], branch: [[48, 38], [52, 82]] }
+      ];
+
+      const cols = 6;
+      const rows = 4;
+      const cellW = 1440 / cols;
+      const cellH = 900 / rows;
+
+      if (constellationLayer) {
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            if ((r === 1 && c === 0) || (r === 2 && c === 5)) continue;
+
+            const shape = shapes[(r * cols + c + Math.floor(Math.random() * shapes.length)) % shapes.length];
+            const scale = (0.65 + Math.random() * 0.45).toFixed(2);
+            const baseRot = Math.floor(Math.random() * 360);
+
+            const originX = Math.round(c * cellW + 25 + Math.random() * (cellW - 95));
+            const originY = Math.round(r * cellH + 20 + Math.random() * (cellH - 85));
+
+            const group = document.createElementNS(svgNS, "g");
+            group.setAttribute("class", "constellation-cluster");
+
+            group.style.setProperty("--mx1", `${(Math.random() * 56 - 28).toFixed(1)}px`);
+            group.style.setProperty("--my1", `${(Math.random() * 48 - 24).toFixed(1)}px`);
+            group.style.setProperty("--mx2", `${(Math.random() * 56 - 28).toFixed(1)}px`);
+            group.style.setProperty("--my2", `${(Math.random() * 48 - 24).toFixed(1)}px`);
+            group.style.setProperty("--rot1", `${(Math.random() * 14 - 7).toFixed(1)}deg`);
+            group.style.setProperty("--rot2", `${(Math.random() * 14 - 7).toFixed(1)}deg`);
+            group.style.setProperty("--dur", `${(12 + Math.random() * 14).toFixed(1)}s`);
+            group.style.setProperty("--delay", `${(-Math.random() * 12).toFixed(1)}s`);
+
+            const posWrap = document.createElementNS(svgNS, "g");
+            posWrap.setAttribute("transform", `translate(${originX}, ${originY}) rotate(${baseRot}) scale(${scale})`);
+
+            const poly = document.createElementNS(svgNS, "polyline");
+            poly.setAttribute("class", "constellation-line");
+            poly.setAttribute("points", shape.pts.map(p => p.join(",")).join(" "));
+            poly.style.setProperty("--ldur", `${(3.5 + Math.random() * 4).toFixed(1)}s`);
+            poly.style.setProperty("--ldelay", `${(-Math.random() * 4).toFixed(1)}s`);
+            posWrap.appendChild(poly);
+
+            const allNodes = [...shape.pts];
+
+            if (shape.branch) {
+              const line = document.createElementNS(svgNS, "line");
+              line.setAttribute("class", "constellation-line");
+              line.setAttribute("x1", shape.branch[0][0]);
+              line.setAttribute("y1", shape.branch[0][1]);
+              line.setAttribute("x2", shape.branch[1][0]);
+              line.setAttribute("y2", shape.branch[1][1]);
+              posWrap.appendChild(line);
+              allNodes.push(shape.branch[1]);
+            }
+
+            allNodes.forEach(([nx, ny], idx) => {
+              const dot = document.createElementNS(svgNS, "circle");
+              dot.setAttribute("class", "constellation-star");
+              dot.setAttribute("cx", nx);
+              dot.setAttribute("cy", ny);
+              dot.setAttribute("r", (idx === 1 ? 3.8 : 2.5 + Math.random() * 1.1).toFixed(1));
+              dot.setAttribute("fill", "#FFFFFF");
+              dot.style.animationDelay = `${(Math.random() * 3.5).toFixed(1)}s`;
+              posWrap.appendChild(dot);
+            });
+
+            group.appendChild(posWrap);
+            constellationLayer.appendChild(group);
+          }
+        }
+      }
+
+      if (cosmos) {
+        for (let i = 0; i < 140; i++) {
+          const star = document.createElement("span");
+          star.className = "star-point";
+          const px = (Math.random() * 2.4 + 0.9).toFixed(1);
+          star.style.width = `${px}px`;
+          star.style.height = `${px}px`;
+          star.style.top = `${(Math.random() * 98).toFixed(2)}%`;
+          star.style.left = `${(Math.random() * 99).toFixed(2)}%`;
+          star.style.setProperty("--d", `${(Math.random() * 3.5 + 1.8).toFixed(1)}s`);
+          star.style.animationDelay = `${(Math.random() * 4.5).toFixed(1)}s`;
+          cosmos.appendChild(star);
+        }
+      }
+    })();
+
+    const formDaftar = document.getElementById("formDaftarKader");
+    if (formDaftar) {
+      formDaftar.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById("btnSubmitDaftar");
+        const alertBox = document.getElementById("daftarAlertBox");
+
+        const payload = {
+          namaLengkap: document.getElementById("namaLengkap").value.trim(),
+          nim: document.getElementById("nimMahasiswa").value.trim(),
+          fakultas: document.getElementById("fakultasAsal").value,
+          programStudi: document.getElementById("programStudi").value.trim(),
+          whatsapp: document.getElementById("noWhatsApp").value.trim(),
+          email: document.getElementById("emailKampus").value.trim(),
+          bidangMinat: document.getElementById("bidangMinat").value,
+          motivasi: document.getElementById("motivasiBergabung").value.trim()
+        };
+
+        btn.disabled = true;
+        btn.innerHTML = `<span class="spinner-border spinner-border-sm me-1"></span> Mengirim Pendaftaran...`;
+        alertBox.classList.remove("d-none");
+        alertBox.textContent = "Memproses data pendaftaran kader LDK Al-Izzah...";
+
+        try {
+          if (typeof window.simpanPendaftaranKaderFirestore === "function") {
+            const docId = await window.simpanPendaftaranKaderFirestore(payload);
+            alertBox.textContent = `Barakallahu fiik! Pendaftaran atas nama ${payload.namaLengkap} berhasil dikirim (Kode: ${docId}).`;
+          } else {
+            alertBox.textContent = `Barakallahu fiik! Pendaftaran atas nama ${payload.namaLengkap} telah tercatat.`;
+          }
+          formDaftar.reset();
+        } catch (err) {
+          alertBox.textContent = `Gagal mengirim pendaftaran: ${err.message || err}`;
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = `<i class="bi bi-check-circle-fill me-1"></i> Kirim Pendaftaran Kader`;
+        }
+      });
+    }
+  </script>
+</body>
+</html>

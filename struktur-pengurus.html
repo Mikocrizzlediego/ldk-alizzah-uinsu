@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Struktur Pengurus • UKM LDK Al-Izzah UIN Sumatera Utara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #010302;
+      --sage: #52AEA3;
+      --sage-dark: #2E7D73;
+      --teal-deep: #18423D;
+      --mint: #AEDDCB;
+      --mint-soft: #E5F5EE;
+      --ivory: #F7F8F3;
+      --lime: #AADF87;
+      --lime-soft: #EEF9E5;
+      --coral-accent: #FA576B;
+      --ink: #1B5E20;
+      --ink-soft: #3D5A48;
+      --text-main: #183632;
+      --text-muted: #56736E;
+      --shadow-soft: 0 12px 30px -8px rgba(82, 174, 163, 0.16);
+      --shadow-card: 0 18px 42px -12px rgba(0, 0, 0, 0.48);
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: "Space Grotesk", sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* =========================================================
+       LATAR KOSMOS BINTANG & RASI BINTANG
+    ========================================================= */
+    .vangogh-cosmos {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      background-color: #010302;
+    }
+
+    .cosmos-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .swirl-slow { animation: swirlMotionA 16s ease-in-out infinite alternate; transform-origin: center; }
+    .swirl-reverse { animation: swirlMotionB 20s ease-in-out infinite alternate; transform-origin: center; }
+
+    @keyframes swirlMotionA {
+      0% { transform: translate3d(-1.5%, -6px, 0) rotate(-0.8deg) scale(0.99); }
+      100% { transform: translate3d(1.5%, 8px, 0) rotate(0.9deg) scale(1.025); }
+    }
+    @keyframes swirlMotionB {
+      0% { transform: translate3d(1.5%, 6px, 0) rotate(0.7deg) scale(1.02); }
+      100% { transform: translate3d(-1.5%, -8px, 0) rotate(-0.8deg) scale(0.99); }
+    }
+
+    .dome-breathe {
+      animation: domePulse 9s ease-in-out infinite alternate;
+      transform-origin: center;
+    }
+
+    @keyframes domePulse {
+      0% { opacity: 0.72; transform: scale(0.97); }
+      100% { opacity: 1; transform: scale(1.04); }
+    }
+
+    .constellation-cluster {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: constellationRandomFloat var(--dur, 18s) ease-in-out infinite alternate;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes constellationRandomFloat {
+      0% { transform: translate3d(0px, 0px, 0) rotate(0deg) scale(1); }
+      50% { transform: translate3d(var(--mx1, 18px), var(--my1, -14px), 0) rotate(var(--rot1, 4deg)) scale(1.03); }
+      100% { transform: translate3d(var(--mx2, -22px), var(--my2, 16px), 0) rotate(var(--rot2, -5deg)) scale(0.97); }
+    }
+
+    .constellation-line {
+      fill: none;
+      stroke: url(#constellationLineGrad);
+      stroke-width: 1.35;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      animation: lineShimmer var(--ldur, 5s) ease-in-out infinite alternate;
+      animation-delay: var(--ldelay, 0s);
+    }
+
+    @keyframes lineShimmer {
+      0% { opacity: 0.32; }
+      100% { opacity: 0.9; }
+    }
+
+    .constellation-star {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: starTwinkleConstellation 3.6s ease-in-out infinite;
+    }
+
+    .constellation-star:nth-child(even) { animation-delay: 1.3s; }
+
+    @keyframes starTwinkleConstellation {
+      0%, 100% { opacity: 0.55; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.35); }
+    }
+
+    .star-point {
+      position: absolute;
+      border-radius: 50%;
+      background: #FFF9E6;
+      box-shadow: 0 0 8px rgba(255, 236, 179, 0.95), 0 0 16px rgba(96, 165, 250, 0.65);
+      animation: blinkStar var(--d, 3.2s) ease-in-out infinite;
+    }
+
+    @keyframes blinkStar {
+      0%, 100% { opacity: 0.2; transform: scale(0.75); }
+      50% { opacity: 1; transform: scale(1.35); }
+    }
+
+    .content-wrapper {
+      position: relative;
+      z-index: 1;
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* =========================================================
+       NAVBAR PILL
+    ========================================================= */
+    .navbar-wrap { position: sticky; top: 14px; z-index: 1030; padding: 0 12px; }
+    .nav-pill-bar {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid var(--mint);
+      border-radius: 999px;
+      box-shadow: var(--shadow-soft);
+      transition: box-shadow 0.3s ease, background 0.3s ease;
+    }
+    .nav-pill-bar.scrolled { background: rgba(255, 255, 255, 0.98); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45); }
+
+    .brand-logo-box {
+      width: 42px; height: 46px; border-radius: 8px; background: #FFFFFF;
+      border: 1px solid rgba(27, 94, 32, 0.18); padding: 2px;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .brand-logo-box img { width: 100%; height: 100%; object-fit: contain; }
+
+    .nav-link-pill { color: #374151 !important; font-weight: 600; font-size: 0.85rem; padding: 7px 14px !important; border-radius: 999px; transition: all 0.22s ease; }
+    .nav-link-pill:hover, .nav-link-pill.active {
+      background: var(--sage); color: #FFFFFF !important; box-shadow: 0 6px 16px rgba(82, 174, 163, 0.35);
+    }
+
+    .soft-badge {
+      display: inline-flex; align-items: center; gap: 7px; padding: 6px 15px; border-radius: 999px;
+      background: rgba(174, 221, 203, 0.94); border: 1px solid rgba(82, 174, 163, 0.45);
+      color: var(--ink); font-weight: 700; font-size: 0.78rem;
+    }
+
+    .btn-sage {
+      background: var(--sage); color: #FFFFFF; border: none; border-radius: 999px; padding: 10px 20px;
+      font-weight: 700; font-size: 0.88rem; box-shadow: 0 8px 20px rgba(82, 174, 163, 0.35);
+      transition: transform 0.22s var(--ease-spring), background 0.22s ease;
+    }
+    .btn-sage:hover { background: var(--sage-dark); color: #FFFFFF; transform: translateY(-2px); }
+
+    .btn-mint-soft {
+      background: rgba(174, 221, 203, 0.94); color: var(--text-main); border: 1px solid rgba(82, 174, 163, 0.4);
+      border-radius: 999px; padding: 10px 20px; font-weight: 700; font-size: 0.88rem; transition: all 0.22s ease;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .btn-mint-soft:hover { background: var(--lime); color: var(--ink); transform: translateY(-2px); }
+
+    /* =========================================================
+       HEADER & KARTU KABINET (LOGO DI PINGGIR TENGAH, TANPA WATERMARK)
+    ========================================================= */
+    .page-top-title {
+      color: #F7FBFF;
+      text-shadow: 0 4px 22px rgba(0, 0, 0, 0.78);
+    }
+
+    .title-accent-bar {
+      width: 44px;
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--sage), var(--lime));
+      margin: 8px auto 10px;
+    }
+
+    .page-top-sub {
+      color: rgba(235, 245, 255, 0.9);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
+      max-width: 560px;
+      margin: 0 auto;
+      font-size: 0.94rem;
+    }
+
+    .cabinet-shell-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--mint);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.3s var(--ease-spring), box-shadow 0.28s ease;
+    }
+
+    .cabinet-shell-card:hover {
+      box-shadow: 0 22px 48px rgba(82, 174, 163, 0.24);
+    }
+
+    .cabinet-hero-panel {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(125deg, var(--teal-deep) 0%, var(--sage-dark) 54%, var(--sage) 100%);
+      padding: 28px 30px;
+      color: #FFFFFF;
+    }
+
+    .cabinet-hero-panel.is-past {
+      background: linear-gradient(125deg, #133531 0%, var(--teal-deep) 56%, var(--sage-dark) 100%);
+    }
+
+    .cabinet-flex-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (min-width: 768px) {
+      .cabinet-flex-row {
+        flex-direction: row;
+        align-items: center;
+        gap: 28px;
+      }
+    }
+
+    .cabinet-logo-frame {
+      width: 118px;
+      height: 118px;
+      border-radius: 24px;
+      background: #FFFFFF;
+      border: 2px solid var(--mint);
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.24);
+    }
+
+    .cabinet-logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 14px;
+    }
+
+    .cabinet-kicker {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--mint-soft);
+      margin-bottom: 4px;
+    }
+
+    .cabinet-title {
+      font-size: clamp(1.28rem, 2.4vw, 1.72rem);
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+    }
+
+    .meta-pill-period {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.76rem;
+      padding: 5px 13px;
+      border-radius: 999px;
+    }
+
+    .meta-pill-active {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #F59E0B;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.72rem;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      padding: 5px 13px;
+      border-radius: 999px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+    }
+
+    .meta-pill-archive {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--lime-soft);
+      color: var(--teal-deep);
+      font-weight: 800;
+      font-size: 0.72rem;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      padding: 5px 13px;
+      border-radius: 999px;
+    }
+
+    .cabinet-section-label {
+      font-size: 0.73rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--mint-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 15px;
+      margin-bottom: 5px;
+    }
+
+    .cabinet-desc-text {
+      font-size: 0.88rem;
+      line-height: 1.72;
+      color: rgba(255, 255, 255, 0.94);
+      max-width: 780px;
+      margin-bottom: 0;
+    }
+
+    /* =========================================================
+       TOMBOL TOGGLE "BAGAN STRUKTUR KEPENGURUSAN"
+    ========================================================= */
+    .bagan-toggle-bar {
+      width: 100%;
+      background: #FFFFFF;
+      border: none;
+      padding: 16px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.22s ease;
+    }
+
+    .bagan-toggle-bar:hover {
+      background: var(--mint-soft);
+    }
+
+    .bagan-toggle-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--teal-deep);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bagan-chevron-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--mint-soft);
+      color: var(--sage-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      transition: transform 0.32s var(--ease-spring), background 0.22s ease, color 0.22s ease;
+    }
+
+    .bagan-toggle-bar[aria-expanded="true"] .bagan-chevron-btn {
+      transform: rotate(180deg);
+      background: var(--sage);
+      color: #FFFFFF;
+    }
+
+    /* =========================================================
+       BAGAN STRUKTUR DINAMIS (TERBUKA SAAT DIKLIK)
+    ========================================================= */
+    .bagan-drawer-panel {
+      display: none;
+      background: linear-gradient(160deg, var(--teal-deep) 0%, var(--sage-dark) 52%, var(--sage) 100%);
+      border-top: 1.5px solid var(--mint);
+      padding: 28px 22px 32px;
+    }
+
+    .bagan-drawer-panel.is-open {
+      display: block;
+      animation: baganReveal 0.42s var(--ease-smooth) forwards;
+    }
+
+    @keyframes baganReveal {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .bagan-stage-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--lime);
+      color: var(--teal-deep);
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 999px;
+    }
+
+    .bagan-connector-v {
+      width: 2px;
+      height: 24px;
+      background: rgba(237, 249, 229, 0.75);
+      margin: 0 auto;
+    }
+
+    .pengurus-card {
+      background: var(--ivory);
+      border: 1.5px solid var(--mint);
+      border-radius: 20px;
+      padding: 15px 12px;
+      text-align: center;
+      height: 100%;
+      box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.24);
+      transition: transform 0.28s var(--ease-spring), border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .pengurus-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--lime);
+      box-shadow: 0 16px 32px -10px rgba(0, 0, 0, 0.34);
+    }
+
+    .pengurus-card.is-ketum {
+      background: #FFFFFF;
+      border-color: var(--lime);
+      box-shadow: 0 14px 30px -10px rgba(170, 223, 135, 0.42);
+    }
+
+    .pengurus-foto-wrap {
+      width: 78px;
+      height: 78px;
+      border-radius: 18px;
+      overflow: hidden;
+      margin: 0 auto 10px;
+      border: 2px solid var(--sage);
+      background: var(--mint-soft);
+    }
+
+    .pengurus-card.is-ketum .pengurus-foto-wrap {
+      width: 90px;
+      height: 90px;
+      border-color: var(--sage-dark);
+    }
+
+    .pengurus-foto-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .pengurus-jabatan {
+      font-size: 0.69rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--sage-dark);
+      margin-bottom: 2px;
+    }
+
+    .pengurus-nama {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--teal-deep);
+      line-height: 1.3;
+      margin-bottom: 2px;
+    }
+
+    .pengurus-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .dept-box {
+      background: rgba(247, 248, 243, 0.96);
+      border: 1.5px solid var(--mint);
+      border-radius: 22px;
+      padding: 15px 14px;
+      height: 100%;
+      box-shadow: 0 12px 26px -12px rgba(0, 0, 0, 0.2);
+    }
+
+    .dept-title-pill {
+      background: var(--teal-deep);
+      color: #FFFFFF;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .archive-section-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 42px 0 22px;
+    }
+
+    .archive-section-divider::before,
+    .archive-section-divider::after {
+      content: "";
+      flex: 1;
+      height: 1.5px;
+      background: rgba(174, 221, 203, 0.35);
+    }
+
+    .archive-divider-badge {
+      background: rgba(24, 66, 61, 0.88);
+      border: 1.5px solid var(--mint);
+      color: var(--mint-soft);
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 7px 18px;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <div class="vangogh-cosmos" id="vangoghCosmos" aria-hidden="true">
+    <svg class="cosmos-svg" id="cosmosSvg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="auroraCobaltSage" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#1D4ED8" stop-opacity="0.18" />
+          <stop offset="25%" stop-color="#38BDF8" stop-opacity="0.58" />
+          <stop offset="52%" stop-color="#52AEA3" stop-opacity="0.68" />
+          <stop offset="78%" stop-color="#6366F1" stop-opacity="0.52" />
+          <stop offset="100%" stop-color="#FBBF24" stop-opacity="0.22" />
+        </linearGradient>
+        <linearGradient id="swirlGoldBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.62" />
+          <stop offset="42%" stop-color="#38BDF8" stop-opacity="0.46" />
+          <stop offset="76%" stop-color="#52AEA3" stop-opacity="0.52" />
+          <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.1" />
+        </linearGradient>
+        <linearGradient id="swirlIndigoTeal" x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#818CF8" stop-opacity="0.48" />
+          <stop offset="50%" stop-color="#52AEA3" stop-opacity="0.44" />
+          <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.18" />
+        </linearGradient>
+        <radialGradient id="planetSapphire" cx="32%" cy="28%" r="68%">
+          <stop offset="0%" stop-color="#BAE6FD" />
+          <stop offset="45%" stop-color="#2563EB" />
+          <stop offset="82%" stop-color="#1E1B4B" />
+          <stop offset="100%" stop-color="#030712" />
+        </radialGradient>
+        <radialGradient id="planetSunGold" cx="30%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#FFFBEB" />
+          <stop offset="45%" stop-color="#FBBF24" />
+          <stop offset="85%" stop-color="#D97706" />
+          <stop offset="100%" stop-color="#1C1917" />
+        </radialGradient>
+        <radialGradient id="domeSapphireGlow" cx="50%" cy="46%" r="54%">
+          <stop offset="0%" stop-color="#2563EB" stop-opacity="0.68" />
+          <stop offset="40%" stop-color="#1E3A8A" stop-opacity="0.44" />
+          <stop offset="75%" stop-color="#091636" stop-opacity="0.2" />
+          <stop offset="100%" stop-color="#010302" stop-opacity="0.95" />
+        </radialGradient>
+        <radialGradient id="domeCenterBeam" cx="50%" cy="44%" r="28%">
+          <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28" />
+          <stop offset="55%" stop-color="#2563EB" stop-opacity="0.12" />
+          <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="constellationLineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.9" />
+          <stop offset="50%" stop-color="#7DD3FC" stop-opacity="0.72" />
+          <stop offset="100%" stop-color="#BAE6FD" stop-opacity="0.88" />
+        </linearGradient>
+        <filter id="impastoBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8" /></filter>
+        <filter id="domeBlur" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="14" /></filter>
+        <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="13" result="blur" />
+          <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+        <filter id="starGlow" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="2.8" result="blur" />
+          <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
+
+      <rect width="1440" height="900" fill="url(#domeSapphireGlow)" />
+      <ellipse cx="720" cy="400" rx="520" ry="340" fill="url(#domeCenterBeam)" filter="url(#domeBlur)" class="dome-breathe" />
+
+      <g class="swirl-slow">
+        <path fill="url(#auroraCobaltSage)" filter="url(#impastoBlur)"
+          d="M-60,-20 L1500,-20 L1500,175 C1320,110 1210,245 1040,180 C870,115 760,210 560,130 C360,50 180,205 -60,130 Z" />
+        <path fill="none" stroke="url(#swirlGoldBlue)" stroke-width="11" stroke-linecap="round" opacity="0.72"
+          d="M60,155 C165,75 315,75 395,145 C465,205 385,285 315,245 C265,215 285,150 345,155" />
+        <path fill="none" stroke="#FDE047" stroke-width="3.5" stroke-linecap="round" stroke-opacity="0.75"
+          d="M90,130 C185,60 315,65 380,125 C435,175 375,245 322,218" />
+        <path fill="none" stroke="url(#swirlGoldBlue)" stroke-width="12" stroke-linecap="round" opacity="0.68"
+          d="M1045,150 C1155,70 1305,75 1375,145 C1435,205 1350,285 1280,242 C1232,212 1255,148 1315,154" />
+        <path fill="none" stroke="#7DD3FC" stroke-width="4" stroke-linecap="round" stroke-opacity="0.7"
+          d="M1075,125 C1165,58 1295,62 1355,122" />
+      </g>
+
+      <g class="swirl-reverse">
+        <path fill="none" stroke="url(#swirlIndigoTeal)" stroke-width="9" stroke-linecap="round" opacity="0.58"
+          d="M-40,365 C190,305 360,445 565,375 C770,305 940,430 1165,355 C1305,308 1395,350 1480,320" />
+        <path fill="none" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="14 10" stroke-opacity="0.52"
+          d="M35,388 C210,335 370,468 575,398 C780,328 950,452 1175,378" />
+        <path fill="none" stroke="#52AEA3" stroke-width="4" stroke-linecap="round" stroke-opacity="0.5"
+          d="M180,535 C380,485 590,575 810,515 C1030,455 1220,545 1420,485" />
+      </g>
+
+      <g opacity="0.92">
+        <circle cx="190" cy="195" r="24" fill="url(#planetSapphire)" />
+        <ellipse cx="190" cy="195" rx="44" ry="10" transform="rotate(-18 190 195)" fill="none" stroke="#7DD3FC" stroke-width="2.2" stroke-opacity="0.72" />
+        <circle cx="1260" cy="225" r="18" fill="url(#planetSunGold)" filter="url(#softGlow)" />
+        <circle cx="115" cy="510" r="12" fill="url(#planetSapphire)" />
+      </g>
+
+      <g id="constellationLayer" filter="url(#starGlow)"></g>
+    </svg>
+  </div>
+
+  <div class="content-wrapper">
+    <div class="navbar-wrap">
+      <nav class="navbar navbar-expand-lg nav-pill-bar container px-3 py-2" id="mainNav">
+        <a class="navbar-brand d-flex align-items-center gap-2 m-0" href="index.html">
+          <div class="brand-logo-box">
+            <img src="LDK.jpg" alt="Logo UKM LDK Al-Izzah UIN SU" />
+          </div>
+          <div>
+            <div class="fw-bold lh-1" style="font-size: 0.96rem; color: #1A2E26;">LDK Al-Izzah</div>
+            <small class="fw-semibold" style="font-size: 0.72rem; color: var(--sage-dark);">UIN Sumatera Utara</small>
+          </div>
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navMenuCollapse" aria-controls="navMenuCollapse" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMenuCollapse">
+          <ul class="navbar-nav mx-auto align-items-lg-center gap-1 my-2 my-lg-0">
+            <li class="nav-item">
+              <a class="nav-link nav-link-pill" href="index.html#beranda">Beranda</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-link-pill" href="index.html#tentang-kami">Tentang Kami</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-link-pill active" href="struktur-pengurus.html">Struktur Pengurus</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-link-pill" href="index.html#kegiatan">Kegiatan &amp; Berita</a>
+            </li>
+          </ul>
+
+          <div class="d-flex align-items-center gap-2">
+            <a href="daftar.html" class="btn btn-sage btn-sm px-3 py-2">
+              <i class="bi bi-person-plus-fill me-1"></i> Daftar
+            </a>
+            <a href="index.html" class="btn-mint-soft btn-sm px-3 py-2">
+              <i class="bi bi-house-fill me-1"></i> Beranda
+            </a>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <main class="container py-4 py-md-5 flex-grow-1" style="max-width: 1020px;">
+      <div class="text-center mb-4" data-aos="fade-up">
+        <h1 class="fw-bold display-6 mb-1 page-top-title">Struktur Kepengurusan</h1>
+        <div class="title-accent-bar"></div>
+        <p class="page-top-sub">
+          Mengenal pengurus dan struktur UKM LDK Al-Izzah UIN Sumatera Utara secara lebih dekat
+        </p>
+      </div>
+
+      <div id="currentCabinetContainer" data-aos="fade-up" data-aos-delay="80"></div>
+
+      <div class="archive-section-divider" data-aos="fade-up">
+        <span class="archive-divider-badge"><i class="bi bi-clock-history me-1"></i> Kepengurusan Periode Lalu</span>
+      </div>
+
+      <div class="d-flex flex-column gap-4" id="pastCabinetsContainer" data-aos="fade-up" data-aos-delay="100"></div>
+    </main>
+
+    <footer class="py-4 mt-4 border-top" style="border-color: rgba(82, 174, 163, 0.25) !important;">
+      <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+        <div class="d-flex align-items-center gap-2">
+          <img src="LDK.jpg" alt="Logo LDK Al-Izzah" style="height: 28px; width: auto; border-radius: 6px;" />
+          <span class="small fw-semibold" style="color: rgba(236, 248, 241, 0.92);">UKM LDK Al-Izzah UIN Sumatera Utara • Medan</span>
+        </div>
+        <a href="index.html" class="soft-badge text-decoration-none"><i class="bi bi-arrow-left"></i> Kembali ke Beranda</a>
+      </div>
+    </footer>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <script>
+    AOS.init({ duration: 650, easing: "ease-out-cubic", once: true });
+
+    window.addEventListener("scroll", () => {
+      const nav = document.getElementById("mainNav");
+      if (nav) {
+        if (window.scrollY > 24) nav.classList.add("scrolled");
+        else nav.classList.remove("scrolled");
+      }
+    });
+
+    (function populateStarryCosmos() {
+      const cosmos = document.getElementById("vangoghCosmos");
+      const constellationLayer = document.getElementById("constellationLayer");
+      const svgNS = "http://www.w3.org/2000/svg";
+
+      const shapes = [
+        { pts: [[0, 20], [45, 0], [95, 25], [70, 75], [20, 65]], branch: [[95, 25], [135, 50]] },
+        { pts: [[10, 40], [55, 10], [105, 42], [80, 90], [30, 82]], branch: [[55, 10], [65, -25]] },
+        { pts: [[0, 15], [50, 0], [90, 35], [65, 80]], branch: [[50, 0], [85, -20]] },
+        { pts: [[0, 30], [40, 5], [85, 20], [120, 0], [105, 55]], branch: [[85, 20], [70, 65]] },
+        { pts: [[15, 0], [60, 25], [40, 70], [85, 95], [125, 65]], branch: null },
+        { pts: [[0, 45], [42, 15], [88, 30], [125, 5]], branch: [[42, 15], [30, -20]] },
+        { pts: [[20, 0], [70, 12], [95, 55], [45, 80], [0, 50], [20, 0]], branch: [[95, 55], [130, 75]] },
+        { pts: [[0, 10], [48, 38], [92, 14], [130, 48]], branch: [[48, 38], [52, 82]] }
+      ];
+
+      const cols = 6;
+      const rows = 4;
+      const cellW = 1440 / cols;
+      const cellH = 900 / rows;
+
+      if (constellationLayer) {
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            if ((r === 1 && c === 0) || (r === 2 && c === 5)) continue;
+
+            const shape = shapes[(r * cols + c + Math.floor(Math.random() * shapes.length)) % shapes.length];
+            const scale = (0.65 + Math.random() * 0.45).toFixed(2);
+            const baseRot = Math.floor(Math.random() * 360);
+
+            const originX = Math.round(c * cellW + 25 + Math.random() * (cellW - 95));
+            const originY = Math.round(r * cellH + 20 + Math.random() * (cellH - 85));
+
+            const group = document.createElementNS(svgNS, "g");
+            group.setAttribute("class", "constellation-cluster");
+
+            group.style.setProperty("--mx1", `${(Math.random() * 56 - 28).toFixed(1)}px`);
+            group.style.setProperty("--my1", `${(Math.random() * 48 - 24).toFixed(1)}px`);
+            group.style.setProperty("--mx2", `${(Math.random() * 56 - 28).toFixed(1)}px`);
+            group.style.setProperty("--my2", `${(Math.random() * 48 - 24).toFixed(1)}px`);
+            group.style.setProperty("--rot1", `${(Math.random() * 14 - 7).toFixed(1)}deg`);
+            group.style.setProperty("--rot2", `${(Math.random() * 14 - 7).toFixed(1)}deg`);
+            group.style.setProperty("--dur", `${(12 + Math.random() * 14).toFixed(1)}s`);
+            group.style.setProperty("--delay", `${(-Math.random() * 12).toFixed(1)}s`);
+
+            const posWrap = document.createElementNS(svgNS, "g");
+            posWrap.setAttribute("transform", `translate(${originX}, ${originY}) rotate(${baseRot}) scale(${scale})`);
+
+            const poly = document.createElementNS(svgNS, "polyline");
+            poly.setAttribute("class", "constellation-line");
+            poly.setAttribute("points", shape.pts.map(p => p.join(",")).join(" "));
+            poly.style.setProperty("--ldur", `${(3.5 + Math.random() * 4).toFixed(1)}s`);
+            poly.style.setProperty("--ldelay", `${(-Math.random() * 4).toFixed(1)}s`);
+            posWrap.appendChild(poly);
+
+            const allNodes = [...shape.pts];
+
+            if (shape.branch) {
+              const line = document.createElementNS(svgNS, "line");
+              line.setAttribute("class", "constellation-line");
+              line.setAttribute("x1", shape.branch[0][0]);
+              line.setAttribute("y1", shape.branch[0][1]);
+              line.setAttribute("x2", shape.branch[1][0]);
+              line.setAttribute("y2", shape.branch[1][1]);
+              posWrap.appendChild(line);
+              allNodes.push(shape.branch[1]);
+            }
+
+            allNodes.forEach(([nx, ny], idx) => {
+              const dot = document.createElementNS(svgNS, "circle");
+              dot.setAttribute("class", "constellation-star");
+              dot.setAttribute("cx", nx);
+              dot.setAttribute("cy", ny);
+              dot.setAttribute("r", (idx === 1 ? 3.8 : 2.5 + Math.random() * 1.1).toFixed(1));
+              dot.setAttribute("fill", "#FFFFFF");
+              dot.style.animationDelay = `${(Math.random() * 3.5).toFixed(1)}s`;
+              posWrap.appendChild(dot);
+            });
+
+            group.appendChild(posWrap);
+            constellationLayer.appendChild(group);
+          }
+        }
+      }
+
+      if (cosmos) {
+        for (let i = 0; i < 140; i++) {
+          const star = document.createElement("span");
+          star.className = "star-point";
+          const px = (Math.random() * 2.4 + 0.9).toFixed(1);
+          star.style.width = `${px}px`;
+          star.style.height = `${px}px`;
+          star.style.top = `${(Math.random() * 98).toFixed(2)}%`;
+          star.style.left = `${(Math.random() * 99).toFixed(2)}%`;
+          star.style.setProperty("--d", `${(Math.random() * 3.5 + 1.8).toFixed(1)}s`);
+          star.style.animationDelay = `${(Math.random() * 4.5).toFixed(1)}s`;
+          cosmos.appendChild(star);
+        }
+      }
+    })();
+
+    const dataKepengurusanPeriods = [
+      {
+        id: "periode-2026",
+        kicker: "UKM LDK AL-IZZAH • UIN SUMATERA UTARA",
+        title: "Kabinet Dakwah & Ukhuwah — Cendikia Rabbani",
+        periodLabel: "Masa Bakti 2026",
+        statusBadge: "PENGURUS SAAT INI",
+        isCurrent: true,
+        logo: "LDK.jpg",
+        desc: "Kepengurusan UKM LDK Al-Izzah UIN Sumatera Utara bergerak menguatkan pembinaan kader, merawat ukhuwah antar-fakultas, dan menyebarkan syiar Islam yang menyejukkan. Dengan semangat kolaborasi dan profesionalitas, kepengurusan ini hadir menumbuhkan kader yang kokoh ruhiyah, matang fikroh, serta berdampak bagi kampus dan masyarakat.",
+        ketuaUmum: { jabatan: "Ketua Umum", nama: "Nama Ketua Umum", info: "LDK Al-Izzah UIN SU", foto: "LDK.jpg" },
+        intiPendamping: [
+          { jabatan: "Bendahara Umum", nama: "Nama Bendahara Umum", info: "Pengurus Inti", foto: "LDK.jpg" },
+          { jabatan: "Sekretaris Umum", nama: "Nama Sekretaris Umum", info: "Pengurus Inti", foto: "LDK.jpg" }
+        ],
+        departemen: [
+          {
+            nama: "Kaderisasi",
+            koordinator: { jabatan: "Koordinator", nama: "Nama Koordinator Kaderisasi", info: "Kaderisasi", foto: "LDK.jpg" },
+            sekretaris: { jabatan: "Sekretaris", nama: "Nama Sekretaris Kaderisasi", info: "Kaderisasi", foto: "LDK.jpg" }
+          },
+          {
+            nama: "Syiar & Media",
+            koordinator: { jabatan: "Koordinator", nama: "Nama Koordinator Syiar & Media", info: "Syiar & Media", foto: "LDK.jpg" },
+            sekretaris: { jabatan: "Sekretaris", nama: "Nama Sekretaris Syiar & Media", info: "Syiar & Media", foto: "LDK.jpg" }
+          },
+          {
+            nama: "Kajian & Pelatihan",
+            koordinator: { jabatan: "Koordinator", nama: "Nama Koordinator Kajian & Pelatihan", info: "Kajian & Pelatihan", foto: "LDK.jpg" },
+            sekretaris: { jabatan: "Sekretaris", nama: "Nama Sekretaris Kajian & Pelatihan", info: "Kajian & Pelatihan", foto: "LDK.jpg" }
+          },
+          {
+            nama: "Humas & Jaringan",
+            koordinator: { jabatan: "Koordinator", nama: "Nama Koordinator Humas & Jaringan", info: "Humas & Jaringan", foto: "LDK.jpg" },
+            sekretaris: { jabatan: "Sekretaris", nama: "Nama Sekretaris Humas & Jaringan", info: "Humas & Jaringan", foto: "LDK.jpg" }
+          },
+          {
+            nama: "Keakhwatan",
+            koordinator: { jabatan: "Koordinator", nama: "Nama Koordinator Keakhwatan", info: "Keakhwatan", foto: "LDK.jpg" },
+            sekretaris: { jabatan: "Sekretaris", nama: "Nama Sekretaris Keakhwatan", info: "Keakhwatan", foto: "LDK.jpg" }
+          },
+          {
+            nama: "Dana & Usaha",
+            koordinator: { jabatan: "Koordinator", nama: "Nama Koordinator Dana & Usaha", info: "Dana & Usaha", foto: "LDK.jpg" },
+            sekretaris: { jabatan: "Sekretaris", nama: "Nama Sekretaris Dana & Usaha", info: "Dana & Usaha", foto: "LDK.jpg" }
+          },
+          {
+            nama: "Departemen Kesekretariatan",
+            koordinator: { jabatan: "Koordinator", nama: "Nama Koordinator Kesekretariatan", info: "Departemen Kesekretariatan", foto: "LDK.jpg" },
+            sekretaris: { jabatan: "Sekretaris", nama: "Nama Sekretaris Kesekretariatan", info: "Departemen Kesekretariatan", foto: "LDK.jpg" }
+          }
+        ]
+      },
+      {
+        id: "periode-2025",
+        kicker: "ARSIP KEPENGURUSAN • LDK AL-IZZAH UIN SU",
+        title: "Kabinet Sinergi Dakwah & Kampus Madani",
+        periodLabel: "Masa Bakti 2025",
+        statusBadge: "PERIODE LALU",
+        isCurrent: false,
+        logo: "LDK.jpg",
+        desc: "Jejak amanah kepengurusan periode sebelumnya yang merawat kesinambungan pembinaan kader, penguatan simpul LDF fakultas, serta syiar keislaman di lingkungan UIN Sumatera Utara.",
+        ketuaUmum: { jabatan: "Ketua Umum", nama: "Ketua Umum Periode 2025", info: "Masa Bakti 2025", foto: "LDK.jpg" },
+        intiPendamping: [
+          { jabatan: "Bendahara Umum", nama: "Bendahara Umum 2025", info: "Masa Bakti 2025", foto: "LDK.jpg" },
+          { jabatan: "Sekretaris Umum", nama: "Sekretaris Umum 2025", info: "Masa Bakti 2025", foto: "LDK.jpg" }
+        ],
+        departemen: [
+          {
+            nama: "Kaderisasi",
+            koordinator: { jabatan: "Koordinator", nama: "Koordinator Kaderisasi 2025", info: "Kaderisasi", foto: "LDK.jpg" },
+            sekretaris: { jabatan: "Sekretaris", nama: "Sekretaris Kaderisasi 2025", info: "Kaderisasi", foto: "LDK.jpg" }
+          },
+          {
+            nama: "Syiar & Media",
+            koordinator: { jabatan: "Koordinator", nama: "Koordinator Syiar & Media 2025", info: "Syiar & Media", foto: "LDK.jpg" },
+            sekretaris: { jabatan: "Sekretaris", nama: "Sekretaris Syiar & Media 2025", info: "Syiar & Media", foto: "LDK.jpg" }
+          },
+          {
+            nama: "Kajian & Pelatihan",
+            koordinator: { jabatan: "Koordinator", nama: "Koordinator Kajian 2025", info: "Kajian & Pelatihan", foto: "LDK.jpg" },
+            sekretaris: { jabatan: "Sekretaris", nama: "Sekretaris Kajian 2025", info: "Kajian & Pelatihan", foto: "LDK.jpg" }
+          },
+          {
+            nama: "Humas & Jaringan",
+            koordinator: { jabatan: "Koordinator", nama: "Koordinator Humas 2025", info: "Humas & Jaringan", foto: "LDK.jpg" },
+            sekretaris: { jabatan: "Sekretaris", nama: "Sekretaris Humas 2025", info: "Humas & Jaringan", foto: "LDK.jpg" }
+          },
+          {
+            nama: "Keakhwatan",
+            koordinator: { jabatan: "Koordinator", nama: "Koordinator Keakhwatan 2025", info: "Keakhwatan", foto: "LDK.jpg" },
+            sekretaris: { jabatan: "Sekretaris", nama: "Sekretaris Keakhwatan 2025", info: "Keakhwatan", foto: "LDK.jpg" }
+          },
+          {
+            nama: "Dana & Usaha",
+            koordinator: { jabatan: "Koordinator", nama: "Koordinator Danus 2025", info: "Dana & Usaha", foto: "LDK.jpg" },
+            sekretaris: { jabatan: "Sekretaris", nama: "Sekretaris Danus 2025", info: "Dana & Usaha", foto: "LDK.jpg" }
+          },
+          {
+            nama: "Departemen Kesekretariatan",
+            koordinator: { jabatan: "Koordinator", nama: "Koordinator Kesekretariatan 2025", info: "Kesekretariatan", foto: "LDK.jpg" },
+            sekretaris: { jabatan: "Sekretaris", nama: "Sekretaris Kesekretariatan 2025", info: "Kesekretariatan", foto: "LDK.jpg" }
+          }
+        ]
+      }
+    ];
+
+    function buatKartuOrang(person, isKetum = false) {
+      return `
+        <div class="pengurus-card ${isKetum ? "is-ketum" : ""}">
+          <div class="pengurus-foto-wrap">
+            <img src="${person.foto || "LDK.jpg"}" alt="${person.jabatan} - ${person.nama}" onerror="this.src='LDK.jpg'" />
+          </div>
+          <div class="pengurus-jabatan">${person.jabatan}</div>
+          <div class="pengurus-nama">${person.nama}</div>
+          <div class="pengurus-sub">${person.info || ""}</div>
+        </div>
+      `;
+    }
+
+    function buatIsiBaganHTML(period) {
+      const utamaDept = period.departemen.slice(0, 6);
+      const deptTengah = period.departemen[6];
+
+      return `
+        <div class="text-center mb-3">
+          <span class="bagan-stage-banner">
+            <i class="bi bi-diagram-3-fill"></i> Bagan Struktur • ${period.periodLabel}
+          </span>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-10 col-sm-6 col-md-4 col-lg-3">
+            ${buatKartuOrang(period.ketuaUmum, true)}
+          </div>
+        </div>
+
+        <div class="bagan-connector-v"></div>
+
+        <div class="row g-3 justify-content-center">
+          ${period.intiPendamping.map((org) => `
+            <div class="col-12 col-sm-6 col-md-5 col-lg-4">
+              ${buatKartuOrang(org, false)}
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="bagan-connector-v"></div>
+
+        <div class="row g-3">
+          ${utamaDept.map((dept) => `
+            <div class="col-md-6 col-lg-4">
+              <div class="dept-box">
+                <div class="dept-title-pill">${dept.nama}</div>
+                <div class="row g-2">
+                  <div class="col-6">${buatKartuOrang(dept.koordinator, false)}</div>
+                  <div class="col-6">${buatKartuOrang(dept.sekretaris, false)}</div>
+                </div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+
+        ${deptTengah ? `
+          <div class="row g-3 justify-content-center mt-1">
+            <div class="col-md-6 col-lg-4">
+              <div class="dept-box">
+                <div class="dept-title-pill">${deptTengah.nama}</div>
+                <div class="row g-2">
+                  <div class="col-6">${buatKartuOrang(deptTengah.koordinator, false)}</div>
+                  <div class="col-6">${buatKartuOrang(deptTengah.sekretaris, false)}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        ` : ""}
+      `;
+    }
+
+    function buatKartuKabinetHTML(period) {
+      const badgeClass = period.isCurrent ? "meta-pill-active" : "meta-pill-archive";
+      const badgeIcon = period.isCurrent ? "bi-star-fill" : "bi-archive-fill";
+
+      return `
+        <div class="cabinet-shell-card">
+          <div class="cabinet-hero-panel ${period.isCurrent ? "" : "is-past"}">
+            <div class="cabinet-flex-row">
+              <div class="cabinet-logo-frame">
+                <img src="${period.logo || "LDK.jpg"}" alt="Logo ${period.title}" onerror="this.src='LDK.jpg'" />
+              </div>
+
+              <div class="flex-grow-1 text-center text-md-start">
+                <div class="cabinet-kicker">${period.kicker}</div>
+                <h2 class="cabinet-title">${period.title}</h2>
+
+                <div class="d-flex flex-wrap justify-content-center justify-content-md-start gap-2">
+                  <span class="meta-pill-period"><i class="bi bi-calendar3"></i> ${period.periodLabel}</span>
+                  <span class="${badgeClass}"><i class="bi ${badgeIcon}"></i> ${period.statusBadge}</span>
+                </div>
+
+                <div class="cabinet-section-label"><i class="bi bi-record-circle"></i> TENTANG KEPENGURUSAN</div>
+                <p class="cabinet-desc-text">${period.desc}</p>
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="bagan-toggle-bar"
+            data-target-drawer="drawer-${period.id}"
+            aria-expanded="false"
+            aria-controls="drawer-${period.id}"
+          >
+            <span class="bagan-toggle-title">
+              <i class="bi bi-diagram-3-fill" style="color: var(--sage-dark);"></i>
+              BAGAN STRUKTUR KEPENGURUSAN
+            </span>
+            <span class="bagan-chevron-btn">
+              <i class="bi bi-chevron-down"></i>
+            </span>
+          </button>
+
+          <div class="bagan-drawer-panel" id="drawer-${period.id}" data-rendered="false"></div>
+        </div>
+      `;
+    }
+
+    (function initKepengurusanPage() {
+      const currentEl = document.getElementById("currentCabinetContainer");
+      const pastEl = document.getElementById("pastCabinetsContainer");
+
+      const currentPeriod = dataKepengurusanPeriods.find((p) => p.isCurrent);
+      const pastPeriods = dataKepengurusanPeriods.filter((p) => !p.isCurrent);
+
+      if (currentEl && currentPeriod) {
+        currentEl.innerHTML = buatKartuKabinetHTML(currentPeriod);
+      }
+
+      if (pastEl && pastPeriods.length > 0) {
+        pastEl.innerHTML = pastPeriods.map((p) => buatKartuKabinetHTML(p)).join("");
+      }
+
+      document.querySelectorAll(".bagan-toggle-bar").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const drawerId = btn.dataset.targetDrawer;
+          const drawerEl = document.getElementById(drawerId);
+          if (!drawerEl) return;
+
+          const periodObj = dataKepengurusanPeriods.find((p) => `drawer-${p.id}` === drawerId);
+          const isExpanded = btn.getAttribute("aria-expanded") === "true";
+          const nextState = !isExpanded;
+
+          if (nextState && drawerEl.dataset.rendered !== "true" && periodObj) {
+            drawerEl.innerHTML = buatIsiBaganHTML(periodObj);
+            drawerEl.dataset.rendered = "true";
+          }
+
+          btn.setAttribute("aria-expanded", String(nextState));
+          drawerEl.classList.toggle("is-open", nextState);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
