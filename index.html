@@ -82,16 +82,14 @@
       height: 100%;
     }
 
-    .swirl-slow { animation: swirlMotionA 16s ease-in-out infinite alternate; transform-origin: center; }
-    .swirl-reverse { animation: swirlMotionB 20s ease-in-out infinite alternate; transform-origin: center; }
-
-    @keyframes swirlMotionA {
-      0% { transform: translate3d(-1.5%, -6px, 0) rotate(-0.8deg) scale(0.99); }
-      100% { transform: translate3d(1.5%, 8px, 0) rotate(0.9deg) scale(1.025); }
+    .aurora-drift {
+      animation: auroraDriftAnim 16s ease-in-out infinite alternate;
+      transform-origin: center;
     }
-    @keyframes swirlMotionB {
-      0% { transform: translate3d(1.5%, 6px, 0) rotate(0.7deg) scale(1.02); }
-      100% { transform: translate3d(-1.5%, -8px, 0) rotate(-0.8deg) scale(0.99); }
+
+    @keyframes auroraDriftAnim {
+      0% { transform: translate3d(-1.5%, -6px, 0) scale(0.99); }
+      100% { transform: translate3d(1.5%, 8px, 0) scale(1.025); }
     }
 
     .dome-breathe {
@@ -1189,17 +1187,6 @@
           <stop offset="78%" stop-color="#6366F1" stop-opacity="0.52" />
           <stop offset="100%" stop-color="#FBBF24" stop-opacity="0.22" />
         </linearGradient>
-        <linearGradient id="swirlGoldBlue" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.62" />
-          <stop offset="42%" stop-color="#38BDF8" stop-opacity="0.46" />
-          <stop offset="76%" stop-color="#52AEA3" stop-opacity="0.52" />
-          <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.1" />
-        </linearGradient>
-        <linearGradient id="swirlIndigoTeal" x1="100%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#818CF8" stop-opacity="0.48" />
-          <stop offset="50%" stop-color="#52AEA3" stop-opacity="0.44" />
-          <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.18" />
-        </linearGradient>
         <radialGradient id="planetSapphire" cx="32%" cy="28%" r="68%">
           <stop offset="0%" stop-color="#BAE6FD" />
           <stop offset="45%" stop-color="#2563EB" />
@@ -1243,26 +1230,9 @@
       <rect width="1440" height="900" fill="url(#domeSapphireGlow)" />
       <ellipse cx="720" cy="400" rx="520" ry="340" fill="url(#domeCenterBeam)" filter="url(#domeBlur)" class="dome-breathe" />
 
-      <g class="swirl-slow">
+      <g class="aurora-drift">
         <path fill="url(#auroraCobaltSage)" filter="url(#impastoBlur)"
           d="M-60,-20 L1500,-20 L1500,175 C1320,110 1210,245 1040,180 C870,115 760,210 560,130 C360,50 180,205 -60,130 Z" />
-        <path fill="none" stroke="url(#swirlGoldBlue)" stroke-width="11" stroke-linecap="round" opacity="0.72"
-          d="M60,155 C165,75 315,75 395,145 C465,205 385,285 315,245 C265,215 285,150 345,155" />
-        <path fill="none" stroke="#FDE047" stroke-width="3.5" stroke-linecap="round" stroke-opacity="0.75"
-          d="M90,130 C185,60 315,65 380,125 C435,175 375,245 322,218" />
-        <path fill="none" stroke="url(#swirlGoldBlue)" stroke-width="12" stroke-linecap="round" opacity="0.68"
-          d="M1045,150 C1155,70 1305,75 1375,145 C1435,205 1350,285 1280,242 C1232,212 1255,148 1315,154" />
-        <path fill="none" stroke="#7DD3FC" stroke-width="4" stroke-linecap="round" stroke-opacity="0.7"
-          d="M1075,125 C1165,58 1295,62 1355,122" />
-      </g>
-
-      <g class="swirl-reverse">
-        <path fill="none" stroke="url(#swirlIndigoTeal)" stroke-width="9" stroke-linecap="round" opacity="0.58"
-          d="M-40,365 C190,305 360,445 565,375 C770,305 940,430 1165,355 C1305,308 1395,350 1480,320" />
-        <path fill="none" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="14 10" stroke-opacity="0.52"
-          d="M35,388 C210,335 370,468 575,398 C780,328 950,452 1175,378" />
-        <path fill="none" stroke="#52AEA3" stroke-width="4" stroke-linecap="round" stroke-opacity="0.5"
-          d="M180,535 C380,485 590,575 810,515 C1030,455 1220,545 1420,485" />
       </g>
 
       <g opacity="0.92">
