@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masuk • UKM LDK Al-Izzah UIN Sumatera Utara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #010302;
+      --sage: #52AEA3;
+      --sage-dark: #2E7D73;
+      --teal-deep: #18423D;
+      --mint: #AEDDCB;
+      --mint-soft: #E5F5EE;
+      --ivory: #F7F8F3;
+      --lime: #AADF87;
+      --lime-soft: #EEF9E5;
+      --coral-accent: #FA576B;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background-color: var(--bg);
+      color: #F7FBFF;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      overflow: hidden;
+      position: relative;
+      user-select: none;
+    }
+
+    body.orbit-locked {
+      overflow: hidden;
+    }
+
+    h1, .font-display {
+      font-family: "Space Grotesk", sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .vangogh-cosmos {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      background-color: #010302;
+    }
+
+    .cosmos-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .aurora-drift {
+      animation: auroraDriftAnim 16s ease-in-out infinite alternate;
+      transform-origin: center;
+    }
+
+    @keyframes auroraDriftAnim {
+      0% { transform: translate3d(-1.5%, -6px, 0) scale(0.99); }
+      100% { transform: translate3d(1.5%, 8px, 0) scale(1.025); }
+    }
+
+    .dome-breathe {
+      animation: domePulse 9s ease-in-out infinite alternate;
+      transform-origin: center;
+    }
+
+    @keyframes domePulse {
+      0% { opacity: 0.72; transform: scale(0.97); }
+      100% { opacity: 1; transform: scale(1.04); }
+    }
+
+    .constellation-cluster {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: constellationRandomFloat var(--dur, 18s) ease-in-out infinite alternate;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes constellationRandomFloat {
+      0% { transform: translate3d(0px, 0px, 0) rotate(0deg) scale(1); }
+      50% { transform: translate3d(var(--mx1, 18px), var(--my1, -14px), 0) rotate(var(--rot1, 4deg)) scale(1.03); }
+      100% { transform: translate3d(var(--mx2, -22px), var(--my2, 16px), 0) rotate(var(--rot2, -5deg)) scale(0.97); }
+    }
+
+    .constellation-line {
+      fill: none;
+      stroke: url(#constellationLineGrad);
+      stroke-width: 1.35;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      animation: lineShimmer var(--ldur, 5s) ease-in-out infinite alternate;
+      animation-delay: var(--ldelay, 0s);
+    }
+
+    @keyframes lineShimmer {
+      0% { opacity: 0.32; }
+      100% { opacity: 0.9; }
+    }
+
+    .constellation-star {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: starTwinkleConstellation 3.6s ease-in-out infinite;
+    }
+
+    .constellation-star:nth-child(even) { animation-delay: 1.3s; }
+
+    @keyframes starTwinkleConstellation {
+      0%, 100% { opacity: 0.55; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.35); }
+    }
+
+    .star-point {
+      position: absolute;
+      border-radius: 50%;
+      background: #FFF9E6;
+      box-shadow: 0 0 8px rgba(255, 236, 179, 0.95), 0 0 16px rgba(96, 165, 250, 0.65);
+      animation: blinkStar var(--d, 3.2s) ease-in-out infinite;
+    }
+
+    @keyframes blinkStar {
+      0%, 100% { opacity: 0.2; transform: scale(0.75); }
+      50% { opacity: 1; transform: scale(1.35); }
+    }
+
+    @keyframes logoSpringMove {
+      0%   { transform: scale(0.94) rotate(0deg); }
+      30%  { transform: scale(1.06) rotate(-3.5deg); }
+      60%  { transform: scale(0.98) rotate(2.5deg); }
+      82%  { transform: scale(1.02) rotate(-1deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .splash-aura {
+      position: fixed;
+      z-index: 1;
+      width: min(520px, 88vw);
+      height: min(520px, 88vw);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(170, 223, 135, 0.24) 0%, rgba(82, 174, 163, 0.16) 52%, transparent 75%);
+      animation: gentleAura 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes gentleAura {
+      0%, 100% { transform: scale(0.96); opacity: 0.78; }
+      50% { transform: scale(1.04); opacity: 1; }
+    }
+
+    .splash-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 650px;
+      animation: splashReveal 0.85s var(--ease-smooth) forwards;
+      transition: opacity 0.35s var(--ease-smooth), transform 0.35s var(--ease-smooth);
+    }
+
+    .splash-inner.is-hidden {
+      opacity: 0;
+      transform: scale(0.95);
+      pointer-events: none;
+    }
+
+    @keyframes splashReveal {
+      from { opacity: 0; transform: translateY(22px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .splash-logo-wrap {
+      width: min(220px, 56vw);
+      margin: 0 auto 20px;
+      padding: 16px;
+      background: #FFFFFF;
+      border-radius: 30px;
+      border: 2px solid var(--mint);
+      box-shadow: 0 24px 52px -14px rgba(82, 174, 163, 0.28), 0 6px 18px rgba(170, 223, 135, 0.22);
+      cursor: pointer;
+      transform-origin: center center;
+      transition: transform 0.4s var(--ease-spring), box-shadow 0.4s var(--ease-smooth), border-color 0.3s ease;
+    }
+
+    .splash-logo-wrap:hover { transform: translateY(-5px) rotate(-1.5deg) scale(1.025); border-color: var(--sage); }
+    .splash-logo-wrap:active { transform: scale(0.94) rotate(2deg); }
+    .splash-logo-wrap.is-pressed { animation: logoSpringMove 0.45s var(--ease-smooth) forwards; }
+    .splash-logo-wrap img { width: 100%; height: auto; display: block; border-radius: 16px; pointer-events: none; }
+
+    .splash-bar { width: 72px; height: 5px; border-radius: 99px; background: linear-gradient(90deg, var(--sage), var(--lime)); margin: 0 auto 16px; }
+
+    .splash-title {
+      font-size: clamp(1.3rem, 3vw, 2.05rem);
+      font-weight: 800;
+      color: #F7FBFF;
+      text-shadow: 0 4px 22px rgba(0, 0, 0, 0.85);
+      letter-spacing: -0.4px;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .splash-sub {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: rgba(235, 245, 255, 0.9);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
+      margin-bottom: 24px;
+    }
+
+    .btn-enter {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, var(--sage) 0%, #449C91 100%);
+      color: #FFFFFF;
+      border: 2px solid var(--mint);
+      padding: 13px 30px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 14px 30px -8px rgba(82, 174, 163, 0.45);
+      transition: transform 0.3s var(--ease-spring), box-shadow 0.3s var(--ease-smooth), border-color 0.3s ease;
+    }
+
+    .btn-enter:hover { transform: translateY(-3px) scale(1.02); border-color: var(--lime); }
+    .btn-enter:active { transform: scale(0.95); }
+    .btn-enter .icon-circle {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--lime); color: var(--teal-deep);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.82rem;
+    }
+
+    .orbit-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 12000;
+      background: radial-gradient(circle at 50% 46%, rgba(255, 255, 255, 0.97) 0%, rgba(247, 248, 243, 0.96) 52%, rgba(229, 245, 238, 0.98) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.45s var(--ease-smooth), visibility 0.45s;
+    }
+
+    .orbit-overlay.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: all;
+    }
+
+    .orbit-backdrop-glow {
+      position: absolute;
+      width: min(520px, 92vw);
+      height: min(520px, 92vw);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(82, 174, 163, 0.2) 0%, rgba(170, 223, 135, 0.16) 44%, transparent 72%);
+      animation: auraBreath 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes auraBreath {
+      0%, 100% { transform: scale(0.94); opacity: 0.72; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+
+    .orbit-stage {
+      position: relative;
+      width: 324px;
+      height: 324px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      transform: scale(0.84);
+      opacity: 0;
+      transition: transform 0.65s var(--ease-spring), opacity 0.5s var(--ease-smooth);
+    }
+
+    .orbit-overlay.active .orbit-stage { transform: scale(1); opacity: 1; }
+
+    .orbit-pulse-ring {
+      position: absolute;
+      width: 144px;
+      height: 144px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(82, 174, 163, 0.35);
+      pointer-events: none;
+      animation: sonarRipple 3.2s var(--ease-smooth) infinite;
+    }
+
+    .orbit-pulse-ring.delay { border-color: rgba(170, 223, 135, 0.45); animation-delay: 1.6s; }
+
+    @keyframes sonarRipple {
+      0% { transform: scale(1); opacity: 0.75; }
+      100% { transform: scale(2.22); opacity: 0; }
+    }
+
+    .orbit-center {
+      position: relative;
+      z-index: 6;
+      width: 144px;
+      height: 144px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2.5px solid var(--mint);
+      box-shadow: 0 22px 46px -10px rgba(82, 174, 163, 0.36), 0 0 0 8px rgba(174, 221, 203, 0.34), 0 0 0 16px rgba(170, 223, 135, 0.16);
+      animation: centerLogoFloat 2.8s ease-in-out infinite;
+    }
+
+    @keyframes centerLogoFloat {
+      0%, 100% { transform: scale(1) translateY(0); }
+      50% { transform: scale(1.04) translateY(-3px); }
+    }
+
+    .orbit-center img { width: 100%; height: 100%; object-fit: contain; border-radius: 12px; pointer-events: none; }
+
+    .orbit-track { position: absolute; border-radius: 50%; top: 50%; left: 50%; pointer-events: none; }
+    .orbit-track::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 50%;
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.6px), #000 calc(100% - 2px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 2.6px), #000 calc(100% - 2px));
+    }
+
+    .orbit-track.track-1 { width: 208px; height: 208px; margin-top: -104px; margin-left: -104px; border: 1px solid rgba(82, 174, 163, 0.22); animation: spinClockwise 2.3s linear infinite; }
+    .orbit-track.track-1::before { background: conic-gradient(from 230deg, transparent 0deg, rgba(82, 174, 163, 0.12) 45deg, rgba(82, 174, 163, 0.85) 128deg, transparent 132deg); }
+    .orbit-track.track-2 { width: 262px; height: 262px; margin-top: -131px; margin-left: -131px; border: 1px solid rgba(170, 223, 135, 0.28); animation: spinCounter 3.0s linear infinite; }
+    .orbit-track.track-2::before { background: conic-gradient(from 0deg, rgba(170, 223, 135, 0.95) 0deg, rgba(170, 223, 135, 0.16) 85deg, transparent 135deg); }
+    .orbit-track.track-3 { width: 316px; height: 316px; margin-top: -158px; margin-left: -158px; border: 1px dashed rgba(250, 87, 107, 0.22); animation: spinClockwise 3.8s linear infinite; }
+    .orbit-track.track-3::before { background: conic-gradient(from 225deg, transparent 0deg, rgba(250, 87, 107, 0.12) 45deg, rgba(250, 87, 107, 0.85) 133deg, transparent 137deg); }
+
+    @keyframes spinClockwise { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinCounter { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+
+    .orbit-ball { position: absolute; border-radius: 50%; top: 0; left: 50%; transform: translate(-50%, -50%); }
+    .orbit-ball.ball-1 { width: 20px; height: 20px; background: radial-gradient(circle at 32% 30%, #FFFFFF 0%, #AEDDCB 34%, #52AEA3 76%, #2E7D73 100%); box-shadow: 0 0 12px 3px rgba(82, 174, 163, 0.78), 0 0 26px 6px rgba(174, 221, 203, 0.55); }
+    .orbit-ball.ball-2 { width: 18px; height: 18px; background: radial-gradient(circle at 32% 30%, #FFFFFF 0%, #D9F5C4 34%, #AADF87 74%, #56A832 100%); box-shadow: 0 0 12px 3px rgba(170, 223, 135, 0.85), 0 0 26px 6px rgba(170, 223, 135, 0.5); }
+    .orbit-ball.ball-3 { width: 16px; height: 16px; background: radial-gradient(circle at 32% 30%, #FFFFFF 0%, #FFB3BD 34%, #FA576B 76%, #C92A3E 100%); box-shadow: 0 0 12px 3px rgba(250, 87, 107, 0.72), 0 0 24px 6px rgba(250, 87, 107, 0.42); }
+
+    .orbit-badge {
+      position: relative;
+      z-index: 6;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      color: var(--teal-deep);
+      border: 1.5px solid var(--mint);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      padding: 8px 22px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px -8px rgba(82, 174, 163, 0.25);
+    }
+
+    .orbit-badge::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--sage), var(--lime));
+      box-shadow: 0 0 8px var(--sage);
+    }
+
+    @media (max-width: 768px) {
+      .orbit-stage { transform: scale(0.86); margin-bottom: 12px; }
+      .orbit-overlay.active .orbit-stage { transform: scale(0.86); }
+    }
+  </style>
+</head>
+<body>
+  <div class="vangogh-cosmos" id="vangoghCosmos" aria-hidden="true">
+    <svg class="cosmos-svg" id="cosmosSvg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="auroraCobaltSage" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#1D4ED8" stop-opacity="0.18" />
+          <stop offset="25%" stop-color="#38BDF8" stop-opacity="0.58" />
+          <stop offset="52%" stop-color="#52AEA3" stop-opacity="0.68" />
+          <stop offset="78%" stop-color="#6366F1" stop-opacity="0.52" />
+          <stop offset="100%" stop-color="#FBBF24" stop-opacity="0.22" />
+        </linearGradient>
+        <radialGradient id="planetSapphire" cx="32%" cy="28%" r="68%">
+          <stop offset="0%" stop-color="#BAE6FD" />
+          <stop offset="45%" stop-color="#2563EB" />
+          <stop offset="82%" stop-color="#1E1B4B" />
+          <stop offset="100%" stop-color="#030712" />
+        </radialGradient>
+        <radialGradient id="planetSunGold" cx="30%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#FFFBEB" />
+          <stop offset="45%" stop-color="#FBBF24" />
+          <stop offset="85%" stop-color="#D97706" />
+          <stop offset="100%" stop-color="#1C1917" />
+        </radialGradient>
+        <radialGradient id="domeSapphireGlow" cx="50%" cy="46%" r="54%">
+          <stop offset="0%" stop-color="#2563EB" stop-opacity="0.68" />
+          <stop offset="40%" stop-color="#1E3A8A" stop-opacity="0.44" />
+          <stop offset="75%" stop-color="#091636" stop-opacity="0.2" />
+          <stop offset="100%" stop-color="#010302" stop-opacity="0.95" />
+        </radialGradient>
+        <radialGradient id="domeCenterBeam" cx="50%" cy="44%" r="28%">
+          <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28" />
+          <stop offset="55%" stop-color="#2563EB" stop-opacity="0.12" />
+          <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="constellationLineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.9" />
+          <stop offset="50%" stop-color="#7DD3FC" stop-opacity="0.72" />
+          <stop offset="100%" stop-color="#BAE6FD" stop-opacity="0.88" />
+        </linearGradient>
+        <filter id="impastoBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8" /></filter>
+        <filter id="domeBlur" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="14" /></filter>
+        <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="13" result="blur" />
+          <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+        <filter id="starGlow" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="2.8" result="blur" />
+          <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
+
+      <rect width="1440" height="900" fill="url(#domeSapphireGlow)" />
+      <ellipse cx="720" cy="400" rx="520" ry="340" fill="url(#domeCenterBeam)" filter="url(#domeBlur)" class="dome-breathe" />
+
+      <g class="aurora-drift">
+        <path fill="url(#auroraCobaltSage)" filter="url(#impastoBlur)"
+          d="M-60,-20 L1500,-20 L1500,175 C1320,110 1210,245 1040,180 C870,115 760,210 560,130 C360,50 180,205 -60,130 Z" />
+      </g>
+
+      <g opacity="0.92">
+        <circle cx="190" cy="195" r="24" fill="url(#planetSapphire)" />
+        <ellipse cx="190" cy="195" rx="44" ry="10" transform="rotate(-18 190 195)" fill="none" stroke="#7DD3FC" stroke-width="2.2" stroke-opacity="0.72" />
+        <circle cx="1260" cy="225" r="18" fill="url(#planetSunGold)" filter="url(#softGlow)" />
+        <circle cx="115" cy="510" r="12" fill="url(#planetSapphire)" />
+      </g>
+
+      <g id="constellationLayer" filter="url(#starGlow)"></g>
+    </svg>
+  </div>
+
+  <div class="splash-aura" aria-hidden="true"></div>
+
+  <main class="splash-inner" id="splashInner">
+    <div id="splashLogoBtn" class="splash-logo-wrap" role="button" tabindex="0" aria-label="Tekan Logo LDK Al-Izzah untuk masuk">
+      <img src="LDK.jpg" alt="Logo UKM LDK Al-Izzah UIN Sumatera Utara" />
+    </div>
+    <div class="splash-bar"></div>
+    <h1 class="splash-title">SELAMAT DATANG DI <br> LDK AL-IZZAH UIN SUMATERA UTARA</h1>
+    <p class="splash-sub">Cendikia Rabbani</p>
+    <button type="button" id="splashEnterBtn" class="btn-enter">
+      <span>Mulai Petualangan</span>
+      <span class="icon-circle"><i class="fa-solid fa-arrow-right"></i></span>
+    </button>
+  </main>
+
+  <div id="orbitOverlay" class="orbit-overlay" aria-hidden="true">
+    <div class="orbit-backdrop-glow"></div>
+    <div class="orbit-stage">
+      <div class="orbit-pulse-ring"></div>
+      <div class="orbit-pulse-ring delay"></div>
+      <div class="orbit-track track-1"><span class="orbit-ball ball-1"></span></div>
+      <div class="orbit-track track-2"><span class="orbit-ball ball-2"></span></div>
+      <div class="orbit-track track-3"><span class="orbit-ball ball-3"></span></div>
+      <div class="orbit-center">
+        <img src="LDK.jpg" alt="Logo UKM LDK Al-Izzah UIN Sumatera Utara" />
+      </div>
+    </div>
+    <span class="orbit-badge">LDK Al-Izzah • UIN Sumatera Utara</span>
+  </div>
+
+  <script>
+    (function populateStarryCosmos() {
+      const cosmos = document.getElementById("vangoghCosmos");
+      const constellationLayer = document.getElementById("constellationLayer");
+      const svgNS = "http://www.w3.org/2000/svg";
+
+      const shapes = [
+        { pts: [[0, 20], [45, 0], [95, 25], [70, 75], [20, 65]], branch: [[95, 25], [135, 50]] },
+        { pts: [[10, 40], [55, 10], [105, 42], [80, 90], [30, 82]], branch: [[55, 10], [65, -25]] },
+        { pts: [[0, 15], [50, 0], [90, 35], [65, 80]], branch: [[50, 0], [85, -20]] },
+        { pts: [[0, 30], [40, 5], [85, 20], [120, 0], [105, 55]], branch: [[85, 20], [70, 65]] },
+        { pts: [[15, 0], [60, 25], [40, 70], [85, 95], [125, 65]], branch: null },
+        { pts: [[0, 45], [42, 15], [88, 30], [125, 5]], branch: [[42, 15], [30, -20]] },
+        { pts: [[20, 0], [70, 12], [95, 55], [45, 80], [0, 50], [20, 0]], branch: [[95, 55], [130, 75]] },
+        { pts: [[0, 10], [48, 38], [92, 14], [130, 48]], branch: [[48, 38], [52, 82]] }
+      ];
+
+      const cols = 6;
+      const rows = 4;
+      const cellW = 1440 / cols;
+      const cellH = 900 / rows;
+
+      if (constellationLayer) {
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            if ((r === 1 && c === 0) || (r === 2 && c === 5)) continue;
+
+            const shape = shapes[(r * cols + c + Math.floor(Math.random() * shapes.length)) % shapes.length];
+            const scale = (0.65 + Math.random() * 0.45).toFixed(2);
+            const baseRot = Math.floor(Math.random() * 360);
+
+            const originX = Math.round(c * cellW + 25 + Math.random() * (cellW - 95));
+            const originY = Math.round(r * cellH + 20 + Math.random() * (cellH - 85));
+
+            const group = document.createElementNS(svgNS, "g");
+            group.setAttribute("class", "constellation-cluster");
+
+            group.style.setProperty("--mx1", `${(Math.random() * 56 - 28).toFixed(1)}px`);
+            group.style.setProperty("--my1", `${(Math.random() * 48 - 24).toFixed(1)}px`);
+            group.style.setProperty("--mx2", `${(Math.random() * 56 - 28).toFixed(1)}px`);
+            group.style.setProperty("--my2", `${(Math.random() * 48 - 24).toFixed(1)}px`);
+            group.style.setProperty("--rot1", `${(Math.random() * 14 - 7).toFixed(1)}deg`);
+            group.style.setProperty("--rot2", `${(Math.random() * 14 - 7).toFixed(1)}deg`);
+            group.style.setProperty("--dur", `${(12 + Math.random() * 14).toFixed(1)}s`);
+            group.style.setProperty("--delay", `${(-Math.random() * 12).toFixed(1)}s`);
+
+            const posWrap = document.createElementNS(svgNS, "g");
+            posWrap.setAttribute("transform", `translate(${originX}, ${originY}) rotate(${baseRot}) scale(${scale})`);
+
+            const poly = document.createElementNS(svgNS, "polyline");
+            poly.setAttribute("class", "constellation-line");
+            poly.setAttribute("points", shape.pts.map(p => p.join(",")).join(" "));
+            poly.style.setProperty("--ldur", `${(3.5 + Math.random() * 4).toFixed(1)}s`);
+            poly.style.setProperty("--ldelay", `${(-Math.random() * 4).toFixed(1)}s`);
+            posWrap.appendChild(poly);
+
+            const allNodes = [...shape.pts];
+
+            if (shape.branch) {
+              const line = document.createElementNS(svgNS, "line");
+              line.setAttribute("class", "constellation-line");
+              line.setAttribute("x1", shape.branch[0][0]);
+              line.setAttribute("y1", shape.branch[0][1]);
+              line.setAttribute("x2", shape.branch[1][0]);
+              line.setAttribute("y2", shape.branch[1][1]);
+              posWrap.appendChild(line);
+              allNodes.push(shape.branch[1]);
+            }
+
+            allNodes.forEach(([nx, ny], idx) => {
+              const dot = document.createElementNS(svgNS, "circle");
+              dot.setAttribute("class", "constellation-star");
+              dot.setAttribute("cx", nx);
+              dot.setAttribute("cy", ny);
+              dot.setAttribute("r", (idx === 1 ? 3.8 : 2.5 + Math.random() * 1.1).toFixed(1));
+              dot.setAttribute("fill", "#FFFFFF");
+              dot.style.animationDelay = `${(Math.random() * 3.5).toFixed(1)}s`;
+              posWrap.appendChild(dot);
+            });
+
+            group.appendChild(posWrap);
+            constellationLayer.appendChild(group);
+          }
+        }
+      }
+
+      if (cosmos) {
+        for (let i = 0; i < 140; i++) {
+          const star = document.createElement("span");
+          star.className = "star-point";
+          const px = (Math.random() * 2.4 + 0.9).toFixed(1);
+          star.style.width = `${px}px`;
+          star.style.height = `${px}px`;
+          star.style.top = `${(Math.random() * 98).toFixed(2)}%`;
+          star.style.left = `${(Math.random() * 99).toFixed(2)}%`;
+          star.style.setProperty("--d", `${(Math.random() * 3.5 + 1.8).toFixed(1)}s`);
+          star.style.animationDelay = `${(Math.random() * 4.5).toFixed(1)}s`;
+          cosmos.appendChild(star);
+        }
+      }
+    })();
+
+    const splashInner = document.getElementById("splashInner");
+    const logoBtn = document.getElementById("splashLogoBtn");
+    const enterBtn = document.getElementById("splashEnterBtn");
+    const orbitOverlay = document.getElementById("orbitOverlay");
+    let isTransitioning = false;
+
+    function playSpringWiggle(element) {
+      if (!element) return;
+      element.classList.remove("is-pressed");
+      void element.offsetWidth;
+      element.classList.add("is-pressed");
+    }
+
+    function runOrbitTransition(mode) {
+      document.body.classList.add("orbit-locked");
+      if (splashInner) splashInner.classList.add("is-hidden");
+      orbitOverlay.classList.add("active");
+
+      setTimeout(() => {
+        if (mode === "masuk") {
+          window.location.href = "index.html#beranda";
+        } else {
+          sessionStorage.removeItem("ldk_exit_orbit");
+          orbitOverlay.classList.remove("active");
+          document.body.classList.remove("orbit-locked");
+          if (splashInner) splashInner.classList.remove("is-hidden");
+          if (logoBtn) logoBtn.classList.remove("is-pressed");
+          isTransitioning = false;
+        }
+      }, 1800);
+    }
+
+    function enterMainPage() {
+      if (isTransitioning) return;
+      isTransitioning = true;
+      playSpringWiggle(logoBtn);
+      setTimeout(() => runOrbitTransition("masuk"), 180);
+    }
+
+    if (logoBtn) {
+      logoBtn.addEventListener("click", enterMainPage);
+      logoBtn.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); enterMainPage(); }
+      });
+    }
+    if (enterBtn) enterBtn.addEventListener("click", enterMainPage);
+
+    if (sessionStorage.getItem("ldk_exit_orbit") === "1") {
+      isTransitioning = true;
+      runOrbitTransition("keluar");
+    }
+  </script>
+</body>
+</html>
