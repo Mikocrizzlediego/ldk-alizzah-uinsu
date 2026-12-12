@@ -46,21 +46,6 @@
       line-height: 1.7;
     }
 
-    body.splash-locked,
-    body.orbit-locked {
-      overflow: hidden;
-    }
-
-    body.splash-locked .main-page-shell {
-      visibility: hidden;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .main-page-shell {
-      transition: opacity 0.45s var(--ease-smooth), visibility 0.45s;
-    }
-
     h1, h2, h3, h4, .font-display {
       font-family: "Space Grotesk", sans-serif;
       letter-spacing: -0.02em;
@@ -154,275 +139,6 @@
     @keyframes blinkStar {
       0%, 100% { opacity: 0.2; transform: scale(0.75); }
       50% { opacity: 1; transform: scale(1.35); }
-    }
-
-    @keyframes logoSpringMove {
-      0%   { transform: scale(0.94) rotate(0deg); }
-      30%  { transform: scale(1.06) rotate(-3.5deg); }
-      60%  { transform: scale(0.98) rotate(2.5deg); }
-      82%  { transform: scale(1.02) rotate(-1deg); }
-      100% { transform: scale(1) rotate(0deg); }
-    }
-
-    .orbit-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 12000;
-      background: radial-gradient(circle at 50% 46%, rgba(255, 255, 255, 0.97) 0%, rgba(247, 248, 243, 0.96) 52%, rgba(229, 245, 238, 0.98) 100%);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.45s var(--ease-smooth), visibility 0.45s;
-    }
-
-    .orbit-overlay.active {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: all;
-    }
-
-    .orbit-backdrop-glow {
-      position: absolute;
-      width: min(520px, 92vw);
-      height: min(520px, 92vw);
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(82, 174, 163, 0.2) 0%, rgba(170, 223, 135, 0.16) 44%, transparent 72%);
-      animation: auraBreath 3.2s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    @keyframes auraBreath {
-      0%, 100% { transform: scale(0.94); opacity: 0.72; }
-      50% { transform: scale(1.08); opacity: 1; }
-    }
-
-    .orbit-stage {
-      position: relative;
-      width: 324px;
-      height: 324px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 24px;
-      transform: scale(0.84);
-      opacity: 0;
-      transition: transform 0.65s var(--ease-spring), opacity 0.5s var(--ease-smooth);
-    }
-
-    .orbit-overlay.active .orbit-stage { transform: scale(1); opacity: 1; }
-
-    .orbit-pulse-ring {
-      position: absolute;
-      width: 144px;
-      height: 144px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(82, 174, 163, 0.35);
-      pointer-events: none;
-      animation: sonarRipple 3.2s var(--ease-smooth) infinite;
-    }
-
-    .orbit-pulse-ring.delay { border-color: rgba(170, 223, 135, 0.45); animation-delay: 1.6s; }
-
-    @keyframes sonarRipple {
-      0% { transform: scale(1); opacity: 0.75; }
-      100% { transform: scale(2.22); opacity: 0; }
-    }
-
-    .orbit-center {
-      position: relative;
-      z-index: 6;
-      width: 144px;
-      height: 144px;
-      border-radius: 50%;
-      background: #FFFFFF;
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 2.5px solid var(--mint);
-      box-shadow: 0 22px 46px -10px rgba(82, 174, 163, 0.36), 0 0 0 8px rgba(174, 221, 203, 0.34), 0 0 0 16px rgba(170, 223, 135, 0.16);
-      animation: centerLogoFloat 2.8s ease-in-out infinite;
-    }
-
-    @keyframes centerLogoFloat {
-      0%, 100% { transform: scale(1) translateY(0); }
-      50% { transform: scale(1.04) translateY(-3px); }
-    }
-
-    .orbit-center img { width: 100%; height: 100%; object-fit: contain; border-radius: 12px; pointer-events: none; }
-
-    .orbit-track { position: absolute; border-radius: 50%; top: 50%; left: 50%; pointer-events: none; }
-    .orbit-track::before {
-      content: '';
-      position: absolute;
-      inset: -1px;
-      border-radius: 50%;
-      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.6px), #000 calc(100% - 2px));
-      mask: radial-gradient(farthest-side, transparent calc(100% - 2.6px), #000 calc(100% - 2px));
-    }
-
-    .orbit-track.track-1 { width: 208px; height: 208px; margin-top: -104px; margin-left: -104px; border: 1px solid rgba(82, 174, 163, 0.22); animation: spinClockwise 2.3s linear infinite; }
-    .orbit-track.track-1::before { background: conic-gradient(from 230deg, transparent 0deg, rgba(82, 174, 163, 0.12) 45deg, rgba(82, 174, 163, 0.85) 128deg, transparent 132deg); }
-    .orbit-track.track-2 { width: 262px; height: 262px; margin-top: -131px; margin-left: -131px; border: 1px solid rgba(170, 223, 135, 0.28); animation: spinCounter 3.0s linear infinite; }
-    .orbit-track.track-2::before { background: conic-gradient(from 0deg, rgba(170, 223, 135, 0.95) 0deg, rgba(170, 223, 135, 0.16) 85deg, transparent 135deg); }
-    .orbit-track.track-3 { width: 316px; height: 316px; margin-top: -158px; margin-left: -158px; border: 1px dashed rgba(250, 87, 107, 0.22); animation: spinClockwise 3.8s linear infinite; }
-    .orbit-track.track-3::before { background: conic-gradient(from 225deg, transparent 0deg, rgba(250, 87, 107, 0.12) 45deg, rgba(250, 87, 107, 0.85) 133deg, transparent 137deg); }
-
-    @keyframes spinClockwise { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    @keyframes spinCounter { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
-
-    .orbit-ball { position: absolute; border-radius: 50%; top: 0; left: 50%; transform: translate(-50%, -50%); }
-    .orbit-ball.ball-1 { width: 20px; height: 20px; background: radial-gradient(circle at 32% 30%, #FFFFFF 0%, #AEDDCB 34%, #52AEA3 76%, #2E7D73 100%); box-shadow: 0 0 12px 3px rgba(82, 174, 163, 0.78), 0 0 26px 6px rgba(174, 221, 203, 0.55); }
-    .orbit-ball.ball-2 { width: 18px; height: 18px; background: radial-gradient(circle at 32% 30%, #FFFFFF 0%, #D9F5C4 34%, #AADF87 74%, #56A832 100%); box-shadow: 0 0 12px 3px rgba(170, 223, 135, 0.85), 0 0 26px 6px rgba(170, 223, 135, 0.5); }
-    .orbit-ball.ball-3 { width: 16px; height: 16px; background: radial-gradient(circle at 32% 30%, #FFFFFF 0%, #FFB3BD 34%, #FA576B 76%, #C92A3E 100%); box-shadow: 0 0 12px 3px rgba(250, 87, 107, 0.72), 0 0 24px 6px rgba(250, 87, 107, 0.42); }
-
-    .orbit-badge {
-      position: relative;
-      z-index: 6;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #FFFFFF;
-      color: var(--teal-deep);
-      border: 1.5px solid var(--mint);
-      font-size: 0.82rem;
-      font-weight: 800;
-      letter-spacing: 1.3px;
-      text-transform: uppercase;
-      padding: 8px 22px;
-      border-radius: 999px;
-      box-shadow: 0 10px 24px -8px rgba(82, 174, 163, 0.25);
-    }
-
-    .orbit-badge::before {
-      content: '';
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--sage), var(--lime));
-      box-shadow: 0 0 8px var(--sage);
-    }
-
-    .splash-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background-color: #010302;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
-      overflow: hidden;
-      user-select: none;
-      transition: opacity 0.45s var(--ease-smooth), visibility 0.45s;
-    }
-
-    .splash-screen.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-
-    .splash-cosmos-layer {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-      background-color: #010302;
-    }
-
-    .splash-aura {
-      position: absolute;
-      z-index: 1;
-      width: min(520px, 88vw);
-      height: min(520px, 88vw);
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(170, 223, 135, 0.24) 0%, rgba(82, 174, 163, 0.16) 52%, transparent 75%);
-      animation: gentleAura 6s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    @keyframes gentleAura {
-      0%, 100% { transform: scale(0.96); opacity: 0.78; }
-      50% { transform: scale(1.04); opacity: 1; }
-    }
-
-    .splash-inner { position: relative; z-index: 2; max-width: 650px; animation: splashReveal 0.85s var(--ease-smooth) forwards; }
-
-    @keyframes splashReveal {
-      from { opacity: 0; transform: translateY(22px) scale(0.96); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .splash-logo-wrap {
-      width: min(220px, 56vw);
-      margin: 0 auto 20px;
-      padding: 16px;
-      background: #FFFFFF;
-      border-radius: 30px;
-      border: 2px solid var(--mint);
-      box-shadow: 0 24px 52px -14px rgba(82, 174, 163, 0.28), 0 6px 18px rgba(170, 223, 135, 0.22);
-      cursor: pointer;
-      transform-origin: center center;
-      transition: transform 0.4s var(--ease-spring), box-shadow 0.4s var(--ease-smooth), border-color 0.3s ease;
-    }
-
-    .splash-logo-wrap:hover { transform: translateY(-5px) rotate(-1.5deg) scale(1.025); border-color: var(--sage); }
-    .splash-logo-wrap:active { transform: scale(0.94) rotate(2deg); }
-    .splash-logo-wrap.is-pressed { animation: logoSpringMove 0.45s var(--ease-smooth) forwards; }
-    .splash-logo-wrap img { width: 100%; height: auto; display: block; border-radius: 16px; pointer-events: none; }
-
-    .splash-bar { width: 72px; height: 5px; border-radius: 99px; background: linear-gradient(90deg, var(--sage), var(--lime)); margin: 0 auto 16px; }
-
-    .splash-title {
-      font-size: clamp(1.3rem, 3vw, 2.05rem);
-      font-weight: 800;
-      color: #F7FBFF;
-      text-shadow: 0 4px 22px rgba(0, 0, 0, 0.85);
-      letter-spacing: -0.4px;
-      line-height: 1.25;
-      margin-bottom: 8px;
-    }
-
-    .splash-sub {
-      font-size: 0.94rem;
-      font-weight: 600;
-      color: rgba(235, 245, 255, 0.9);
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
-      margin-bottom: 24px;
-    }
-
-    .btn-enter {
-      position: relative;
-      overflow: hidden;
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      background: linear-gradient(135deg, var(--sage) 0%, #449C91 100%);
-      color: #FFFFFF;
-      border: 2px solid var(--mint);
-      padding: 13px 30px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-      box-shadow: 0 14px 30px -8px rgba(82, 174, 163, 0.45);
-      transition: transform 0.3s var(--ease-spring), box-shadow 0.3s var(--ease-smooth), border-color 0.3s ease;
-    }
-
-    .btn-enter:hover { transform: translateY(-3px) scale(1.02); border-color: var(--lime); }
-    .btn-enter:active { transform: scale(0.95); }
-    .btn-enter .icon-circle {
-      width: 28px; height: 28px; border-radius: 50%;
-      background: var(--lime); color: var(--teal-deep);
-      display: inline-flex; align-items: center; justify-content: center; font-size: 0.82rem;
     }
 
     .content-wrapper { position: relative; z-index: 1; }
@@ -544,7 +260,7 @@
     .btn-mint-soft {
       background: rgba(174, 221, 203, 0.94); color: var(--text-main); border: 1px solid rgba(82, 174, 163, 0.4);
       border-radius: 999px; padding: 10px 20px; font-weight: 700; font-size: 0.88rem; transition: all 0.22s ease;
-      text-decoration: none; display: inline-flex; align-items: center;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
     }
     .btn-mint-soft:hover { background: var(--lime); color: var(--ink); transform: translateY(-2px); }
 
@@ -831,17 +547,8 @@
     }
     .faculty-logo-box img { width: 100%; height: 100%; object-fit: contain; border-radius: 10px; }
 
-    /* =========================================================
-       BAGAN STRUKTUR KEPENGURUSAN BERFOTO (LDK AL-IZZAH)
-    ========================================================= */
-    .org-section-hidden {
-      display: none;
-    }
-
-    .org-section-visible {
-      display: block;
-      animation: smoothFadeUp 0.45s var(--ease-smooth) forwards;
-    }
+    .org-section-hidden { display: none; }
+    .org-section-visible { display: block; animation: smoothFadeUp 0.45s var(--ease-smooth) forwards; }
 
     .org-chart-board {
       background: linear-gradient(160deg, var(--teal-deep) 0%, var(--sage-dark) 52%, var(--sage) 100%);
@@ -877,11 +584,7 @@
       transition: transform 0.28s var(--ease-spring), border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .org-person-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--lime);
-      box-shadow: 0 16px 30px -10px rgba(0, 0, 0, 0.32);
-    }
+    .org-person-card:hover { transform: translateY(-4px); border-color: var(--lime); box-shadow: 0 16px 30px -10px rgba(0, 0, 0, 0.32); }
 
     .org-person-card.is-top {
       background: #FFFFFF;
@@ -899,11 +602,7 @@
       background: var(--mint-soft);
     }
 
-    .org-person-card.is-top .org-photo-frame {
-      width: 90px;
-      height: 90px;
-      border-color: var(--sage-dark);
-    }
+    .org-person-card.is-top .org-photo-frame { width: 90px; height: 90px; border-color: var(--sage-dark); }
 
     .org-photo-frame img {
       width: 100%;
@@ -913,56 +612,13 @@
       display: block;
     }
 
-    .org-jabatan-label {
-      font-size: 0.7rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: var(--sage-dark);
-      margin-bottom: 2px;
-    }
+    .org-jabatan-label { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; color: var(--sage-dark); margin-bottom: 2px; }
+    .org-nama-pengurus { font-family: "Space Grotesk", sans-serif; font-size: 0.88rem; font-weight: 700; color: var(--teal-deep); line-height: 1.3; margin-bottom: 2px; }
+    .org-prodi-sub { font-size: 0.72rem; color: var(--text-muted); line-height: 1.3; }
 
-    .org-nama-pengurus {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--teal-deep);
-      line-height: 1.3;
-      margin-bottom: 2px;
-    }
-
-    .org-prodi-sub {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      line-height: 1.3;
-    }
-
-    .org-dept-cluster {
-      background: rgba(247, 248, 243, 0.96);
-      border: 1.5px solid var(--mint);
-      border-radius: 22px;
-      padding: 16px 14px;
-      height: 100%;
-    }
-
-    .org-dept-header {
-      background: var(--teal-deep);
-      color: #FFFFFF;
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-align: center;
-      padding: 6px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
-    .org-connector-line {
-      width: 2px;
-      height: 22px;
-      background: rgba(237, 249, 229, 0.75);
-      margin: 0 auto;
-    }
+    .org-dept-cluster { background: rgba(247, 248, 243, 0.96); border: 1.5px solid var(--mint); border-radius: 22px; padding: 16px 14px; height: 100%; }
+    .org-dept-header { background: var(--teal-deep); color: #FFFFFF; font-family: "Space Grotesk", sans-serif; font-size: 0.82rem; font-weight: 700; text-align: center; padding: 6px 12px; border-radius: 999px; margin-bottom: 12px; }
+    .org-connector-line { width: 2px; height: 22px; background: rgba(237, 249, 229, 0.75); margin: 0 auto; }
 
     .contact-hero-banner {
       background: linear-gradient(135deg, var(--teal-deep) 0%, var(--sage-dark) 52%, var(--sage) 100%);
@@ -1075,6 +731,24 @@
     }
     .news-search-wrap input::placeholder { color: var(--text-muted); font-weight: 500; }
 
+    .filter-pill-btn {
+      border: 1.5px solid var(--mint);
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--teal-deep);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-pill-btn:hover { background: var(--mint-soft); }
+    .filter-pill-btn.active {
+      background: linear-gradient(135deg, var(--sage), var(--sage-dark));
+      color: #FFFFFF;
+      border-color: var(--sage-dark);
+    }
+
     .featured-news-card {
       background: linear-gradient(135deg, rgba(255, 255, 255, 0.99) 0%, rgba(247, 248, 243, 0.98) 100%);
       border: 1.5px solid var(--mint); border-radius: 28px; overflow: hidden; box-shadow: var(--shadow-card);
@@ -1116,13 +790,15 @@
       position: absolute; top: 14px; left: 14px; right: 14px; display: flex;
       justify-content: space-between; align-items: center; gap: 8px; pointer-events: none;
     }
-    .news-cat-tag {
-      background: rgba(255, 255, 255, 0.95); color: var(--teal-deep); font-weight: 800;
+    .news-author-tag {
+      background: rgba(255, 255, 255, 0.96); color: var(--teal-deep); font-weight: 800;
       font-size: 0.71rem; padding: 5px 12px; border-radius: 999px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+      max-width: 68%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
     .news-status-tag {
       background: var(--lime); color: var(--ink); font-weight: 800;
       font-size: 0.69rem; padding: 5px 11px; border-radius: 999px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+      white-space: nowrap;
     }
 
     .news-body { padding: 22px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; }
@@ -1151,11 +827,116 @@
     }
     .icon-action-btn:hover { background: var(--mint-soft); border-color: var(--sage); }
 
+    .pagination-bar-card {
+      background: rgba(255, 255, 255, 0.97);
+      border: 1.5px solid var(--mint);
+      border-radius: 22px;
+      padding: 14px 20px;
+      box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .page-chip-btn {
+      min-width: 38px;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--mint);
+      background: var(--ivory);
+      color: var(--teal-deep);
+      font-weight: 700;
+      font-size: 0.83rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .page-chip-btn:hover:not(:disabled) {
+      background: var(--mint-soft);
+      border-color: var(--sage);
+      transform: translateY(-1px);
+    }
+    .page-chip-btn.active {
+      background: linear-gradient(135deg, var(--sage), var(--sage-dark));
+      color: #FFFFFF;
+      border-color: var(--sage-dark);
+      box-shadow: 0 6px 16px rgba(46, 125, 115, 0.35);
+    }
+    .page-chip-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .article-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      background: var(--ivory);
+      border: 1.5px solid var(--mint);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+    .article-meta-item { font-size: 0.82rem; color: var(--text-main); }
+    .article-meta-label { display: block; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; color: var(--sage-dark); margin-bottom: 2px; }
+
+    .article-structured-body {
+      background: #FFFFFF;
+      border: 1.5px solid var(--mint);
+      border-radius: 20px;
+      padding: 22px;
+      color: var(--text-main);
+    }
+    .article-structured-body p {
+      font-size: 0.94rem;
+      line-height: 1.88;
+      margin-bottom: 14px;
+      text-align: justify;
+    }
+    .article-structured-body p:last-child { margin-bottom: 0; }
+
     .detail-cover-wrap {
       width: 100%; max-height: 360px; border-radius: 18px; overflow: hidden;
       border: 1.5px solid var(--mint); background: #0F2623; margin-bottom: 16px;
     }
     .detail-cover-wrap img { width: 100%; max-height: 360px; object-fit: cover; display: block; }
+
+    .share-channel-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1.5px solid var(--mint);
+      background: #FFFFFF;
+      color: var(--teal-deep);
+      font-weight: 700;
+      font-size: 0.86rem;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .share-channel-btn:hover {
+      background: var(--mint-soft);
+      border-color: var(--sage);
+      transform: translateX(3px);
+    }
+    .share-icon-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
 
     .form-control, .form-select {
       border-radius: 16px; border: 1.5px solid var(--mint); background-color: var(--ivory);
@@ -1167,16 +948,15 @@
 
     @media (max-width: 768px) {
       .subtab-panel { border-radius: 22px; }
-      .orbit-stage { transform: scale(0.86); margin-bottom: 12px; }
-      .orbit-overlay.active .orbit-stage { transform: scale(0.86); }
       .featured-news-media { min-height: 220px; }
       .featured-news-content { padding: 22px; }
       .gallery-hero-shot { height: 220px; }
       .gallery-thumb-tile { height: 120px; }
+      .article-structured-body p { text-align: left; }
     }
   </style>
 </head>
-<body class="splash-locked">
+<body>
   <div class="vangogh-cosmos" id="vangoghCosmos" aria-hidden="true">
     <svg class="cosmos-svg" id="cosmosSvg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
       <defs>
@@ -1246,45 +1026,13 @@
     </svg>
   </div>
 
-  <div id="orbitOverlay" class="orbit-overlay" aria-hidden="true">
-    <div class="orbit-backdrop-glow"></div>
-    <div class="orbit-stage">
-      <div class="orbit-pulse-ring"></div>
-      <div class="orbit-pulse-ring delay"></div>
-      <div class="orbit-track track-1"><span class="orbit-ball ball-1"></span></div>
-      <div class="orbit-track track-2"><span class="orbit-ball ball-2"></span></div>
-      <div class="orbit-track track-3"><span class="orbit-ball ball-3"></span></div>
-      <div class="orbit-center">
-        <img src="LDK.jpg" alt="Logo UKM LDK Al-Izzah UIN Sumatera Utara" />
-      </div>
-    </div>
-    <span class="orbit-badge">LDK Al-Izzah • UIN Sumatera Utara</span>
-  </div>
-
   <div class="content-wrapper">
-    <div id="splashScreen" class="splash-screen">
-      <div class="splash-cosmos-layer" id="splashCosmosBg" aria-hidden="true"></div>
-      <div class="splash-aura"></div>
-      <div class="splash-inner">
-        <div id="splashLogoBtn" class="splash-logo-wrap" role="button" tabindex="0" aria-label="Tekan Logo LDK Al-Izzah untuk masuk">
-          <img src="LDK.jpg" alt="Logo UKM LDK Al-Izzah UIN Sumatera Utara" />
-        </div>
-        <div class="splash-bar"></div>
-        <h1 class="splash-title">SELAMAT DATANG DI <br> LDK AL-IZZAH UIN SUMATERA UTARA</h1>
-        <p class="splash-sub">Cendikia Rabbani</p>
-        <button type="button" id="splashEnterBtn" class="btn-enter">
-          <span>Mulai Petualangan</span>
-          <span class="icon-circle"><i class="fa-solid fa-arrow-right"></i></span>
-        </button>
-      </div>
-    </div>
-
     <div class="main-page-shell" id="mainPageShell">
       <div class="navbar-wrap">
         <nav class="navbar navbar-expand-lg nav-pill-bar container px-3 py-2" id="mainNav">
-          <a class="navbar-brand d-flex align-items-center gap-2 m-0" href="#beranda">
+          <a class="navbar-brand d-flex align-items-center gap-2 m-0" href="index.html">
             <div class="brand-logo-box">
-              <img src="LDK.jpg" alt="Logo UKM LDK Al-Izzah UIN SU" />
+              <img src="LDK.jpg" alt="Logo UKM LDK Al-Izzah UIN SU" onerror="this.style.display='none'" />
             </div>
             <div>
               <div class="fw-bold lh-1" style="font-size: 0.96rem; color: #1A2E26;">LDK Al-Izzah</div>
@@ -1402,7 +1150,7 @@
         </section>
 
         <section id="kegiatan" class="section-on-night py-5">
-          <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4" data-aos="fade-up">
+          <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-3" data-aos="fade-up">
             <div>
               <span class="soft-badge mb-2"><i class="bi bi-newspaper"></i> Agenda &amp; Publikasi</span>
               <h2 class="fw-bold h3 m-0">Kegiatan &amp; Berita LDK Al-Izzah</h2>
@@ -1410,12 +1158,15 @@
 
             <div class="news-search-wrap">
               <i class="bi bi-search" style="color: var(--sage-dark);"></i>
-              <input type="text" id="eventSearch" placeholder="Cari berita, agenda, divisi, atau lokasi..." />
+              <input type="text" id="eventSearch" placeholder="Cari berita, penulis, divisi, atau lokasi..." />
             </div>
           </div>
 
+          <div class="d-flex flex-wrap gap-2 mb-4" id="eventAuthorFilterBar" data-aos="fade-up" data-aos-delay="40"></div>
+
           <div id="featuredEventContainer" class="mb-4" data-aos="fade-up" data-aos-delay="60"></div>
           <div class="row g-4" id="eventCardsGrid" data-aos="fade-up" data-aos-delay="120"></div>
+          <div id="homeEventPagination" class="mt-4" data-aos="fade-up" data-aos-delay="140"></div>
         </section>
 
         <section id="galeri" class="section-on-night py-5">
@@ -1448,7 +1199,7 @@
       <footer class="py-4 mt-4 border-top" style="border-color: rgba(82, 174, 163, 0.25) !important;">
         <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
           <div class="d-flex align-items-center gap-2">
-            <img src="LDK.jpg" alt="Logo LDK Al-Izzah" style="height: 28px; width: auto; border-radius: 6px;" />
+            <img src="LDK.jpg" alt="Logo LDK Al-Izzah" style="height: 28px; width: auto; border-radius: 6px;" onerror="this.style.display='none'" />
             <span class="small fw-semibold" style="color: rgba(236, 248, 241, 0.92);">UKM LDK Al-Izzah UIN Sumatera Utara • Medan</span>
           </div>
           <div class="d-flex align-items-center gap-2">
@@ -1460,38 +1211,116 @@
     </div>
   </div>
 
+  <!-- Modal Detail Kegiatan / Berita -->
   <div class="modal fade" id="eventDetailModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content rounded-4 border-0" style="background: var(--ivory);">
         <div class="modal-header border-bottom" style="border-color: var(--mint) !important;">
           <div>
-            <span class="soft-badge mb-1" id="detailCatBadge">Kategori</span>
-            <h5 class="modal-title fw-bold mb-0" id="detailTitle">Judul Kegiatan</h5>
+            <span class="soft-badge mb-1" id="detailAuthorBadge"><i class="bi bi-pen-fill"></i> Penulis</span>
+            <h5 class="modal-title fw-bold mb-0" id="detailTitle" style="color: var(--teal-deep);">Judul Kegiatan</h5>
           </div>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
         </div>
         <div class="modal-body p-4">
           <div class="detail-cover-wrap" id="detailCoverWrap">
-            <img id="detailCoverImg" src="LDK.jpg" alt="Poster Kegiatan" />
+            <img id="detailCoverImg" src="LDK.jpg" alt="Poster Kegiatan" onerror="this.onerror=null;this.src='LDK.jpg';" />
           </div>
-          <div class="p-3 rounded-4 bg-white border mb-3" style="border-color: var(--mint) !important;">
-            <div class="row g-2 small fw-semibold text-secondary">
-              <div class="col-sm-6"><i class="bi bi-calendar-event me-1 text-success"></i> <span id="detailDate">-</span></div>
-              <div class="col-sm-6"><i class="bi bi-geo-alt me-1 text-success"></i> <span id="detailPlace">-</span></div>
-              <div class="col-sm-6"><i class="bi bi-diagram-2 me-1 text-success"></i> Penyelenggara: <span id="detailDept">-</span></div>
-              <div class="col-sm-6"><i class="bi bi-person-check me-1 text-success"></i> Status: <span id="detailStatus">Terbuka</span></div>
+
+          <div class="article-meta-grid">
+            <div class="article-meta-item">
+              <span class="article-meta-label">Penulis</span>
+              <span class="fw-bold" id="detailAuthor">-</span>
+            </div>
+            <div class="article-meta-item">
+              <span class="article-meta-label">Penyelenggara</span>
+              <span class="fw-bold" id="detailDept">-</span>
+            </div>
+            <div class="article-meta-item">
+              <span class="article-meta-label">Waktu</span>
+              <span class="fw-bold" id="detailDate">-</span>
+            </div>
+            <div class="article-meta-item">
+              <span class="article-meta-label">Lokasi</span>
+              <span class="fw-bold" id="detailPlace">-</span>
             </div>
           </div>
-          <div class="p-4 rounded-4 bg-white border" style="border-color: var(--mint) !important; line-height: 1.85; white-space: pre-line;" id="detailDesc"></div>
+
+          <div class="article-structured-body" id="detailDesc"></div>
         </div>
-        <div class="modal-footer border-top" style="border-color: var(--mint) !important;">
-          <a href="daftar.html" class="btn btn-sage btn-sm px-4">Daftar / Ikuti Program</a>
+        <div class="modal-footer border-top justify-content-between" style="border-color: var(--mint) !important;">
+          <button type="button" class="btn btn-sage btn-sm px-4" id="detailShareBtn">
+            <i class="bi bi-share-fill me-1"></i> Bagikan ke Media Sosial
+          </button>
           <button type="button" class="btn btn-mint-soft btn-sm px-3" data-bs-dismiss="modal">Tutup</button>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- Modal Bagikan (WA, Story WA, FB, IG / Story IG, dll.) -->
+  <div class="modal fade" id="shareSosmedModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0" style="background: var(--ivory);">
+        <div class="modal-header border-bottom" style="border-color: var(--mint) !important;">
+          <div>
+            <span class="soft-badge mb-1"><i class="bi bi-share-fill"></i> Bagikan Publikasi</span>
+            <h5 class="modal-title fw-bold mb-0" style="color: var(--teal-deep);">Pilih Kanal Media Sosial</h5>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body p-4">
+          <p class="small fw-bold mb-3" style="color: var(--teal-deep);" id="shareTitleLabel"></p>
+
+          <div class="d-flex flex-column gap-2">
+            <button type="button" class="share-channel-btn" id="homeShareWa">
+              <span class="share-icon-badge" style="background: #25D366;"><i class="bi bi-whatsapp"></i></span>
+              <span>WhatsApp (Chat / Grup)</span>
+            </button>
+
+            <button type="button" class="share-channel-btn" id="homeShareWaStory">
+              <span class="share-icon-badge" style="background: #128C7E;"><i class="bi bi-circle-half"></i></span>
+              <span>Status / Story WhatsApp (Salin Teks &amp; Buka WA)</span>
+            </button>
+
+            <button type="button" class="share-channel-btn" id="homeShareFb">
+              <span class="share-icon-badge" style="background: #1877F2;"><i class="bi bi-facebook"></i></span>
+              <span>Facebook</span>
+            </button>
+
+            <button type="button" class="share-channel-btn" id="homeShareIgFeed">
+              <span class="share-icon-badge" style="background: linear-gradient(45deg, #F58529, #DD2A7B, #8134AF);"><i class="bi bi-instagram"></i></span>
+              <span>Instagram Feed / Post (Salin Teks &amp; Buka IG)</span>
+            </button>
+
+            <button type="button" class="share-channel-btn" id="homeShareIgStory">
+              <span class="share-icon-badge" style="background: linear-gradient(135deg, #833AB4, #FD1D1D, #FCB045);"><i class="bi bi-camera-reels-fill"></i></span>
+              <span>Instagram Story (Salin Teks &amp; Buka IG)</span>
+            </button>
+
+            <button type="button" class="share-channel-btn" id="homeShareX">
+              <span class="share-icon-badge" style="background: #111827;"><i class="bi bi-twitter-x"></i></span>
+              <span>X / Twitter</span>
+            </button>
+
+            <button type="button" class="share-channel-btn" id="homeShareTg">
+              <span class="share-icon-badge" style="background: #0088CC;"><i class="bi bi-telegram"></i></span>
+              <span>Telegram</span>
+            </button>
+
+            <button type="button" class="share-channel-btn" id="homeShareCopy">
+              <span class="share-icon-badge" style="background: var(--sage-dark);"><i class="bi bi-link-45deg"></i></span>
+              <span>Salin Teks &amp; Tautan</span>
+            </button>
+          </div>
+
+          <div class="alert mt-3 mb-0 d-none rounded-4 small fw-semibold" id="homeShareAlert" style="background: var(--mint-soft); border-color: var(--sage); color: var(--teal-deep);"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Lightbox Galeri -->
   <div class="modal fade" id="galleryLightboxModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
       <div class="modal-content rounded-4 border-0 overflow-hidden" style="background: var(--ivory);">
@@ -1503,11 +1332,12 @@
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
         </div>
         <div class="modal-body p-3 text-center bg-dark">
-          <img id="lightboxImg" src="LDK.jpg" alt="Preview Galeri" class="img-fluid rounded-3" style="max-height: 70vh; object-fit: contain;" />
+          <img id="lightboxImg" src="LDK.jpg" alt="Preview Galeri" class="img-fluid rounded-3" style="max-height: 70vh; object-fit: contain;" onerror="this.onerror=null;this.src='LDK.jpg';" />
         </div>
       </div>
     </div>
   </div>
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 
@@ -1533,102 +1363,53 @@
       measurementId: "G-33Z4ZDQDZ6"
     };
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+    try {
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
 
-    window.simpanPesanKontakFirestore = async function (payload) {
-      const docRef = await addDoc(collection(db, "pesan_kontak"), {
-        ...payload,
-        sumber: "hubungi-kami-ldk-al-izzah",
-        dibuatPada: serverTimestamp()
-      });
-      return docRef.id;
-    };
-
-    const qKegiatan = query(collection(db, "kegiatan_ldk"), orderBy("dibuatPada", "desc"));
-    onSnapshot(qKegiatan, (snapshot) => {
-      const remoteEvents = [];
-      snapshot.forEach((docSnap) => {
-        remoteEvents.push({
-          id: docSnap.id,
-          ...docSnap.data()
+      window.simpanPesanKontakFirestore = async function (payload) {
+        const docRef = await addDoc(collection(db, "pesan_kontak"), {
+          ...payload,
+          sumber: "hubungi-kami-ldk-al-izzah",
+          dibuatPada: serverTimestamp()
         });
+        return docRef.id;
+      };
+
+      const qKegiatan = query(collection(db, "kegiatan_ldk"), orderBy("dibuatPada", "desc"));
+      onSnapshot(qKegiatan, (snapshot) => {
+        const remoteEvents = [];
+        snapshot.forEach((docSnap) => {
+          remoteEvents.push({
+            id: docSnap.id,
+            ...docSnap.data()
+          });
+        });
+        if (typeof window.setRemoteEvents === "function") {
+          window.setRemoteEvents(remoteEvents);
+        }
+      }, (err) => {
+        console.warn("Firestore read kegiatan_ldk:", err);
       });
-      if (typeof window.setRemoteEvents === "function") {
-        window.setRemoteEvents(remoteEvents);
-      }
-    }, (err) => {
-      console.warn("Firestore read kegiatan_ldk:", err);
-    });
+    } catch (err) {
+      console.warn("Firebase init fallback:", err);
+    }
   </script>
 
   <script>
     AOS.init({ duration: 650, easing: "ease-out-cubic", once: true });
 
-    const splash = document.getElementById("splashScreen");
-    const logoBtn = document.getElementById("splashLogoBtn");
-    const enterBtn = document.getElementById("splashEnterBtn");
     const exitBtn = document.getElementById("btnExitToSplash");
-    const orbitOverlay = document.getElementById("orbitOverlay");
-    let isTransitioning = false;
-
-    function playSpringWiggle(element) {
-      if (!element) return;
-      element.classList.remove("is-pressed");
-      void element.offsetWidth;
-      element.classList.add("is-pressed");
-    }
-
-    function runOrbitTransition(mode) {
-      document.body.classList.add("orbit-locked");
-      orbitOverlay.classList.add("active");
-
-      setTimeout(() => {
-        if (mode === "masuk") {
-          splash.classList.add("hide");
-          document.body.classList.remove("splash-locked");
-        } else {
-          splash.classList.remove("hide");
-          document.body.classList.add("splash-locked");
-          window.scrollTo({ top: 0, behavior: "instant" });
-        }
-      }, 900);
-
-      setTimeout(() => {
-        orbitOverlay.classList.remove("active");
-        document.body.classList.remove("orbit-locked");
-        if (logoBtn) logoBtn.classList.remove("is-pressed");
-        if (mode === "masuk") AOS.refresh();
-        isTransitioning = false;
-      }, 1800);
-    }
-
-    function enterMainPage() {
-      if (isTransitioning) return;
-      isTransitioning = true;
-      playSpringWiggle(logoBtn);
-      setTimeout(() => runOrbitTransition("masuk"), 180);
-    }
-
-    function exitToSplash() {
-      if (isTransitioning) return;
-      isTransitioning = true;
-      runOrbitTransition("keluar");
-    }
-
-    if (logoBtn) {
-      logoBtn.addEventListener("click", enterMainPage);
-      logoBtn.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); enterMainPage(); }
+    if (exitBtn) {
+      exitBtn.addEventListener("click", () => {
+        sessionStorage.setItem("ldk_exit_orbit", "1");
+        window.location.href = "masuk.html";
       });
     }
-    if (enterBtn) enterBtn.addEventListener("click", enterMainPage);
-    if (exitBtn) exitBtn.addEventListener("click", exitToSplash);
 
     (function populateStarryCosmos() {
       const cosmos = document.getElementById("vangoghCosmos");
       const constellationLayer = document.getElementById("constellationLayer");
-      const splashCosmosBg = document.getElementById("splashCosmosBg");
       const svgNS = "http://www.w3.org/2000/svg";
 
       const shapes = [
@@ -1724,10 +1505,6 @@
           star.style.animationDelay = `${(Math.random() * 4.5).toFixed(1)}s`;
           cosmos.appendChild(star);
         }
-      }
-
-      if (cosmos && splashCosmosBg) {
-        splashCosmosBg.innerHTML = cosmos.innerHTML;
       }
     })();
 
@@ -1916,7 +1693,7 @@
       document.getElementById("lightboxCaption").textContent = captionText;
       const imgEl = document.getElementById("lightboxImg");
       imgEl.src = imgSrc || "LDK.jpg";
-      imgEl.onerror = () => { imgEl.src = "LDK.jpg"; };
+      imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = "LDK.jpg"; };
       lightboxModalInstance.show();
     };
 
@@ -1925,7 +1702,7 @@
       return `
         <div class="org-person-card ${isTop ? "is-top" : ""}">
           <div class="org-photo-frame">
-            <img src="${imgSrc}" alt="${person.jabatan} - ${person.nama}" onerror="this.src='LDK.jpg'" />
+            <img src="${imgSrc}" alt="${person.jabatan} - ${person.nama}" onerror="this.onerror=null;this.src='LDK.jpg'" />
           </div>
           <div class="org-jabatan-label">${person.jabatan}</div>
           <div class="org-nama-pengurus">${person.nama}</div>
@@ -2038,7 +1815,7 @@
             <p class="small text-secondary mb-3" style="line-height: 1.75;">${alb.desc}</p>
 
             <div class="gallery-hero-shot mb-3" onclick="openGalleryLightbox('${alb.heroImg}', '${alb.title}', 'Foto Utama • ${alb.title}')">
-              <img src="${alb.heroImg}" alt="${alb.title}" onerror="this.src='LDK.jpg'" />
+              <img src="${alb.heroImg}" alt="${alb.title}" onerror="this.onerror=null;this.src='LDK.jpg'" />
               <span class="gallery-zoom-badge"><i class="bi bi-arrows-fullscreen me-1"></i> Perbesar Foto</span>
             </div>
 
@@ -2046,7 +1823,7 @@
               ${alb.thumbs.map((th) => `
                 <div class="col-6 col-md-4">
                   <div class="gallery-thumb-tile" onclick="openGalleryLightbox('${th.img}', '${alb.title}', '${th.caption}')">
-                    <img src="${th.img}" alt="${th.caption}" onerror="this.src='LDK.jpg'" />
+                    <img src="${th.img}" alt="${th.caption}" onerror="this.onerror=null;this.src='LDK.jpg'" />
                     <span class="gallery-zoom-badge"><i class="bi bi-zoom-in me-1"></i> Lihat</span>
                   </div>
                 </div>
@@ -2310,7 +2087,7 @@
               <div class="intro-logo-stage">
                 <span class="floating-pill-tag tag-top"><i class="bi bi-stars"></i> Dakwah Kampus</span>
                 <div class="intro-logo-frame">
-                  <img src="LDK.jpg" alt="Logo Resmi UKM LDK Al-Izzah UIN SU" />
+                  <img src="LDK.jpg" alt="Logo Resmi UKM LDK Al-Izzah UIN SU" onerror="this.onerror=null;this.style.display='none'" />
                 </div>
                 <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
                   <span class="floating-pill-tag tag-bottom"><i class="bi bi-people-fill"></i> Ukhuwah</span>
@@ -2444,7 +2221,7 @@
               <span class="soft-badge mb-3"><i class="bi bi-shield-shaded"></i> Arti Lambang LDK Al-Izzah UIN SU</span>
               <div>
                 <div class="emblem-center-box">
-                  <img src="LDK.jpg" alt="Lambang LDK Al-Izzah UIN SU" />
+                  <img src="LDK.jpg" alt="Lambang LDK Al-Izzah UIN SU" onerror="this.onerror=null;this.style.display='none'" />
                   <span class="small fw-bold mt-2" style="color: var(--teal-deep);">LDK Al-Izzah UINSU</span>
                 </div>
               </div>
@@ -2498,7 +2275,7 @@
           </div>
           <div class="mx-auto text-center p-3 rounded-4 bg-white border mb-2 stagger-item" style="--i:1; max-width: 280px; border-color: var(--sage) !important; box-shadow: 0 12px 26px -10px rgba(46, 125, 115, 0.16);">
             <span class="badge rounded-pill mb-2" style="background: var(--sage);">Tingkat Universitas</span>
-            <img src="LDK.jpg" alt="Logo LDK Al-Izzah" class="d-block mx-auto mb-2" style="height: 68px; width: auto; border-radius: 12px;" />
+            <img src="LDK.jpg" alt="Logo LDK Al-Izzah" class="d-block mx-auto mb-2" style="height: 68px; width: auto; border-radius: 12px;" onerror="this.onerror=null;this.style.display='none'" />
             <div class="fw-bold small">LDK Al-Izzah UINSU</div>
             <div class="text-secondary" style="font-size: 0.74rem;">UIN Sumatera Utara</div>
           </div>
@@ -2510,7 +2287,7 @@
             ${ldfFakultasUINSU.map((f, idx) => `
               <div class="col stagger-item" style="--i:${idx + 3};">
                 <div class="faculty-node">
-                  <div class="faculty-logo-box"><img src="${f.logo}" alt="Logo ${f.name} (${f.code})" /></div>
+                  <div class="faculty-logo-box"><img src="${f.logo}" alt="Logo ${f.name} (${f.code})" onerror="this.onerror=null;this.src='LDK.jpg'" /></div>
                   <div>${f.name}</div>
                 </div>
               </div>
@@ -2533,30 +2310,30 @@
     const defaultEvents = [
       {
         id: "default-1",
-        title: "Training Manajemen & Pembinaan Kader LDK Al-Izzah",
-        category: "Kaderisasi",
-        dept: "Departemen Kaderisasi",
-        date: "Sabtu–Ahad • 08.00 WIB",
-        place: "Auditorium / Aula UINSU",
-        status: "Terbuka untuk Kader",
-        imageUrl: "LDK.jpg",
-        desc: "Rangkaian pelatihan manajemen organisasi, penguatan fikroh, serta pembekalan kepemimpinan kader LDK Al-Izzah UIN Sumatera Utara agar siap menggerakkan dakwah kampus secara terstruktur dan berkelanjutan."
+        title: "Kelas Proposal & LPJ (Laporan Pertanggung Jawaban)",
+        author: "Nabila Arifa",
+        dept: "Sekretaris Umum",
+        date: "Ahad, 13 Desember 2026 • 20.15 WIB",
+        place: "Google Meet",
+        status: "Terbuka untuk Anggota Pelopor LDK Al-Izzah UINSU",
+        imageUrl: "KelasProposal&Lpj.jpg",
+        desc: "LDK Al-Izzah Gelar Kelas Proposal & Pengisian LPJ, Bekali Kader Susun Administrasi yang Tertib dan Bertanggung Jawab\n\nMedan — Lembaga Dakwah Kampus (LDK) Al-Izzah UIN Sumatera Utara akan menggelar Kelas Proposal & Pengisian LPJ pada Ahad, 13 Desember 2026 pukul 20.15 WIB hingga selesai melalui Google Meet.\n\nKegiatan ini menghadirkan Nabila Arifa selaku Sekretaris Umum 2026 sebagai pemateri. Melalui Kelas Proposal & Pengisian LPJ, peserta diajak untuk meningkatkan pemahaman dan keterampilan dalam menyusun proposal kegiatan serta membuat Laporan Pertanggungjawaban (LPJ) sebagai bagian penting dari tata kelola organisasi yang tertib, terarah, dan bertanggung jawab.\n\nKelas LPJ (Laporan Pertanggungjawaban) adalah kegiatan pelatihan atau pembekalan teknis yang diadakan untuk memberi arahan kepada para Anggota Pelopor dalam menyusun, mengelola, hingga mempresentasikan laporan akhir program kerja kepengurusan.\n\nSementara itu, Kelas Proposal adalah kelas yang dilaksanakan untuk mengupas isi dalam proposal. Proposal sendiri adalah rancangan tertulis suatu kegiatan yang menjadi pedoman pelaksanaan, dasar memperoleh persetujuan, serta bentuk pertanggungjawaban organisasi.\n\nOrganisasi yang baik bukan hanya tentang merancang dan melaksanakan kegiatan, tetapi juga tentang bagaimana setiap prosesnya dipersiapkan dan dipertanggungjawabkan dengan baik. Oleh karena itu, LDK Al-Izzah mengajak seluruh kader untuk hadir, belajar, dan bertumbuh bersama.\n\nMelalui kegiatan ini, LDK Al-Izzah berharap kader yang berkualitas tidak hanya mampu menjalankan amanah, tetapi juga memahami bagaimana merencanakan dan mempertanggungjawabkannya, sesuai dengan semangat \"Menguatkan Ukhuwah, Menghidupkan Risalah.\""
       },
       {
         id: "default-2",
-        title: "Kajian Pekanan & Bedah Tsaqofah Islam",
-        category: "Syiar & Kajian",
-        dept: "Kajian & Syiar Media",
-        date: "Rabu • 16.00 WIB",
-        place: "Masjid & Selasar Kampus UINSU",
-        status: "Terbuka untuk Mahasiswa",
-        imageUrl: "LDK.jpg",
-        desc: "Forum diskusi interaktif dan kajian keislaman rutin yang membahas isu-isu kontemporer, pembinaan karakter mahasiswa, serta penguatan literasi keislaman di lingkungan UIN Sumatera Utara."
+        title: "Penyaluran Program NBG (Nasi Berkah Gratis)",
+        author: "Ramadhan Putra",
+        dept: "Humas & Jaringan",
+        date: "Jumat, 11 Desember 2026 • 16.00 WIB",
+        place: "Masjid Ulul Albab, Kampus 1 UIN Sutomo",
+        status: "Terbuka untuk Umum",
+        imageUrl: "NBG.jpg",
+        desc: "LDK Al-Izzah Salurkan Program Berbagi di UIN Sutomo, Wujud Komitmen Membangun Kampus Madani\n\nMedan — Lembaga Dakwah Kampus (LDK) Al-Izzah UIN Sumatera Utara kembali melaksanakan program berbagi berupa penyaluran nasi dan minuman kepada sivitas akademika di UIN Sutomo. Kegiatan tersebut berlangsung dengan lancar sebagai bagian dari komitmen LDK Al-Izzah dalam mewujudkan kampus Madani melalui aksi nyata kepedulian dan kebermanfaatan.\n\nProgram berbagi yang dilaksanakan melalui Departemen Humas dan Jaringan di bawah kepemimpinan Ramadhan Putra ini merupakan bagian dari inisiatif MBGI yang telah menjangkau tiga kampus di lingkungan UIN Sumatera Utara, yakni UIN Sopancing, UIN Sutuntungan, dan UIN Sutomo.\n\nLDK Al-Izzah juga merencanakan penyaluran berikutnya yang akan kembali dilaksanakan di UIN Sutomo sebagai tahap akhir dari rangkaian program berbagi tersebut.\n\nDalam pelaksanaannya, LDK Al-Izzah mengajak seluruh sivitas akademika dan elemen kampus UIN Sumatera Utara untuk turut memberikan dukungan terhadap kegiatan berbagi sebagai upaya menumbuhkan semangat solidaritas, kepedulian sosial, dan nilai-nilai kebaikan di lingkungan kampus.\n\nMelalui program ini, LDK Al-Izzah berharap kegiatan berbagi dapat terus memberikan manfaat bagi masyarakat kampus serta menjadi bagian dari upaya membangun lingkungan akademik yang penuh keberkahan.\n\nLDK Al-Izzah berharap Allah SWT senantiasa memberikan keberkahan atas setiap ikhtiar dan kegiatan yang menghadirkan manfaat bagi sesama."
       },
       {
         id: "default-3",
         title: "Forum Muslimah & Penguatan Peran Keakhwatan",
-        category: "Keakhwatan",
+        author: "Nabila Arifa",
         dept: "Departemen Keakhwatan",
         date: "Jumat • 13.30 WIB",
         place: "Ruang Pembinaan Akhwat UINSU",
@@ -2567,54 +2344,181 @@
       {
         id: "default-4",
         title: "Kolaborasi LDF & Pengabdian Dakwah Sosial",
-        category: "Sosial & Kolaborasi",
+        author: "Ramadhan Putra",
         dept: "Humas & Jaringan LDF",
         date: "Ahad • 09.00 WIB",
         place: "Simpul LDF Fakultas UINSU",
         status: "Terbuka untuk Simpul LDF",
         imageUrl: "LDK.jpg",
         desc: "Sinergi program kerja bersama simpul LDF fakultas dan mitra komunitas melalui kegiatan bakti sosial, edukasi, serta penguatan ukhuwah lintas fakultas di UIN Sumatera Utara."
+      },
+      {
+        id: "default-5",
+        title: "Kajian Rutin Tsaqofah Islamiyah & Bedah Pemikiran",
+        author: "Tim Media LDK Al-Izzah",
+        dept: "Departemen Kajian",
+        date: "Rabu • 16.30 WIB",
+        place: "Masjid Kampus UIN Sumatera Utara",
+        status: "Terbuka untuk Mahasiswa",
+        imageUrl: "LDK.jpg",
+        desc: "Diskusi mendalam mengenai wawasan keislaman, tantangan generasi muda Muslim di era digital, serta penguatan kapasitas intelektual kader dakwah kampus."
       }
     ];
 
     let eventsData = [...defaultEvents];
+    let activeAuthor = "Semua Penulis";
     let searchKeyword = "";
+    let homePage = 1;
+    const homePerPage = 4;
+    let activeShareEvent = null;
+
+    function getPenulisEvent(ev) {
+      return ev.author || ev.penulis || "Redaksi LDK Al-Izzah";
+    }
+
+    function formatArticleParagraphs(rawText) {
+      const cleaned = (rawText || "").replace(/<br\s*\/?>/gi, "\n");
+      const blocks = cleaned
+        .split(/\n\s*\n/)
+        .map((b) => b.trim())
+        .filter(Boolean);
+      if (blocks.length === 0) return "<p>-</p>";
+      return blocks.map((b) => `<p>${b.replace(/\n/g, "<br />")}</p>`).join("");
+    }
+
+    function getEventShareUrl(ev) {
+      const base = window.location.href.split("#")[0].split("?")[0];
+      return `${base}?id=${encodeURIComponent(ev.id)}#kegiatan`;
+    }
+
+    function getEventShareText(ev) {
+      return `${ev.title} — Penulis: ${getPenulisEvent(ev)} | LDK Al-Izzah UIN Sumatera Utara`;
+    }
 
     window.setRemoteEvents = function (remoteList) {
-      eventsData = remoteList.length > 0 ? remoteList : [...defaultEvents];
+      eventsData = Array.isArray(remoteList) && remoteList.length > 0 ? remoteList : [...defaultEvents];
+      renderAuthorFilterBar();
       renderEvents();
     };
 
     const detailModalInstance = new bootstrap.Modal(document.getElementById("eventDetailModal"));
+    const shareModalInstance = new bootstrap.Modal(document.getElementById("shareSosmedModal"));
 
     function openEventDetail(eventId) {
       const ev = eventsData.find((item) => item.id === eventId);
       if (!ev) return;
+      activeShareEvent = ev;
 
-      document.getElementById("detailCatBadge").textContent = ev.category || "Kegiatan";
+      const penulis = getPenulisEvent(ev);
+      document.getElementById("detailAuthorBadge").innerHTML = `<i class="bi bi-pen-fill"></i> Penulis: ${penulis}`;
       document.getElementById("detailTitle").textContent = ev.title || "-";
+      document.getElementById("detailAuthor").textContent = penulis;
       document.getElementById("detailDate").textContent = ev.date || "-";
       document.getElementById("detailPlace").textContent = ev.place || "-";
       document.getElementById("detailDept").textContent = ev.dept || "LDK Al-Izzah UINSU";
-      document.getElementById("detailStatus").textContent = ev.status || "Terbuka";
-      document.getElementById("detailDesc").textContent = ev.desc || "";
+      document.getElementById("detailDesc").innerHTML = formatArticleParagraphs(ev.desc || "");
 
       const coverImg = document.getElementById("detailCoverImg");
       coverImg.src = ev.imageUrl || "LDK.jpg";
-      coverImg.onerror = () => { coverImg.src = "LDK.jpg"; };
+      coverImg.onerror = () => { coverImg.onerror = null; coverImg.src = "LDK.jpg"; };
 
       detailModalInstance.show();
     }
 
-    function shareEvent(title) {
-      const shareText = `Agenda & Berita LDK Al-Izzah UIN SU: ${title}`;
-      if (navigator.share) {
-        navigator.share({ title: title, text: shareText, url: window.location.href }).catch(() => {});
-      } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(`${shareText} - ${window.location.href}`).then(() => {
-          alert("Tautan kegiatan berhasil disalin!");
-        });
+    function openShareEventModal(eventId) {
+      const ev = eventsData.find((item) => item.id === eventId);
+      if (!ev) return;
+      activeShareEvent = ev;
+      document.getElementById("shareTitleLabel").textContent = `${ev.title} — Penulis: ${getPenulisEvent(ev)}`;
+      document.getElementById("homeShareAlert").classList.add("d-none");
+      shareModalInstance.show();
+    }
+
+    function showHomeShareFeedback(msg) {
+      const box = document.getElementById("homeShareAlert");
+      box.textContent = msg;
+      box.classList.remove("d-none");
+    }
+
+    async function copyHomeSharePayload(ev) {
+      const text = `${getEventShareText(ev)}\n${getEventShareUrl(ev)}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (_) {}
       }
+      return false;
+    }
+
+    function renderAuthorFilterBar() {
+      const bar = document.getElementById("eventAuthorFilterBar");
+      if (!bar) return;
+      const authors = ["Semua Penulis", ...Array.from(new Set(eventsData.map(getPenulisEvent)))];
+      bar.innerHTML = authors.map((auth) => `
+        <button type="button" class="filter-pill-btn ${activeAuthor === auth ? "active" : ""}" data-ev-author="${auth}">
+          <i class="bi bi-pen me-1"></i>${auth}
+        </button>
+      `).join("");
+
+      bar.querySelectorAll("[data-ev-author]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeAuthor = btn.dataset.evAuthor;
+          homePage = 1;
+          renderAuthorFilterBar();
+          renderEvents();
+        });
+      });
+    }
+
+    function renderHomePagination(totalItems, totalPages) {
+      const box = document.getElementById("homeEventPagination");
+      if (!box) return;
+
+      if (totalItems === 0 || totalPages <= 1) {
+        box.innerHTML = "";
+        return;
+      }
+
+      const startIdx = (homePage - 1) * homePerPage + 1;
+      const endIdx = Math.min(homePage * homePerPage, totalItems);
+
+      let nums = "";
+      for (let p = 1; p <= totalPages; p++) {
+        nums += `<button type="button" class="page-chip-btn ${p === homePage ? "active" : ""}" data-home-page="${p}">${p}</button>`;
+      }
+
+      box.innerHTML = `
+        <div class="pagination-bar-card">
+          <span class="small fw-bold" style="color: var(--teal-deep);">
+            Menampilkan ${startIdx}–${endIdx} dari ${totalItems} publikasi • Halaman ${homePage} / ${totalPages}
+          </span>
+          <div class="d-flex align-items-center gap-2">
+            <button type="button" class="page-chip-btn" id="homePrevPage" ${homePage === 1 ? "disabled" : ""}><i class="bi bi-chevron-left"></i></button>
+            ${nums}
+            <button type="button" class="page-chip-btn" id="homeNextPage" ${homePage === totalPages ? "disabled" : ""}><i class="bi bi-chevron-right"></i></button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("homePrevPage")?.addEventListener("click", () => {
+        if (homePage > 1) {
+          homePage -= 1;
+          renderEvents();
+        }
+      });
+      document.getElementById("homeNextPage")?.addEventListener("click", () => {
+        if (homePage < totalPages) {
+          homePage += 1;
+          renderEvents();
+        }
+      });
+      box.querySelectorAll("[data-home-page]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          homePage = Number(btn.dataset.homePage);
+          renderEvents();
+        });
+      });
     }
 
     function renderEvents() {
@@ -2624,14 +2528,15 @@
 
       const keyword = searchKeyword.trim().toLowerCase();
       const filtered = eventsData.filter((ev) => {
-        if (!keyword) return true;
-        return (
+        const penulis = getPenulisEvent(ev);
+        const matchAuthor = activeAuthor === "Semua Penulis" || penulis === activeAuthor;
+        const matchKeyword = !keyword ||
           (ev.title || "").toLowerCase().includes(keyword) ||
-          (ev.category || "").toLowerCase().includes(keyword) ||
+          penulis.toLowerCase().includes(keyword) ||
           (ev.dept || "").toLowerCase().includes(keyword) ||
           (ev.place || "").toLowerCase().includes(keyword) ||
-          (ev.desc || "").toLowerCase().includes(keyword)
-        );
+          (ev.desc || "").toLowerCase().includes(keyword);
+        return matchAuthor && matchKeyword;
       });
 
       if (filtered.length === 0) {
@@ -2642,23 +2547,31 @@
               <div class="tab-content-layer">
                 <i class="bi bi-search fs-2 mb-2 d-block" style="color: var(--sage-dark);"></i>
                 <h3 class="h5 fw-bold" style="color: var(--teal-deep);">Kegiatan atau Berita Tidak Ditemukan</h3>
-                <p class="small text-secondary mb-0">Coba gunakan kata kunci pencarian lain.</p>
+                <p class="small text-secondary mb-0">Coba ubah filter penulis atau kata kunci pencarian lain.</p>
               </div>
             </div>
           </div>
         `;
+        renderHomePagination(0, 0);
         return;
       }
 
-      const [featured, ...restEvents] = filtered;
+      const totalPages = Math.max(1, Math.ceil(filtered.length / homePerPage));
+      if (homePage > totalPages) homePage = totalPages;
+
+      const start = (homePage - 1) * homePerPage;
+      const paged = filtered.slice(start, start + homePerPage);
+
+      const [featured, ...restEvents] = paged;
       const featuredImg = featured.imageUrl || "LDK.jpg";
+      const featuredAuthor = getPenulisEvent(featured);
 
       featuredContainer.innerHTML = `
         <div class="featured-news-card">
           <div class="row g-0">
             <div class="col-lg-5">
               <div class="featured-news-media">
-                <img src="${featuredImg}" alt="${featured.title}" onerror="this.src='LDK.jpg'" />
+                <img src="${featuredImg}" alt="${featured.title}" onerror="this.onerror=null;this.src='LDK.jpg'" />
                 <span class="featured-ribbon"><i class="bi bi-star-fill me-1"></i> Sorotan Utama</span>
               </div>
             </div>
@@ -2666,24 +2579,24 @@
               <div class="featured-news-content">
                 <div>
                   <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-                    <span class="soft-badge">${featured.category || "Kegiatan"}</span>
+                    <span class="soft-badge"><i class="bi bi-pen-fill"></i> Penulis: ${featuredAuthor}</span>
                     <span class="small fw-bold" style="color: var(--sage-dark);">${featured.dept || "LDK Al-Izzah UINSU"}</span>
                   </div>
                   <h3 class="h4 fw-bold mb-2" style="color: var(--teal-deep);">${featured.title}</h3>
-                  <p class="small text-secondary mb-3" style="line-height: 1.8;">${featured.desc}</p>
+                  <p class="small text-secondary mb-3" style="line-height: 1.8;">${featured.desc.replace(/<br\s*\/?>/gi, " ")}</p>
                 </div>
 
                 <div>
                   <div class="news-info-box mb-3">
                     <div><i class="bi bi-calendar-event me-2" style="color: var(--sage-dark);"></i>${featured.date || "-"}</div>
                     <div><i class="bi bi-geo-alt me-2" style="color: var(--sage-dark);"></i>${featured.place || "-"}</div>
-                    <div><i class="bi bi-person-check me-2" style="color: var(--sage-dark);"></i>${featured.status || "Terbuka"}</div>
+                    <div><i class="bi bi-person-check me-2" style="color: var(--sage-dark);"></i>${featured.status || "Publikasi Resmi"}</div>
                   </div>
                   <div class="d-flex align-items-center gap-2">
                     <button type="button" class="btn-read-article" data-detail-id="${featured.id}">
                       <i class="bi bi-journal-text"></i> Baca Selengkapnya
                     </button>
-                    <button type="button" class="icon-action-btn" data-share-title="${featured.title}" title="Bagikan">
+                    <button type="button" class="icon-action-btn" data-share-id="${featured.id}" title="Bagikan ke Media Sosial">
                       <i class="bi bi-share-fill"></i>
                     </button>
                   </div>
@@ -2696,14 +2609,16 @@
 
       grid.innerHTML = restEvents.map((ev) => {
         const imgUrl = ev.imageUrl || "LDK.jpg";
+        const penulis = getPenulisEvent(ev);
+        const cleanDesc = (ev.desc || "").replace(/<br\s*\/?>/gi, " ");
         return `
           <div class="col-md-6 col-lg-4">
             <article class="news-card">
               <div class="news-media">
-                <img src="${imgUrl}" alt="${ev.title}" onerror="this.src='LDK.jpg'" />
+                <img src="${imgUrl}" alt="${ev.title}" onerror="this.onerror=null;this.src='LDK.jpg'" />
                 <div class="news-media-top">
-                  <span class="news-cat-tag">${ev.category || "Kegiatan"}</span>
-                  <span class="news-status-tag">${ev.status || "Terbuka"}</span>
+                  <span class="news-author-tag"><i class="bi bi-pen-fill me-1"></i>${penulis}</span>
+                  <span class="news-status-tag">${ev.status || "Publikasi"}</span>
                 </div>
               </div>
 
@@ -2711,11 +2626,12 @@
                 <div>
                   <div class="news-dept-line">${ev.dept || "LDK Al-Izzah UINSU"}</div>
                   <h3 class="news-title">${ev.title}</h3>
-                  <p class="news-excerpt">${ev.desc}</p>
+                  <p class="news-excerpt">${cleanDesc}</p>
                 </div>
 
                 <div>
                   <div class="news-info-box">
+                    <div><i class="bi bi-pen me-2" style="color: var(--sage-dark);"></i>Penulis: ${penulis}</div>
                     <div><i class="bi bi-calendar-event me-2" style="color: var(--sage-dark);"></i>${ev.date || "-"}</div>
                     <div><i class="bi bi-geo-alt me-2" style="color: var(--sage-dark);"></i>${ev.place || "-"}</div>
                   </div>
@@ -2724,7 +2640,7 @@
                     <button type="button" class="btn-read-article" data-detail-id="${ev.id}">
                       <i class="bi bi-journal-text"></i> Baca Selengkapnya
                     </button>
-                    <button type="button" class="icon-action-btn" data-share-title="${ev.title}" title="Bagikan">
+                    <button type="button" class="icon-action-btn" data-share-id="${ev.id}" title="Bagikan ke Media Sosial">
                       <i class="bi bi-share-fill"></i>
                     </button>
                   </div>
@@ -2739,20 +2655,89 @@
         btn.addEventListener("click", () => openEventDetail(btn.dataset.detailId));
       });
 
-      document.querySelectorAll("[data-share-title]").forEach((btn) => {
-        btn.addEventListener("click", () => shareEvent(btn.dataset.shareTitle));
+      document.querySelectorAll("[data-share-id]").forEach((btn) => {
+        btn.addEventListener("click", () => openShareEventModal(btn.dataset.shareId));
       });
+
+      renderHomePagination(filtered.length, totalPages);
     }
+
+    document.getElementById("detailShareBtn").addEventListener("click", () => {
+      if (!activeShareEvent) return;
+      detailModalInstance.hide();
+      openShareEventModal(activeShareEvent.id);
+    });
+
+    document.getElementById("homeShareWa").addEventListener("click", () => {
+      if (!activeShareEvent) return;
+      const msg = encodeURIComponent(`${getEventShareText(activeShareEvent)}\n${getEventShareUrl(activeShareEvent)}`);
+      window.open(`https://wa.me/?text=${msg}`, "_blank", "noopener");
+    });
+
+    document.getElementById("homeShareWaStory").addEventListener("click", async () => {
+      if (!activeShareEvent) return;
+      await copyHomeSharePayload(activeShareEvent);
+      showHomeShareFeedback("Teks & tautan disalin ke clipboard. Tempelkan pada Status / Story WhatsApp kamu.");
+      window.open("https://api.whatsapp.com/send", "_blank", "noopener");
+    });
+
+    document.getElementById("homeShareFb").addEventListener("click", () => {
+      if (!activeShareEvent) return;
+      const u = encodeURIComponent(getEventShareUrl(activeShareEvent));
+      window.open(`https://www.facebook.com/sharer/sharer.php?u=${u}`, "_blank", "noopener");
+    });
+
+    document.getElementById("homeShareIgFeed").addEventListener("click", async () => {
+      if (!activeShareEvent) return;
+      await copyHomeSharePayload(activeShareEvent);
+      showHomeShareFeedback("Caption & tautan disalin ke clipboard. Buka Instagram untuk memposting ke Feed.");
+      window.open("https://www.instagram.com/", "_blank", "noopener");
+    });
+
+    document.getElementById("homeShareIgStory").addEventListener("click", async () => {
+      if (!activeShareEvent) return;
+      await copyHomeSharePayload(activeShareEvent);
+      showHomeShareFeedback("Teks & tautan disalin ke clipboard. Buka Instagram untuk membuat Story IG.");
+      window.open("https://www.instagram.com/", "_blank", "noopener");
+    });
+
+    document.getElementById("homeShareX").addEventListener("click", () => {
+      if (!activeShareEvent) return;
+      const text = encodeURIComponent(getEventShareText(activeShareEvent));
+      const url = encodeURIComponent(getEventShareUrl(activeShareEvent));
+      window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, "_blank", "noopener");
+    });
+
+    document.getElementById("homeShareTg").addEventListener("click", () => {
+      if (!activeShareEvent) return;
+      const text = encodeURIComponent(getEventShareText(activeShareEvent));
+      const url = encodeURIComponent(getEventShareUrl(activeShareEvent));
+      window.open(`https://t.me/share/url?url=${url}&text=${text}`, "_blank", "noopener");
+    });
+
+    document.getElementById("homeShareCopy").addEventListener("click", async () => {
+      if (!activeShareEvent) return;
+      const ok = await copyHomeSharePayload(activeShareEvent);
+      showHomeShareFeedback(ok ? "Teks dan tautan publikasi berhasil disalin!" : getEventShareUrl(activeShareEvent));
+    });
 
     document.getElementById("eventSearch").addEventListener("input", (e) => {
       searchKeyword = e.target.value;
+      homePage = 1;
       renderEvents();
     });
 
     renderTab("perkenalan");
+    renderAuthorFilterBar();
     renderEvents();
     renderHomeGaleri();
     renderHomeHubungiKami();
+
+    const params = new URLSearchParams(window.location.search);
+    const initialId = params.get("id");
+    if (initialId) {
+      openEventDetail(initialId);
+    }
   </script>
 </body>
 </html>
