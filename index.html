@@ -588,6 +588,58 @@
       box-shadow: 0 18px 40px -14px rgba(24, 66, 61, 0.36);
     }
 
+    .cabinet-emblem-showcase {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid var(--mint);
+      border-radius: 20px;
+      padding: 10px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.24);
+      text-align: left;
+    }
+
+    .cabinet-emblem-box {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--sage);
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .cabinet-emblem-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .cabinet-emblem-kicker {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--sage-dark);
+      line-height: 1.2;
+    }
+
+    .cabinet-emblem-name {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--teal-deep);
+      line-height: 1.25;
+    }
+
     .org-period-badge {
       display: inline-flex;
       align-items: center;
@@ -1542,9 +1594,6 @@
               <span class="soft-badge badge-gold mb-2">🏛️ Kepengurusan Aktif</span>
               <h2 class="fw-bold h3 m-0">Struktur Pengurus LDK Al-Izzah</h2>
             </div>
-            <a href="struktur-pengurus.html" class="btn btn-mint-soft align-self-start align-self-md-auto">
-              🔍 Lihat Bagan Lengkap
-            </a>
           </div>
 
           <div class="glass-card p-3 p-sm-4 p-md-5">
@@ -2026,61 +2075,71 @@
 
     const strukturKepengurusan2026 = {
       periode: "🏛️ Struktur Kepengurusan • LDK Al-Izzah UIN SU",
+      kabinetLogo: "ShafwahArRisalah.jpg",
+      kabinetNama: "Kabinet Shafwah Ar-Risalah",
+      kabinetSub: "Amanah 2026",
       ketuaUmum: {
         jabatan: "Ketua Umum",
-        nama: "Nama Ketua Umum",
+        nama: "Ridho Rama Ardana Sinaga",
         info: "Pengurus Inti",
-        foto: "LDK.jpg"
+        foto: "KetuaUmum.jpg"
       },
       intiBaris: [
-        { jabatan: "Sekretaris Umum", nama: "Nama Sekretaris", info: "Administrasi & Arsip", foto: "LDK.jpg" },
-        { jabatan: "Bendahara Umum", nama: "Nama Bendahara", info: "Keuangan & Kas", foto: "LDK.jpg" },
-        { jabatan: "Wakil / Koordinator", nama: "Nama Koordinator", info: "Konsolidasi LDF", foto: "LDK.jpg" }
+        { jabatan: "Sekretaris Umum", nama: "Nabila Arifah", info: "Administrasi & Arsip", foto: "SekretarisUmum.jpg" },
+		{ jabatan: "Wakil Ketua Umum", nama: "Dela Widya Salsa", info: "Sinergi Dakwah Kampus", foto: "WakilKetuaUmum.jpg" },
+        { jabatan: "Bendahara Umum", nama: "Shifa Alya Nafisah", info: "Keuangan & Kas", foto: "BendaharaUmum.jpg" }
       ],
       departemen: [
         {
           nama: "🌱 Kaderisasi",
           anggota: [
-            { jabatan: "Kadep Kaderisasi", nama: "Pengurus 1", info: "Pembinaan Kader", foto: "LDK.jpg" },
-            { jabatan: "Anggota Kaderisasi", nama: "Pengurus 2", info: "Pendampingan", foto: "LDK.jpg" }
+            { jabatan: "Kor. Dept Kaderisasi", nama: "M. Miko Sahputra Sembiring", info: "Pembinaan Kader", foto: "KordepKaderisasi.jpg" },
+            { jabatan: "Sek. Dept Kaderisasi", nama: "Patma Aulia", info: "Pendampingan", foto: "SekdepKaderisasi.jpg" }
           ]
         },
         {
           nama: "📣 Syiar & Media",
           anggota: [
-            { jabatan: "Kadep Syiar & Media", nama: "Pengurus 1", info: "Publikasi & Desain", foto: "LDK.jpg" },
-            { jabatan: "Anggota Syiar & Media", nama: "Pengurus 2", info: "Konten Dakwah", foto: "LDK.jpg" }
+            { jabatan: "Kor. Dept Syiar & Media", nama: "Muhammad Rian Syahputra", info: "Publikasi & Desain", foto: "KordepSyiar&Media.jpg" },
+            { jabatan: "Sek. Dept Syiar & Media", nama: "Vhinka Frithzy Suci", info: "Konten Dakwah", foto: "SekdepSyiar&Media.jpg" }
           ]
         },
         {
           nama: "📚 Kajian & Pelatihan",
           anggota: [
-            { jabatan: "Kadep Kajian", nama: "Pengurus 1", info: "Tsaqofah & Riset", foto: "LDK.jpg" },
-            { jabatan: "Anggota Kajian", nama: "Pengurus 2", info: "Pelatihan Kader", foto: "LDK.jpg" }
+            { jabatan: "Kor. Dept Kajian & Pelatihan", nama: "Mighdad Zaid", info: "Tsaqofah & Riset", foto: "KordepKajian&Pelatihan.jpg" },
+            { jabatan: "Sek. Dept Kajian & Pelatihan", nama: "Nurul Mutia", info: "Pelatihan Kader", foto: "SekdepKajian&Pelatihan.jpg" }
           ]
         },
         {
           nama: "🤝 Humas & Jaringan",
           anggota: [
-            { jabatan: "Kadep Humas", nama: "Pengurus 1", info: "Relasi LDF & Mitra", foto: "LDK.jpg" },
-            { jabatan: "Anggota Humas", nama: "Pengurus 2", info: "Komunikasi Kampus", foto: "LDK.jpg" }
+            { jabatan: "Kor. Dept Humas & Jaringan", nama: "Ramadhan Putra", info: "Relasi LDF & Mitra", foto: "KordepHumas&Jaringan.jpg" },
+            { jabatan: "Sek. Dept Humas & Jaringan", nama: "Lulu Hairani", info: "Komunikasi Kampus", foto: "SekdepHumas&Jaringan.jpg" }
           ]
         },
         {
           nama: "🌸 Keakhwatan",
           anggota: [
-            { jabatan: "Kadep Keakhwatan", nama: "Pengurus 1", info: "Pembinaan Akhwat", foto: "LDK.jpg" },
-            { jabatan: "Anggota Keakhwatan", nama: "Pengurus 2", info: "Syiar Muslimah", foto: "LDK.jpg" }
+            { jabatan: "Kor. Dept Keakhwatan", nama: "Nurhidayah", info: "Pembinaan Akhwat", foto: "KordepKeakhwatan.jpg" },
+            { jabatan: "Sek. Dept Keakhwatan", nama: "Indri Anjani", info: "Syiar Muslimah", foto: "SekdepKeakhwatan.jpg" }
           ]
         },
         {
           nama: "💼 Dana & Usaha",
           anggota: [
-            { jabatan: "Kadep Danus", nama: "Pengurus 1", info: "Kemandirian Usaha", foto: "LDK.jpg" },
-            { jabatan: "Anggota Danus", nama: "Pengurus 2", info: "Pengembangan Dana", foto: "LDK.jpg" }
+            { jabatan: "Kor. Dept Dana & Usaha", nama: "Nur Chaira Hafidzah", info: "Kemandirian Usaha", foto: "KordepDana&Usaha.jpg" },
+            { jabatan: "Sek. Dept Danus & Usaha", nama: "Intan Safitri", info: "Pengembangan Dana", foto: "SekdepDana&Usaha.jpg" }
           ]
         }
-      ]
+      ],
+      departemenTengah: {
+        nama: "🗂️ Departemen Kesekretariatan",
+        anggota: [
+          { jabatan: "Kor. Dept Kesekretariatan", nama: "Dahliani Afrina Guci", info: "Persuratan & Arsip", foto: "KordepKesekretariatan.jpg" },
+          { jabatan: "Sek. Dept Kesekretariatan", nama: "Dwi Kalsum", info: "Tata Kelola Sekretariat", foto: "SekdepKesekretariatan.jpg" }
+        ]
+      }
     };
 
     const galeriAlbumsData = [
@@ -2128,18 +2187,54 @@
       `;
     }
 
+    function buatClusterDepartemen(dept) {
+      return `
+        <div class="org-dept-cluster">
+          <div class="org-dept-header">${dept.nama}</div>
+          <div class="row g-2">
+            ${dept.anggota.map((org) => `
+              <div class="col-6">
+                ${buatKartuPengurus(org, false)}
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
     function renderHomeStrukturPengurus() {
       const bphEl = document.getElementById("homeBphGrid");
       const deptEl = document.getElementById("homeDeptGrid");
       if (!bphEl || !deptEl) return;
 
-      const { periode, ketuaUmum, intiBaris, departemen } = strukturKepengurusan2026;
+      const {
+        periode,
+        kabinetLogo,
+        kabinetNama,
+        kabinetSub,
+        ketuaUmum,
+        intiBaris,
+        departemen,
+        departemenTengah
+      } = strukturKepengurusan2026;
 
       bphEl.innerHTML = `
         <div class="col-12">
           <div class="org-chart-board">
             <div class="text-center mb-3">
-              <span class="org-period-badge">${periode}</span>
+              <div class="cabinet-emblem-showcase">
+                <div class="cabinet-emblem-box">
+                  <img src="${kabinetLogo}" alt="Logo ${kabinetNama}" onerror="this.onerror=null;this.src='LDK.jpg'" />
+                </div>
+                <div>
+                  <div class="cabinet-emblem-kicker">Logo Kabinet</div>
+                  <div class="cabinet-emblem-name">${kabinetNama}</div>
+                  <div class="small text-secondary" style="font-size: 0.72rem;">${kabinetSub}</div>
+                </div>
+              </div>
+              <div>
+                <span class="org-period-badge">${periode}</span>
+              </div>
             </div>
 
             <div class="row justify-content-center">
@@ -2152,7 +2247,7 @@
 
             <div class="row g-3 justify-content-center">
               ${intiBaris.map((org) => `
-                <div class="col-12 col-sm-6 col-md-4">
+                <div class="col-12 col-sm-6 col-md-5 col-lg-4">
                   ${buatKartuPengurus(org, false)}
                 </div>
               `).join("")}
@@ -2161,20 +2256,20 @@
         </div>
       `;
 
-      deptEl.innerHTML = departemen.map((dept) => `
-        <div class="col-md-6 col-lg-4">
-          <div class="org-dept-cluster">
-            <div class="org-dept-header">${dept.nama}</div>
-            <div class="row g-2">
-              ${dept.anggota.map((org) => `
-                <div class="col-6">
-                  ${buatKartuPengurus(org, false)}
-                </div>
-              `).join("")}
+      deptEl.innerHTML = `
+        ${departemen.map((dept) => `
+          <div class="col-md-6 col-lg-4">
+            ${buatClusterDepartemen(dept)}
+          </div>
+        `).join("")}
+        <div class="col-12">
+          <div class="row justify-content-center mt-1">
+            <div class="col-md-6 col-lg-4">
+              ${buatClusterDepartemen(departemenTengah)}
             </div>
           </div>
         </div>
-      `).join("");
+      `;
     }
 
     let isStrukturPengurusShown = false;
