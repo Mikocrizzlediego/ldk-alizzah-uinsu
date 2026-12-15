@@ -92,6 +92,60 @@
       box-shadow: 0 0 0 4px rgba(82, 174, 163, 0.16);
     }
 
+
+    .multi-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .multi-preview-item {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid var(--mint);
+      background: var(--ivory);
+    }
+
+    .multi-preview-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .multi-preview-badge {
+      position: absolute;
+      left: 4px;
+      bottom: 4px;
+      background: rgba(27, 94, 32, 0.9);
+      color: #fff;
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
+
+    .multi-preview-remove {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(220, 38, 38, 0.92);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
     .preview-flyer-box {
       width: 100%;
       max-width: 240px;
@@ -185,8 +239,9 @@
           <small class="text-secondary fw-semibold" id="adminSessionStatus">UKM LDK Al-Izzah UIN Sumatera Utara</small>
         </div>
       </div>
-      <div class="d-flex align-items-center gap-2">
+      <div class="d-flex flex-wrap align-items-center gap-2">
         <a href="index.html" class="btn btn-mint-soft btn-sm"><i class="bi bi-globe me-1"></i> Lihat Halaman Utama</a>
+        <button type="button" id="openChangePassBtn" class="btn btn-mint-soft btn-sm"><i class="bi bi-key-fill me-1"></i> Ganti Password</button>
         <button type="button" id="logoutPinBtn" class="btn btn-outline-danger btn-sm rounded-pill fw-bold px-3">Kunci</button>
       </div>
     </div>
@@ -196,11 +251,11 @@
     <div class="alert rounded-4 border py-2 px-3 mb-4 small fw-semibold d-none" id="globalAdminAlert" style="background: var(--lime-soft); border-color: var(--sage) !important; color: var(--ink);"></div>
 
     <div class="d-flex flex-wrap gap-2 mb-4">
-      <button type="button" class="btn btn-mint-soft active" id="tabBtnPengurus">
-        <i class="bi bi-diagram-3-fill me-1"></i> Upload Kepengurusan Baru
-      </button>
-      <button type="button" class="btn btn-mint-soft" id="tabBtnAgenda">
+      <button type="button" class="btn btn-mint-soft active" id="tabBtnAgenda">
         <i class="bi bi-newspaper me-1"></i> Manajemen Kegiatan, Artikel &amp; Berita
+      </button>
+      <button type="button" class="btn btn-mint-soft" id="tabBtnGaleri">
+        <i class="bi bi-images me-1"></i> Manajemen Galeri Kabinet
       </button>
       <button type="button" class="btn btn-mint-soft" id="tabBtnKader">
         <i class="bi bi-people-fill me-1"></i> Manajemen Daftar Peserta
@@ -208,103 +263,9 @@
     </div>
 
     <!-- =========================================================
-         PANEL 0: UPLOAD & KELOLA KEPENGURUSAN BARU
-    ========================================================= -->
-    <div id="panelPengurus" class="row g-4">
-      <div class="col-lg-5">
-        <div class="admin-card p-4">
-          <div class="d-flex justify-content-between align-items-center mb-3">
-            <span class="soft-badge" id="pengurusFormBadge"><i class="bi bi-person-plus-fill"></i> Tambah / Edit Pengurus</span>
-            <button type="button" id="resetPengurusBtn" class="btn btn-sm btn-link text-decoration-none fw-bold d-none" style="color: var(--sage-dark);">
-              Batal Edit
-            </button>
-          </div>
-
-          <form id="pengurusForm">
-            <input type="hidden" id="editPengurusId" value="" />
-
-            <div class="mb-3">
-              <label for="pPeriode" class="form-label fw-bold small">Periode / Masa Bakti</label>
-              <input type="text" class="form-control" id="pPeriode" value="Masa Bakti 2026" required />
-            </div>
-
-            <div class="mb-3">
-              <label for="pKelompok" class="form-label fw-bold small">Kelompok Struktur</label>
-              <select class="form-select" id="pKelompok" required>
-                <option value="Inti">Pengurus Inti (Ketua / Bendahara / Sekretaris Umum)</option>
-                <option value="Kaderisasi">Kaderisasi</option>
-                <option value="Syiar & Media">Syiar &amp; Media</option>
-                <option value="Kajian & Pelatihan">Kajian &amp; Pelatihan</option>
-                <option value="Humas & Jaringan">Humas &amp; Jaringan</option>
-                <option value="Keakhwatan">Keakhwatan</option>
-                <option value="Dana & Usaha">Dana &amp; Usaha</option>
-                <option value="Departemen Kesekretariatan">Departemen Kesekretariatan</option>
-              </select>
-            </div>
-
-            <div class="mb-3">
-              <label for="pJabatan" class="form-label fw-bold small">Jabatan</label>
-              <input type="text" class="form-control" id="pJabatan" placeholder="Contoh: Ketua Umum / Koordinator / Sekretaris" required />
-            </div>
-
-            <div class="mb-3">
-              <label for="pNama" class="form-label fw-bold small">Nama Pengurus</label>
-              <input type="text" class="form-control" id="pNama" placeholder="Masukkan nama lengkap pengurus" required />
-            </div>
-
-            <div class="mb-3">
-              <label for="pInfo" class="form-label fw-bold small">Keterangan / Prodi &amp; Angkatan</label>
-              <input type="text" class="form-control" id="pInfo" placeholder="Contoh: Ilmu Komputer / 2024" />
-            </div>
-
-            <div class="mb-3">
-              <label for="pFotoFile" class="form-label fw-bold small">Upload Foto Pengurus</label>
-              <input type="file" class="form-control mb-2" id="pFotoFile" accept="image/*" />
-              <div class="text-center">
-                <img id="pFotoPreview" src="LDK.jpg" alt="Pratinjau Foto Pengurus" class="pengurus-foto-mini" style="width: 84px; height: 84px; border-radius: 18px;" />
-              </div>
-            </div>
-
-            <button type="submit" class="btn btn-sage w-100" id="savePengurusBtn">
-              <i class="bi bi-cloud-arrow-up-fill me-1"></i> Simpan ke Kepengurusan
-            </button>
-          </form>
-        </div>
-      </div>
-
-      <div class="col-lg-7">
-        <div class="admin-card p-4">
-          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-            <div>
-              <h3 class="h5 fw-bold m-0">Daftar Pengurus Tersimpan (Realtime ke index.html)</h3>
-              <small class="text-secondary">Data yang disimpan akan muncul pada struktur kepengurusan di halaman utama.</small>
-            </div>
-            <span class="soft-badge" id="totalPengurusBadge">0 Pengurus</span>
-          </div>
-
-          <div class="table-responsive">
-            <table class="table align-middle small">
-              <thead>
-                <tr class="text-secondary">
-                  <th>Foto</th>
-                  <th>Jabatan &amp; Nama</th>
-                  <th>Kelompok</th>
-                  <th class="text-end">Aksi</th>
-                </tr>
-              </thead>
-              <tbody id="pengurusTableBody">
-                <tr><td colspan="4" class="text-center text-secondary py-4">Memuat data kepengurusan...</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- =========================================================
          PANEL 1: CRUD AGENDA, KEGIATAN & ARTIKEL
     ========================================================= -->
-    <div id="panelAgenda" class="row g-4 d-none">
+    <div id="panelAgenda" class="row g-4">
       <div class="col-lg-5">
         <div class="admin-card p-4">
           <div class="d-flex justify-content-between align-items-center mb-3">
@@ -356,12 +317,15 @@
             </div>
 
             <div class="mb-3">
-              <label for="fImageFile" class="form-label fw-bold small">Upload Flyer IG / Gambar Kegiatan</label>
-              <input type="file" class="form-control mb-2" id="fImageFile" accept="image/*" />
+              <label for="fImageFile" class="form-label fw-bold small">Upload Dokumentasi / Flyer (Bisa Pilih Banyak Gambar)</label>
+              <input type="file" class="form-control mb-2" id="fImageFile" accept="image/*" multiple />
               <div class="preview-flyer-box">
-                <img id="fImagePreview" src="LDK.jpg" alt="Pratinjau Flyer IG" />
+                <img id="fImagePreview" src="LDK.jpg" alt="Pratinjau Gambar Utama" />
               </div>
-              <small class="text-muted d-block text-center mt-1">Rasio gambar dijaga utuh tanpa terpotong.</small>
+              <div id="multiImagePreviewGrid" class="multi-preview-grid"></div>
+              <small class="text-muted d-block text-center mt-1">
+                Gambar ke-1 menjadi sampul utama; gambar berikutnya tampil sebagai slider animasi saat berita dibuka.
+              </small>
             </div>
 
             <div class="mb-3">
@@ -403,6 +367,113 @@
               <tbody id="adminTableBody">
                 <tr>
                   <td colspan="4" class="text-center text-secondary py-4 small">Memuat data dari Firestore...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         PANEL GALERI: CRUD ALBUM GALERI PER KABINET
+    ========================================================= -->
+    <div id="panelGaleri" class="row g-4 d-none">
+      <div class="col-lg-5">
+        <div class="admin-card p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="soft-badge" id="galeriFormBadge"><i class="bi bi-images"></i> Create • Album Galeri Kabinet</span>
+            <button type="button" id="resetGaleriBtn" class="btn btn-sm btn-link text-decoration-none fw-bold d-none" style="color: var(--sage-dark);">
+              Batal Edit
+            </button>
+          </div>
+
+          <form id="galeriAdminForm">
+            <input type="hidden" id="editGaleriId" value="" />
+
+            <div class="row g-2 mb-3">
+              <div class="col-sm-7">
+                <label for="gKabinetNama" class="form-label fw-bold small">Nama Kabinet</label>
+                <input type="text" class="form-control" id="gKabinetNama" placeholder="Contoh: Kabinet Shafwah Ar-Risalah" required />
+              </div>
+              <div class="col-sm-5">
+                <label for="gKabinetPeriode" class="form-label fw-bold small">Periode / Tahun</label>
+                <input type="text" class="form-control" id="gKabinetPeriode" placeholder="Contoh: 2026 - 2027" required />
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="gKabinetLogoFile" class="form-label fw-bold small">Upload Logo Kabinet</label>
+              <div class="d-flex align-items-center gap-3">
+                <img id="gKabinetLogoPreview" src="ShafwahArRisalah.jpg" alt="Logo Kabinet" class="pengurus-foto-mini" style="object-fit: contain; background: #fff; padding: 3px;" />
+                <input type="file" class="form-control" id="gKabinetLogoFile" accept="image/*" />
+              </div>
+              <small class="text-muted d-block mt-1">Logo &amp; Nama Kabinet menjadi patokan utama tiap card besar di Galeri.</small>
+            </div>
+
+            <div class="mb-3">
+              <label for="gDateLabel" class="form-label fw-bold small">Label Waktu / Agenda Utama</label>
+              <input type="text" class="form-control" id="gDateLabel" placeholder="🗓️ Pelantikan & Rapat Kerja Pengurus • UIN Sumatera Utara" required />
+            </div>
+
+            <div class="mb-3">
+              <label for="gTitle" class="form-label fw-bold small">Judul Card Galeri Kabinet</label>
+              <input type="text" class="form-control" id="gTitle" placeholder="Contoh: Pelantikan Pengurus & Rapat Kerja UKM LDK Al-Izzah UIN SU ✨" required />
+            </div>
+
+            <div class="mb-3">
+              <label for="gDesc" class="form-label fw-bold small">Deskripsi Singkat Album Kabinet</label>
+              <textarea class="form-control" id="gDesc" rows="3" placeholder="Deskripsi dokumentasi kegiatan kabinet pada periode ini..." required></textarea>
+            </div>
+
+            <div class="mb-3">
+              <label for="gPhotosFile" class="form-label fw-bold small">Upload Foto Dokumentasi Kabinet (Foto ke-1 = Foto Utama, sisanya Grid)</label>
+              <input type="file" class="form-control mb-2" id="gPhotosFile" accept="image/*" multiple />
+              <div id="gPhotosPreviewGrid" class="multi-preview-grid"></div>
+              <small class="text-muted d-block mt-1">Foto ke-1 tampil besar di atas, foto berikutnya tampil rapi di grid bawahnya (bisa ditambah kapan saja).</small>
+            </div>
+
+            <div class="row g-2 mb-3">
+              <div class="col-sm-6">
+                <label for="gHighlightTitle" class="form-label fw-bold small">Judul Banner Sorotan</label>
+                <input type="text" class="form-control" id="gHighlightTitle" placeholder="Dokumentasi Lengkap Kabinet 📸" required />
+              </div>
+              <div class="col-sm-6">
+                <label for="gHighlightSub" class="form-label fw-bold small">Subjudul Banner Sorotan</label>
+                <input type="text" class="form-control" id="gHighlightSub" placeholder="Menguatkan Ukhuwah dan Langkah Dakwah" required />
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-sage w-100" id="saveGaleriBtn">
+              <i class="bi bi-cloud-arrow-up-fill me-1"></i> Simpan Album Galeri Kabinet
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="admin-card p-4">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+              <h3 class="h5 fw-bold m-0">Daftar Album Galeri Per Kabinet</h3>
+              <small class="text-secondary">Kabinet baru &amp; kabinet periode lama tetap tersimpan rapi di index.html.</small>
+            </div>
+            <span class="soft-badge" id="totalGaleriBadge">0 Kabinet</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table align-middle">
+              <thead>
+                <tr class="small text-secondary">
+                  <th>Logo</th>
+                  <th>Kabinet &amp; Judul Galeri</th>
+                  <th>Jumlah Foto</th>
+                  <th class="text-end">Aksi CRUD</th>
+                </tr>
+              </thead>
+              <tbody id="galeriTableBody">
+                <tr>
+                  <td colspan="4" class="text-center text-secondary py-4 small">Memuat galeri kabinet dari Firestore...</td>
                 </tr>
               </tbody>
             </table>
@@ -480,13 +551,51 @@
     </div>
   </main>
 
+  <!-- Modal Ganti Password Admin -->
+  <div class="modal fade" id="changePasswordModal" tabindex="-1" aria-labelledby="changePasswordModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content admin-card border-0">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold" id="changePasswordModalLabel">
+            <i class="bi bi-key-fill me-1"></i> Ganti Password Akun Admin
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <div id="changePassAlert" class="alert py-2 px-3 small fw-semibold d-none" role="alert"></div>
+          <form id="changePasswordForm">
+            <div class="mb-3">
+              <label for="currentPassInput" class="form-label small fw-bold">Password Saat Ini</label>
+              <input type="password" class="form-control" id="currentPassInput" placeholder="Masukkan password lama" required />
+            </div>
+            <div class="mb-3">
+              <label for="newPassInput" class="form-label small fw-bold">Password Baru</label>
+              <input type="password" class="form-control" id="newPassInput" placeholder="Minimal 6 karakter" minlength="6" required />
+            </div>
+            <div class="mb-3">
+              <label for="confirmPassInput" class="form-label small fw-bold">Konfirmasi Password Baru</label>
+              <input type="password" class="form-control" id="confirmPassInput" placeholder="Ulangi password baru" minlength="6" required />
+            </div>
+            <button type="submit" class="btn btn-sage w-100" id="submitChangePassBtn">
+              <i class="bi bi-check2-circle me-1"></i> Simpan Password Baru
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
     import {
       getAuth,
       signInWithEmailAndPassword,
       signOut,
-      onAuthStateChanged
+      onAuthStateChanged,
+      updatePassword,
+      reauthenticateWithCredential,
+      EmailAuthProvider
     } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
     import {
       getFirestore,
@@ -502,7 +611,7 @@
     } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
     const firebaseConfig = {
-      apiKey: "AIzaSyCjvhF-XZbW4E-M-ooT3t2P2H07XTX011s",
+      apiKey: "AIzaSyCjvhF-XZbW4E-M-ooT3t2P2H07XTXO11s",
       authDomain: "ldk-al-izzah-uinsu.firebaseapp.com",
       projectId: "ldk-al-izzah-uinsu",
       storageBucket: "ldk-al-izzah-uinsu.firebasestorage.app",
@@ -515,6 +624,7 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
     const colKegiatan = collection(db, "kegiatan_ldk");
+    const colGaleri = collection(db, "galeri_kabinet_ldk");
     const colPengurus = collection(db, "kepengurusan_ldk");
     const colKaderUtama = collection(db, "pendaftaran_kader");
     const colKaderLama = collection(db, "pendaftar_kader");
@@ -591,28 +701,93 @@
     });
 
     // =========================================================
-    // NAVIGASI TAB ADMIN
+    // NAVIGASI TAB ADMIN & GANTI PASSWORD
     // =========================================================
-    const tabBtnPengurus = document.getElementById("tabBtnPengurus");
     const tabBtnAgenda = document.getElementById("tabBtnAgenda");
+    const tabBtnGaleri = document.getElementById("tabBtnGaleri");
     const tabBtnKader = document.getElementById("tabBtnKader");
-    const panelPengurus = document.getElementById("panelPengurus");
     const panelAgenda = document.getElementById("panelAgenda");
+    const panelGaleri = document.getElementById("panelGaleri");
     const panelKader = document.getElementById("panelKader");
 
     function activateAdminTab(activeKey) {
-      tabBtnPengurus.classList.toggle("active", activeKey === "pengurus");
       tabBtnAgenda.classList.toggle("active", activeKey === "agenda");
+      tabBtnGaleri.classList.toggle("active", activeKey === "galeri");
       tabBtnKader.classList.toggle("active", activeKey === "kader");
 
-      panelPengurus.classList.toggle("d-none", activeKey !== "pengurus");
       panelAgenda.classList.toggle("d-none", activeKey !== "agenda");
+      panelGaleri.classList.toggle("d-none", activeKey !== "galeri");
       panelKader.classList.toggle("d-none", activeKey !== "kader");
     }
 
-    tabBtnPengurus.addEventListener("click", () => activateAdminTab("pengurus"));
     tabBtnAgenda.addEventListener("click", () => activateAdminTab("agenda"));
+    tabBtnGaleri.addEventListener("click", () => activateAdminTab("galeri"));
     tabBtnKader.addEventListener("click", () => activateAdminTab("kader"));
+
+    const changePassModalEl = document.getElementById("changePasswordModal");
+    const changePassModal = new bootstrap.Modal(changePassModalEl);
+    const changePassForm = document.getElementById("changePasswordForm");
+    const changePassAlert = document.getElementById("changePassAlert");
+    const submitChangePassBtn = document.getElementById("submitChangePassBtn");
+
+    function showChangePassMsg(msg, isSuccess = false) {
+      changePassAlert.textContent = msg;
+      changePassAlert.className = `alert py-2 px-3 small fw-semibold ${isSuccess ? "alert-success" : "alert-danger"}`;
+      changePassAlert.classList.remove("d-none");
+    }
+
+    document.getElementById("openChangePassBtn").addEventListener("click", () => {
+      changePassForm.reset();
+      changePassAlert.classList.add("d-none");
+      changePassModal.show();
+    });
+
+    changePassForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      changePassAlert.classList.add("d-none");
+
+      const user = auth.currentUser;
+      if (!user || !user.email) {
+        showChangePassMsg("Sesi login tidak ditemukan. Silakan login ulang.");
+        return;
+      }
+
+      const currentPass = document.getElementById("currentPassInput").value;
+      const newPass = document.getElementById("newPassInput").value;
+      const confirmPass = document.getElementById("confirmPassInput").value;
+
+      if (newPass.length < 6) {
+        showChangePassMsg("Password baru minimal 6 karakter.");
+        return;
+      }
+      if (newPass !== confirmPass) {
+        showChangePassMsg("Konfirmasi password baru tidak sama.");
+        return;
+      }
+
+      submitChangePassBtn.disabled = true;
+      submitChangePassBtn.textContent = "Menyimpan...";
+
+      try {
+        const credential = EmailAuthProvider.credential(user.email, currentPass);
+        await reauthenticateWithCredential(user, credential);
+        await updatePassword(user, newPass);
+        showChangePassMsg("Password berhasil diperbarui!", true);
+        changePassForm.reset();
+        setTimeout(() => {
+          changePassModal.hide();
+          showAlert("Password akun admin berhasil diganti.");
+        }, 900);
+      } catch (err) {
+        const msg = err?.code === "auth/invalid-credential" || err?.code === "auth/wrong-password"
+          ? "Password saat ini salah."
+          : (err?.message || "Gagal mengganti password.");
+        showChangePassMsg(msg, false);
+      } finally {
+        submitChangePassBtn.disabled = false;
+        submitChangePassBtn.innerHTML = `<i class="bi bi-check2-circle me-1"></i> Simpan Password Baru`;
+      }
+    });
 
     function compressImagePreserveRatio(file, maxSide = 900, quality = 0.8) {
       return new Promise((resolve, reject) => {
@@ -637,149 +812,50 @@
     }
 
     // =========================================================
-    // 0. UPLOAD & KELOLA KEPENGURUSAN BARU
-    // =========================================================
-    let currentPengurusFoto = "LDK.jpg";
-    let cachedPengurus = [];
-    const pengurusForm = document.getElementById("pengurusForm");
-    const editPengurusIdEl = document.getElementById("editPengurusId");
-    const resetPengurusBtn = document.getElementById("resetPengurusBtn");
-    const savePengurusBtn = document.getElementById("savePengurusBtn");
-
-    document.getElementById("pFotoFile").addEventListener("change", async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      try {
-        currentPengurusFoto = await compressImagePreserveRatio(file, 720, 0.82);
-        document.getElementById("pFotoPreview").src = currentPengurusFoto;
-      } catch {
-        alert("Gagal membaca foto pengurus.");
-      }
-    });
-
-    function resetPengurusForm() {
-      pengurusForm.reset();
-      editPengurusIdEl.value = "";
-      currentPengurusFoto = "LDK.jpg";
-      document.getElementById("pPeriode").value = "Masa Bakti 2026";
-      document.getElementById("pFotoPreview").src = "LDK.jpg";
-      document.getElementById("pengurusFormBadge").innerHTML = `<i class="bi bi-person-plus-fill"></i> Tambah / Edit Pengurus`;
-      savePengurusBtn.innerHTML = `<i class="bi bi-cloud-arrow-up-fill me-1"></i> Simpan ke Kepengurusan`;
-      resetPengurusBtn.classList.add("d-none");
-    }
-
-    resetPengurusBtn.addEventListener("click", resetPengurusForm);
-
-    pengurusForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const id = editPengurusIdEl.value;
-      const payload = {
-        periode: document.getElementById("pPeriode").value.trim() || "Masa Bakti 2026",
-        kelompok: document.getElementById("pKelompok").value,
-        jabatan: document.getElementById("pJabatan").value.trim(),
-        nama: document.getElementById("pNama").value.trim(),
-        info: document.getElementById("pInfo").value.trim(),
-        foto: currentPengurusFoto || "LDK.jpg"
-      };
-
-      savePengurusBtn.disabled = true;
-      savePengurusBtn.textContent = "Menyimpan...";
-
-      try {
-        if (id) {
-          await updateDoc(doc(db, "kepengurusan_ldk", id), { ...payload, diperbaruiPada: serverTimestamp() });
-          showAlert("Data pengurus diperbarui dan otomatis tersinkron ke halaman utama.");
-        } else {
-          await addDoc(colPengurus, { ...payload, dibuatPada: serverTimestamp() });
-          showAlert("Pengurus baru berhasil diupload dan siap tampil di halaman utama.");
-        }
-        resetPengurusForm();
-      } catch (err) {
-        alert("Gagal menyimpan pengurus: " + (err.message || err));
-      } finally {
-        savePengurusBtn.disabled = false;
-        savePengurusBtn.innerHTML = `<i class="bi bi-cloud-arrow-up-fill me-1"></i> Simpan ke Kepengurusan`;
-      }
-    });
-
-    function renderPengurusTable() {
-      const tbody = document.getElementById("pengurusTableBody");
-      document.getElementById("totalPengurusBadge").textContent = `${cachedPengurus.length} Pengurus`;
-
-      if (!cachedPengurus.length) {
-        tbody.innerHTML = `<tr><td colspan="4" class="text-center text-secondary py-4">Belum ada data pengurus diupload.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = cachedPengurus.map((org) => `
-        <tr>
-          <td><img src="${org.foto || "LDK.jpg"}" alt="${org.nama}" class="pengurus-foto-mini" onerror="this.src='LDK.jpg'" /></td>
-          <td>
-            <div class="fw-bold text-dark">${org.nama || "-"}</div>
-            <div class="text-secondary">${org.jabatan || "-"} ${org.info ? "• " + org.info : ""}</div>
-          </td>
-          <td><span class="soft-badge">${org.kelompok || "Inti"}</span></td>
-          <td class="text-end text-nowrap">
-            <button type="button" class="btn btn-sm btn-outline-success rounded-pill fw-bold me-1" data-pedit="${org.id}">Edit</button>
-            <button type="button" class="btn btn-sm btn-outline-danger rounded-pill fw-bold" data-pdel="${org.id}"><i class="bi bi-trash3"></i></button>
-          </td>
-        </tr>
-      `).join("");
-
-      tbody.querySelectorAll("[data-pedit]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const item = cachedPengurus.find((x) => x.id === btn.dataset.pedit);
-          if (!item) return;
-          editPengurusIdEl.value = item.id;
-          document.getElementById("pPeriode").value = item.periode || "Masa Bakti 2026";
-          document.getElementById("pKelompok").value = item.kelompok || "Inti";
-          document.getElementById("pJabatan").value = item.jabatan || "";
-          document.getElementById("pNama").value = item.nama || "";
-          document.getElementById("pInfo").value = item.info || "";
-          currentPengurusFoto = item.foto || "LDK.jpg";
-          document.getElementById("pFotoPreview").src = currentPengurusFoto;
-          document.getElementById("pengurusFormBadge").innerHTML = `<i class="bi bi-pencil-fill"></i> Edit Pengurus`;
-          savePengurusBtn.innerHTML = `<i class="bi bi-check2-circle me-1"></i> Simpan Perubahan Pengurus`;
-          resetPengurusBtn.classList.remove("d-none");
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        });
-      });
-
-      tbody.querySelectorAll("[data-pdel]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          if (!confirm("Hapus data pengurus ini?")) return;
-          await deleteDoc(doc(db, "kepengurusan_ldk", btn.dataset.pdel));
-          showAlert("Data pengurus dihapus.");
-        });
-      });
-    }
-
-    onSnapshot(query(colPengurus, orderBy("dibuatPada", "desc")), (snap) => {
-      cachedPengurus = [];
-      snap.forEach((d) => cachedPengurus.push({ id: d.id, ...d.data() }));
-      renderPengurusTable();
-    }, (err) => {
-      console.error("Error snapshot kepengurusan_ldk:", err);
-      document.getElementById("pengurusTableBody").innerHTML =
-        `<tr><td colspan="4" class="text-center text-danger py-3 small">Gagal memuat pengurus: ${err.message || err}</td></tr>`;
-    });
-
-    // =========================================================
     // 1. CRUD AGENDA, KEGIATAN & ARTIKEL
     // =========================================================
-    let currentImageDataUrl = "LDK.jpg";
+    let currentImageList = [];
     const contentForm = document.getElementById("contentForm");
     const editDocIdEl = document.getElementById("editDocId");
     const formModeBadge = document.getElementById("formModeBadge");
     const resetFormBtn = document.getElementById("resetFormBtn");
     const saveContentBtn = document.getElementById("saveContentBtn");
 
+    function renderMultiImagePreviews() {
+      const mainPrev = document.getElementById("fImagePreview");
+      const grid = document.getElementById("multiImagePreviewGrid");
+      mainPrev.src = currentImageList[0] || "LDK.jpg";
+      if (!grid) return;
+      if (!currentImageList.length) {
+        grid.innerHTML = "";
+        return;
+      }
+      grid.innerHTML = currentImageList.map((src, idx) => `
+        <div class="multi-preview-item">
+          <img src="${src}" alt="Dokumentasi ${idx + 1}" />
+          <span class="multi-preview-badge">${idx === 0 ? "⭐ Utama" : `#${idx + 1}`}</span>
+          <button type="button" class="multi-preview-remove" data-remove-img="${idx}" title="Hapus gambar">×</button>
+        </div>
+      `).join("");
+      grid.querySelectorAll("[data-remove-img]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentImageList.splice(Number(btn.dataset.removeImg), 1);
+          renderMultiImagePreviews();
+        });
+      });
+    }
+
     document.getElementById("fImageFile").addEventListener("change", async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
       try {
-        currentImageDataUrl = await compressImagePreserveRatio(file, 1080, 0.8);
-        document.getElementById("fImagePreview").src = currentImageDataUrl;
+        const selected = files.slice(0, 8);
+        const compressed = await Promise.all(
+          selected.map((file) => compressImagePreserveRatio(file, 720, 0.68))
+        );
+        currentImageList = [...currentImageList, ...compressed].slice(0, 8);
+        renderMultiImagePreviews();
+        e.target.value = "";
       } catch {
         alert("Gagal membaca gambar.");
       }
@@ -788,8 +864,8 @@
     function resetFormMode() {
       contentForm.reset();
       editDocIdEl.value = "";
-      currentImageDataUrl = "LDK.jpg";
-      document.getElementById("fImagePreview").src = "LDK.jpg";
+      currentImageList = [];
+      renderMultiImagePreviews();
       document.getElementById("fDept").value = "LDK Al-Izzah UINSU";
       document.getElementById("fStatus").value = "Terbuka untuk Mahasiswa";
       formModeBadge.innerHTML = `<i class="bi bi-plus-circle-fill"></i> Create • Tambah Konten`;
@@ -802,6 +878,7 @@
     contentForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const docId = editDocIdEl.value;
+      const finalImages = currentImageList.length > 0 ? currentImageList : ["LDK.jpg"];
       const payload = {
         title: document.getElementById("fTitle").value.trim(),
         category: document.getElementById("fCategory").value,
@@ -810,7 +887,8 @@
         place: document.getElementById("fPlace").value.trim(),
         dept: document.getElementById("fDept").value.trim(),
         desc: document.getElementById("fDesc").value.trim(),
-        imageUrl: currentImageDataUrl || "LDK.jpg"
+        imageUrl: finalImages[0],
+        images: finalImages
       };
 
       saveContentBtn.disabled = true;
@@ -884,8 +962,10 @@
           document.getElementById("fPlace").value = target.place || "";
           document.getElementById("fDept").value = target.dept || "";
           document.getElementById("fDesc").value = target.desc || "";
-          currentImageDataUrl = target.imageUrl || "LDK.jpg";
-          document.getElementById("fImagePreview").src = currentImageDataUrl;
+          currentImageList = Array.isArray(target.images) && target.images.length > 0
+            ? [...target.images]
+            : (target.imageUrl ? [target.imageUrl] : []);
+          renderMultiImagePreviews();
 
           formModeBadge.innerHTML = `<i class="bi bi-pencil-fill"></i> Update • Mode Edit`;
           saveContentBtn.innerHTML = `<i class="bi bi-check2-circle me-1"></i> Simpan Perubahan (Update)`;
@@ -916,6 +996,204 @@
       console.error("Error snapshot kegiatan_ldk:", err);
       document.getElementById("adminTableBody").innerHTML =
         `<tr><td colspan="4" class="text-center text-danger py-3 small">Gagal memuat konten: ${err.message || err}</td></tr>`;
+    });
+
+    // =========================================================
+    // 1B. CRUD ALBUM GALERI PER KABINET
+    // =========================================================
+    let currentKabinetLogo = "ShafwahArRisalah.jpg";
+    let currentGaleriPhotos = [];
+    const galeriAdminForm = document.getElementById("galeriAdminForm");
+    const editGaleriIdEl = document.getElementById("editGaleriId");
+    const galeriFormBadge = document.getElementById("galeriFormBadge");
+    const resetGaleriBtn = document.getElementById("resetGaleriBtn");
+    const saveGaleriBtn = document.getElementById("saveGaleriBtn");
+
+    function renderGaleriPhotoPreviews() {
+      const grid = document.getElementById("gPhotosPreviewGrid");
+      if (!grid) return;
+      if (!currentGaleriPhotos.length) {
+        grid.innerHTML = "";
+        return;
+      }
+      grid.innerHTML = currentGaleriPhotos.map((item, idx) => `
+        <div class="multi-preview-item">
+          <img src="${item.img}" alt="Foto ${idx + 1}" />
+          <span class="multi-preview-badge">${idx === 0 ? "⭐ Utama" : `#${idx + 1}`}</span>
+          <button type="button" class="multi-preview-remove" data-remove-gphoto="${idx}" title="Hapus foto">×</button>
+        </div>
+      `).join("");
+      grid.querySelectorAll("[data-remove-gphoto]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentGaleriPhotos.splice(Number(btn.dataset.removeGphoto), 1);
+          renderGaleriPhotoPreviews();
+        });
+      });
+    }
+
+    document.getElementById("gKabinetLogoFile").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        currentKabinetLogo = await compressImagePreserveRatio(file, 360, 0.82);
+        document.getElementById("gKabinetLogoPreview").src = currentKabinetLogo;
+      } catch {
+        alert("Gagal membaca logo kabinet.");
+      }
+    });
+
+    document.getElementById("gPhotosFile").addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      try {
+        const remainingSlots = Math.max(0, 12 - currentGaleriPhotos.length);
+        const selected = files.slice(0, remainingSlots);
+        const compressed = await Promise.all(
+          selected.map(async (file, i) => ({
+            img: await compressImagePreserveRatio(file, 680, 0.65),
+            caption: `Dokumentasi Kegiatan #${currentGaleriPhotos.length + i + 1}`
+          }))
+        );
+        currentGaleriPhotos = [...currentGaleriPhotos, ...compressed];
+        renderGaleriPhotoPreviews();
+        e.target.value = "";
+      } catch {
+        alert("Gagal membaca foto dokumentasi.");
+      }
+    });
+
+    function resetGaleriFormMode() {
+      galeriAdminForm.reset();
+      editGaleriIdEl.value = "";
+      currentKabinetLogo = "ShafwahArRisalah.jpg";
+      document.getElementById("gKabinetLogoPreview").src = "ShafwahArRisalah.jpg";
+      currentGaleriPhotos = [];
+      renderGaleriPhotoPreviews();
+      galeriFormBadge.innerHTML = `<i class="bi bi-images"></i> Create • Album Galeri Kabinet`;
+      saveGaleriBtn.innerHTML = `<i class="bi bi-cloud-arrow-up-fill me-1"></i> Simpan Album Galeri Kabinet`;
+      resetGaleriBtn.classList.add("d-none");
+    }
+
+    resetGaleriBtn.addEventListener("click", resetGaleriFormMode);
+
+    galeriAdminForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const docId = editGaleriIdEl.value;
+      const photosToSave = currentGaleriPhotos.length > 0
+        ? currentGaleriPhotos
+        : [{ img: "Pelantikan.jpg", caption: "Dokumentasi Kegiatan Kabinet" }];
+
+      const payload = {
+        kabinetNama: document.getElementById("gKabinetNama").value.trim(),
+        kabinetPeriode: document.getElementById("gKabinetPeriode").value.trim(),
+        kabinetLogo: currentKabinetLogo || "ShafwahArRisalah.jpg",
+        dateLabel: document.getElementById("gDateLabel").value.trim(),
+        title: document.getElementById("gTitle").value.trim(),
+        desc: document.getElementById("gDesc").value.trim(),
+        heroImg: photosToSave[0].img,
+        thumbs: photosToSave.slice(1),
+        highlightTitle: document.getElementById("gHighlightTitle").value.trim(),
+        highlightSub: document.getElementById("gHighlightSub").value.trim()
+      };
+
+      saveGaleriBtn.disabled = true;
+      saveGaleriBtn.textContent = "Menyimpan Album...";
+
+      try {
+        if (docId) {
+          await updateDoc(doc(db, "galeri_kabinet_ldk", docId), { ...payload, diperbaruiPada: serverTimestamp() });
+          showAlert("Album Galeri Kabinet diperbarui!");
+        } else {
+          await addDoc(colGaleri, { ...payload, dibuatPada: serverTimestamp() });
+          showAlert("Album Galeri Kabinet baru berhasil dipublikasikan ke index.html!");
+        }
+        resetGaleriFormMode();
+      } catch (err) {
+        alert("Gagal menyimpan galeri: " + (err.message || err));
+      } finally {
+        saveGaleriBtn.disabled = false;
+        saveGaleriBtn.innerHTML = `<i class="bi bi-cloud-arrow-up-fill me-1"></i> Simpan Album Galeri Kabinet`;
+      }
+    });
+
+    let cachedGaleri = [];
+
+    function renderGaleriAdminTable() {
+      const tbody = document.getElementById("galeriTableBody");
+      document.getElementById("totalGaleriBadge").textContent = `${cachedGaleri.length} Kabinet`;
+
+      if (!cachedGaleri.length) {
+        tbody.innerHTML = `<tr><td colspan="4" class="text-center text-secondary py-4 small">Belum ada album galeri kabinet kustom di Firestore (masih memakai galeri bawaan Kabinet Shafwah Ar-Risalah).</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = cachedGaleri.map((item) => {
+        const totalFotos = 1 + (Array.isArray(item.thumbs) ? item.thumbs.length : 0);
+        return `
+          <tr>
+            <td><img src="${item.kabinetLogo || "ShafwahArRisalah.jpg"}" alt="Logo" class="pengurus-foto-mini" style="object-fit: contain; background: #fff; padding: 3px;" onerror="this.src='LDK.jpg'" /></td>
+            <td>
+              <div class="fw-bold small" style="color: var(--teal-deep);">${item.kabinetNama} <span class="text-secondary">(${item.kabinetPeriode})</span></div>
+              <div class="small fw-semibold">${item.title}</div>
+            </td>
+            <td><span class="soft-badge" style="font-size: 0.7rem;">🖼️ ${totalFotos} Foto</span></td>
+            <td class="text-end text-nowrap">
+              <button type="button" class="btn btn-sm btn-outline-success rounded-pill fw-bold me-1" data-gedit="${item.id}">
+                <i class="bi bi-pencil-square"></i> Edit
+              </button>
+              <button type="button" class="btn btn-sm btn-outline-danger rounded-pill fw-bold" data-gdel="${item.id}">
+                <i class="bi bi-trash3"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("[data-gedit]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = cachedGaleri.find((x) => x.id === btn.dataset.gedit);
+          if (!target) return;
+          editGaleriIdEl.value = target.id;
+          document.getElementById("gKabinetNama").value = target.kabinetNama || "";
+          document.getElementById("gKabinetPeriode").value = target.kabinetPeriode || "";
+          currentKabinetLogo = target.kabinetLogo || "ShafwahArRisalah.jpg";
+          document.getElementById("gKabinetLogoPreview").src = currentKabinetLogo;
+          document.getElementById("gDateLabel").value = target.dateLabel || "";
+          document.getElementById("gTitle").value = target.title || "";
+          document.getElementById("gDesc").value = target.desc || "";
+          document.getElementById("gHighlightTitle").value = target.highlightTitle || "";
+          document.getElementById("gHighlightSub").value = target.highlightSub || "";
+
+          const allPhotos = [];
+          if (target.heroImg) allPhotos.push({ img: target.heroImg, caption: target.title || "Foto Utama" });
+          if (Array.isArray(target.thumbs)) {
+            target.thumbs.forEach((t) => allPhotos.push({ img: t.img, caption: t.caption || "" }));
+          }
+          currentGaleriPhotos = allPhotos;
+          renderGaleriPhotoPreviews();
+
+          galeriFormBadge.innerHTML = `<i class="bi bi-pencil-fill"></i> Update • Edit Galeri Kabinet`;
+          saveGaleriBtn.innerHTML = `<i class="bi bi-check2-circle me-1"></i> Simpan Perubahan Galeri`;
+          resetGaleriBtn.classList.remove("d-none");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      tbody.querySelectorAll("[data-gdel]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          if (!confirm("Hapus album galeri kabinet ini secara permanen?")) return;
+          await deleteDoc(doc(db, "galeri_kabinet_ldk", btn.dataset.gdel));
+          showAlert("Album galeri kabinet dihapus.");
+        });
+      });
+    }
+
+    onSnapshot(query(colGaleri, orderBy("dibuatPada", "desc")), (snap) => {
+      cachedGaleri = [];
+      snap.forEach((d) => cachedGaleri.push({ id: d.id, ...d.data() }));
+      renderGaleriAdminTable();
+    }, (err) => {
+      console.error("Error snapshot galeri_kabinet_ldk:", err);
     });
 
     // =========================================================
