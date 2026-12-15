@@ -166,6 +166,237 @@
       text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
     }
 
+
+    .mobile-sidebar-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2050;
+      background: rgba(9, 24, 21, 0.58);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+
+    .mobile-sidebar-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-nav-sidebar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(88vw, 356px);
+      z-index: 2060;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F7F8F3 100%);
+      border-left: 1.5px solid var(--mint);
+      box-shadow: -18px 0 42px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mobile-nav-sidebar.is-open {
+      transform: translateX(0);
+    }
+
+    .mobile-sidebar-header {
+      padding: 16px 18px;
+      border-bottom: 1.5px solid var(--mint-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #FFFFFF;
+    }
+
+    .mobile-sidebar-close {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid rgba(82, 174, 163, 0.35);
+      background: var(--mint-soft);
+      color: var(--teal-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .mobile-sidebar-close:hover {
+      background: var(--gold-soft);
+      color: var(--gold-ink);
+      transform: rotate(90deg);
+    }
+
+    .mobile-sidebar-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mobile-sb-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      text-decoration: none;
+      color: var(--text-main);
+      padding: 10px 12px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .mobile-sb-item:hover {
+      background: var(--mint-soft);
+      color: var(--teal-deep);
+    }
+
+    .mobile-sb-item.is-active {
+      background: #E2F4EE;
+      color: var(--sage-dark);
+    }
+
+    .mobile-sb-item.is-active .mobile-sb-icon {
+      background: linear-gradient(135deg, var(--sage), var(--sage-dark));
+      color: #FFFFFF;
+    }
+
+    .mobile-sb-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mobile-sb-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--mint-soft);
+      color: var(--sage-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .mobile-sb-collapse {
+      padding: 4px 10px 8px 50px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-sb-sublink {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(229, 245, 238, 0.55);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .mobile-sb-sublink:hover {
+      background: var(--mint-soft);
+      color: var(--teal-deep);
+      transform: translateX(3px);
+    }
+
+    .mobile-sb-cta-primary {
+      background: linear-gradient(135deg, var(--sage), var(--sage-dark));
+      color: #FFFFFF !important;
+      border: none;
+      border-radius: 15px;
+      padding: 12px 16px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 22px -6px rgba(46, 125, 115, 0.42);
+    }
+
+    .mobile-sb-cta-secondary {
+      background: #FFFFFF;
+      color: var(--teal-deep) !important;
+      border: 1.5px solid var(--mint);
+      border-radius: 15px;
+      padding: 11px 16px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .mobile-sidebar-footer {
+      padding: 14px 16px 18px;
+      border-top: 1.5px solid var(--mint-soft);
+      background: #FFFFFF;
+      text-align: center;
+    }
+
+    .mobile-sb-socials {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .mobile-sb-soc-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--mint-soft);
+      color: var(--sage-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .mobile-sb-soc-btn:hover {
+      background: var(--sage);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    @media (min-width: 992px) {
+      .mobile-sidebar-backdrop,
+      .mobile-nav-sidebar {
+        display: none !important;
+      }
+    }
+
     .navbar-wrap { position: sticky; top: 10px; z-index: 1030; padding: 0 10px; }
     .nav-pill-bar {
       background: rgba(255, 255, 255, 0.95);
@@ -763,6 +994,89 @@
       border: 1.5px solid var(--mint); border-radius: 22px; padding: 20px;
     }
 
+
+    .gallery-cabinet-header {
+      background: linear-gradient(135deg, #FFFFFF 0%, var(--ivory) 100%);
+      border-bottom: 1.5px solid var(--mint);
+      padding: 16px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .gallery-cabinet-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .gallery-cabinet-logo {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      border: 2px solid var(--sage);
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 8px 18px -6px rgba(24, 66, 61, 0.2);
+    }
+
+    .gallery-cabinet-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 11px;
+      display: block;
+    }
+
+    .gallery-cabinet-kicker {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--sage-dark);
+    }
+
+    .gallery-cabinet-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--teal-deep);
+      line-height: 1.25;
+    }
+
+    .gallery-extra-grid {
+      overflow: hidden;
+      transition: all 0.35s var(--ease-smooth);
+    }
+
+    .btn-gallery-expand {
+      background: linear-gradient(135deg, var(--sage) 0%, var(--sage-dark) 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 22px -6px rgba(46, 125, 115, 0.45);
+      transition: transform 0.25s var(--ease-spring), filter 0.2s ease;
+    }
+
+    .btn-gallery-expand:hover {
+      color: #FFFFFF;
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
     .gallery-album-card {
       background: #FFFFFF; border: 1.5px solid var(--mint); border-radius: 24px; overflow: hidden;
       box-shadow: 0 16px 34px -14px rgba(24, 66, 61, 0.16);
@@ -1106,6 +1420,116 @@
     @media (min-width: 768px) {
       .article-main-card { padding: 32px; }
     }
+
+    .article-slider-viewport {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: var(--ivory);
+    }
+
+    .article-slider-track {
+      display: flex;
+      width: 100%;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .article-slide-item {
+      flex: 0 0 100%;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--ivory);
+    }
+
+    .article-slide-item img {
+      width: 100%;
+      height: auto;
+      max-height: 540px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .article-slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 3;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid var(--mint);
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--teal-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .article-slider-btn:hover {
+      background: var(--gold-soft);
+      border-color: #FCD34D;
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .article-slider-btn.prev { left: 12px; }
+    .article-slider-btn.next { right: 12px; }
+
+    .article-slider-counter {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 3;
+      background: rgba(24, 66, 61, 0.88);
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .article-slider-thumbs {
+      display: flex;
+      gap: 8px;
+      padding: 10px 14px;
+      background: #FFFFFF;
+      border-top: 1px solid rgba(82, 174, 163, 0.22);
+      overflow-x: auto;
+    }
+
+    .article-thumb-dot {
+      width: 58px;
+      height: 44px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      opacity: 0.6;
+      padding: 0;
+      background: var(--ivory);
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .article-thumb-dot.active {
+      opacity: 1;
+      border-color: var(--sage-dark);
+      transform: translateY(-2px);
+    }
+
+    .article-thumb-dot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     .article-photo-frame {
       border-radius: 18px;
       overflow: hidden;
@@ -1539,7 +1963,17 @@
         <div class="col-lg-8">
           <div class="article-main-card">
             <div class="article-photo-frame" id="articleMainPhotoFrame">
-              <img src="LDK.jpg" alt="Dokumentasi Berita" id="articleMainImg" onerror="this.onerror=null;this.src='LDK.jpg'" />
+              <div class="article-slider-viewport" id="articleSliderViewport">
+                <span class="article-slider-counter d-none" id="articleSliderCounter">1 / 1</span>
+                <button type="button" class="article-slider-btn prev d-none" id="articleSlidePrev" aria-label="Foto sebelumnya">
+                  <i class="bi bi-chevron-left"></i>
+                </button>
+                <div class="article-slider-track" id="articleSliderTrack"></div>
+                <button type="button" class="article-slider-btn next d-none" id="articleSlideNext" aria-label="Foto berikutnya">
+                  <i class="bi bi-chevron-right"></i>
+                </button>
+              </div>
+              <div class="article-slider-thumbs d-none" id="articleSliderThumbs"></div>
               <div class="article-photo-caption" id="articleMainCaption">Dokumentasi Kegiatan • UKM LDK Al-Izzah UIN Sumatera Utara</div>
             </div>
 
@@ -1666,7 +2100,7 @@
             </div>
           </a>
 
-          <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navMenuCollapse" aria-controls="navMenuCollapse" aria-expanded="false" aria-label="Toggle navigation">
+          <button class="navbar-toggler border-0 shadow-none" type="button" id="openMobileSidebarBtn" aria-label="Buka Menu Sidebar">
             <span class="navbar-toggler-icon"></span>
           </button>
 
@@ -1721,6 +2155,111 @@
             </div>
           </div>
         </nav>
+
+      <!-- Mobile Sidebar Drawer (Muncul saat tombol burger diklik di HP) -->
+      <div class="mobile-sidebar-backdrop" id="mobileSidebarBackdrop" aria-hidden="true"></div>
+      <aside class="mobile-nav-sidebar" id="mobileNavSidebar" aria-label="Menu Navigasi Mobile">
+        <div class="mobile-sidebar-header">
+          <div class="d-flex align-items-center gap-2 min-w-0">
+            <div class="brand-logo-box">
+              <img src="LDK.jpg" alt="Logo LDK Al-Izzah UIN SU" onerror="this.style.display='none'" />
+            </div>
+            <div class="text-truncate">
+              <div class="fw-bold lh-1" style="font-size: 0.96rem; color: var(--teal-deep);">LDK Al-Izzah ✨</div>
+              <small class="fw-semibold" style="font-size: 0.72rem; color: var(--sage-dark);">UIN Sumatera Utara</small>
+            </div>
+          </div>
+          <button type="button" class="mobile-sidebar-close" id="closeMobileSidebarBtn" aria-label="Tutup Sidebar">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+
+        <div class="mobile-sidebar-body">
+          <a href="#beranda" class="mobile-sb-item is-active" data-sb-link="true">
+            <span class="mobile-sb-left">
+              <span class="mobile-sb-icon"><i class="bi bi-house-door-fill"></i></span>
+              <span>Beranda</span>
+            </span>
+          </a>
+
+          <button type="button" class="mobile-sb-item" id="mobileSbTentangToggle" aria-expanded="false">
+            <span class="mobile-sb-left">
+              <span class="mobile-sb-icon"><i class="bi bi-info-circle-fill"></i></span>
+              <span>Tentang Kami</span>
+            </span>
+            <i class="bi bi-chevron-down small text-secondary" id="mobileSbTentangChevron"></i>
+          </button>
+          <div class="mobile-sb-collapse d-none" id="mobileSbTentangMenu">
+            <a href="#struktur-pengurus" class="mobile-sb-sublink" id="mobileSbStrukturLink">
+              <i class="bi bi-diagram-3"></i> Struktur Pengurus
+            </a>
+            <a href="#hubungi-kami" class="mobile-sb-sublink" data-sb-link="true">
+              <i class="bi bi-chat-dots"></i> Hubungi Kami
+            </a>
+            <a href="#galeri" class="mobile-sb-sublink" data-sb-link="true">
+              <i class="bi bi-images"></i> Galeri
+            </a>
+          </div>
+
+          <a href="#kegiatan" class="mobile-sb-item" data-sb-link="true">
+            <span class="mobile-sb-left">
+              <span class="mobile-sb-icon"><i class="bi bi-newspaper"></i></span>
+              <span>Kegiatan &amp; Berita</span>
+            </span>
+          </a>
+
+          <a href="#galeri" class="mobile-sb-item" data-sb-link="true">
+            <span class="mobile-sb-left">
+              <span class="mobile-sb-icon"><i class="bi bi-images"></i></span>
+              <span>Galeri</span>
+            </span>
+          </a>
+
+          <a href="#hubungi-kami" class="mobile-sb-item" data-sb-link="true">
+            <span class="mobile-sb-left">
+              <span class="mobile-sb-icon"><i class="bi bi-headset"></i></span>
+              <span>Hubungi Kami</span>
+            </span>
+          </a>
+
+          <button type="button" class="mobile-sb-item" id="mobileSbLainnyaToggle" aria-expanded="false">
+            <span class="mobile-sb-left">
+              <span class="mobile-sb-icon"><i class="bi bi-three-dots"></i></span>
+              <span>Lainnya</span>
+            </span>
+            <i class="bi bi-chevron-down small text-secondary" id="mobileSbLainnyaChevron"></i>
+          </button>
+          <div class="mobile-sb-collapse d-none" id="mobileSbLainnyaMenu">
+            <a href="admin.html" class="mobile-sb-sublink">
+              <i class="bi bi-gear"></i> Panel Admin
+            </a>
+            <button type="button" class="mobile-sb-sublink border-0 w-100 text-start" id="mobileSbExitBtn">
+              <i class="bi bi-box-arrow-right"></i> Keluar ke Layar Awal
+            </button>
+          </div>
+
+          <div class="mt-3 d-grid gap-2">
+            <a href="daftar.html" class="mobile-sb-cta-primary">
+              <i class="bi bi-box-arrow-in-right"></i> Daftar Kader
+            </a>
+            <a href="#kegiatan" class="mobile-sb-cta-secondary" data-sb-link="true">
+              <i class="bi bi-calendar-check"></i> Agenda Dakwah
+            </a>
+          </div>
+        </div>
+
+        <div class="mobile-sidebar-footer">
+          <div class="mobile-sb-socials">
+            <a href="#hubungi-kami" class="mobile-sb-soc-btn" data-sb-link="true" title="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#hubungi-kami" class="mobile-sb-soc-btn" data-sb-link="true" title="Twitter / X"><i class="bi bi-twitter-x"></i></a>
+            <a href="#hubungi-kami" class="mobile-sb-soc-btn" data-sb-link="true" title="YouTube"><i class="bi bi-youtube"></i></a>
+            <a href="#hubungi-kami" class="mobile-sb-soc-btn" data-sb-link="true" title="Instagram"><i class="bi bi-instagram"></i></a>
+          </div>
+          <div class="small text-secondary" style="font-size: 0.72rem;">
+            &copy; 2026 LDK Al-Izzah &bull; Menguatkan Ukhuwah <span style="color: #E11D48;">&#10084;</span>
+          </div>
+        </div>
+      </aside>
       </div>
 
       <main class="container py-3 py-md-5" id="beranda">
@@ -2112,6 +2651,22 @@
       }, (err) => {
         console.warn("Firestore read kegiatan_ldk:", err);
       });
+
+      const qGaleri = query(collection(db, "galeri_kabinet_ldk"), orderBy("dibuatPada", "desc"));
+      onSnapshot(qGaleri, (snapshot) => {
+        const remoteGaleri = [];
+        snapshot.forEach((docSnap) => {
+          remoteGaleri.push({
+            id: docSnap.id,
+            ...docSnap.data()
+          });
+        });
+        if (typeof window.setRemoteGaleriAlbums === "function") {
+          window.setRemoteGaleriAlbums(remoteGaleri);
+        }
+      }, (err) => {
+        console.warn("Firestore read galeri_kabinet_ldk:", err);
+      });
     } catch (err) {
       console.warn("Firebase init fallback:", err);
     }
@@ -2406,9 +2961,12 @@
       }
     };
 
-    const galeriAlbumsData = [
+    const defaultGaleriAlbumsData = [
       {
-        id: "gal-1",
+        id: "gal-shafwah-2026",
+        kabinetNama: "Kabinet Shafwah Ar-Risalah",
+        kabinetPeriode: "Periode 2026",
+        kabinetLogo: "ShafwahArRisalah.jpg",
         dateLabel: "🗓️ Pelantikan & Rapat Kerja Pengurus • UIN Sumatera Utara",
         title: "Pelantikan Pengurus & Rapat Kerja UKM LDK Al-Izzah UIN SU ✨",
         desc: "Momentum pengukuhan amanah kepengurusan dan penyelarasan program kerja strategis dakwah kampus bersama jajaran pembina dan pengurus periode aktif.",
@@ -2428,6 +2986,18 @@
         highlightSub: "Menguatkan Ukhuwah dan Langkah Dakwah Kampus UIN Sumatera Utara"
       }
     ];
+
+    let galeriAlbumsData = [...defaultGaleriAlbumsData];
+    const expandedGaleriCards = {};
+
+    window.setRemoteGaleriAlbums = function (remoteList) {
+      if (Array.isArray(remoteList) && remoteList.length > 0) {
+        galeriAlbumsData = [...remoteList, ...defaultGaleriAlbumsData];
+      } else {
+        galeriAlbumsData = [...defaultGaleriAlbumsData];
+      }
+      renderHomeGaleri();
+    };
 
     const lightboxModalInstance = new bootstrap.Modal(document.getElementById("galleryLightboxModal"));
 
@@ -2583,40 +3153,95 @@
       const stage = document.getElementById("homeGalleryStage");
       if (!stage) return;
 
-      stage.innerHTML = galeriAlbumsData.map((alb) => `
-        <div class="gallery-album-card mb-0">
-          <div class="gallery-album-bar">
-            <span>${alb.dateLabel}</span>
-            <span>🖼️ ${alb.thumbs.length + 1} Gambar</span>
-          </div>
-          <div class="gallery-album-body">
-            <h3 class="h5 fw-bold mb-1" style="color: var(--teal-deep);">${alb.title}</h3>
-            <p class="small text-secondary mb-3" style="line-height: 1.75;">${alb.desc}</p>
+      stage.innerHTML = galeriAlbumsData.map((alb, cardIdx) => {
+        const thumbs = Array.isArray(alb.thumbs) ? alb.thumbs : [];
+        const totalImages = thumbs.length + 1;
+        const previewCount = 3;
+        const initialThumbs = thumbs.slice(0, previewCount);
+        const hiddenThumbs = thumbs.slice(previewCount);
+        const isExpanded = Boolean(expandedGaleriCards[alb.id]);
+        const kabinetNama = alb.kabinetNama || "Kabinet Shafwah Ar-Risalah";
+        const kabinetPeriode = alb.kabinetPeriode || "Periode Aktif";
+        const kabinetLogo = alb.kabinetLogo || "ShafwahArRisalah.jpg";
 
-            <div class="gallery-hero-shot mb-3" onclick="openGalleryLightbox('${alb.heroImg}', '${alb.title}', 'Foto Utama • ${alb.title}')">
-              <img src="${alb.heroImg}" alt="${alb.title}" onerror="this.onerror=null;this.src='LDK.jpg'" />
-              <span class="gallery-zoom-badge">🔍 Perbesar Foto</span>
+        return `
+          <div class="gallery-album-card ${cardIdx < galeriAlbumsData.length - 1 ? "mb-4 mb-md-5" : "mb-0"}">
+            <div class="gallery-album-bar">
+              <span>${alb.dateLabel || "🗓️ Dokumentasi Kabinet LDK Al-Izzah"}</span>
+              <span>🖼️ ${totalImages} Dokumentasi</span>
             </div>
 
-            <div class="row g-2 g-sm-3">
-              ${alb.thumbs.map((th) => `
-                <div class="col-6 col-md-4">
-                  <div class="gallery-thumb-tile" onclick="openGalleryLightbox('${th.img}', '${alb.title}', '${th.caption}')">
-                    <img src="${th.img}" alt="${th.caption}" onerror="this.onerror=null;this.src='LDK.jpg'" />
-                    <span class="gallery-zoom-badge">🔍 Lihat</span>
-                  </div>
+            <div class="gallery-cabinet-header">
+              <div class="gallery-cabinet-identity">
+                <div class="gallery-cabinet-logo">
+                  <img src="${kabinetLogo}" alt="Logo ${kabinetNama}" onerror="this.onerror=null;this.src='LDK.jpg'" />
                 </div>
-              `).join("")}
+                <div>
+                  <div class="gallery-cabinet-kicker">🏛️ Identitas Kabinet • ${kabinetPeriode}</div>
+                  <div class="gallery-cabinet-title">${kabinetNama}</div>
+                </div>
+              </div>
+              <span class="soft-badge badge-gold">✨ Arsip Dokumentasi Kabinet</span>
             </div>
 
-            <div class="gallery-highlight-banner">
-              <span class="soft-badge badge-gold mb-2">✨ Sorotan Album</span>
-              <h4 class="h5 fw-bold mb-1">${alb.highlightTitle}</h4>
-              <p class="small mb-0" style="opacity: 0.92;">${alb.highlightSub}</p>
+            <div class="gallery-album-body">
+              <h3 class="h5 fw-bold mb-1" style="color: var(--teal-deep);">${alb.title}</h3>
+              <p class="small text-secondary mb-3" style="line-height: 1.75;">${alb.desc}</p>
+
+              <div class="gallery-hero-shot mb-3" onclick="openGalleryLightbox('${alb.heroImg}', '${kabinetNama} • ${alb.title}', 'Foto Utama • ${alb.title}')">
+                <img src="${alb.heroImg}" alt="${alb.title}" onerror="this.onerror=null;this.src='LDK.jpg'" />
+                <span class="gallery-zoom-badge">🔍 Perbesar Foto</span>
+              </div>
+
+              <div class="row g-2 g-sm-3">
+                ${initialThumbs.map((th) => `
+                  <div class="col-6 col-md-4">
+                    <div class="gallery-thumb-tile" onclick="openGalleryLightbox('${th.img}', '${kabinetNama}', '${th.caption || alb.title}')">
+                      <img src="${th.img}" alt="${th.caption || alb.title}" onerror="this.onerror=null;this.src='LDK.jpg'" />
+                      <span class="gallery-zoom-badge">🔍 Lihat</span>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+
+              ${hiddenThumbs.length > 0 ? `
+                <div class="row g-2 g-sm-3 mt-1 gallery-extra-grid ${isExpanded ? "" : "d-none"}" id="extraGaleri_${alb.id}">
+                  ${hiddenThumbs.map((th) => `
+                    <div class="col-6 col-md-4">
+                      <div class="gallery-thumb-tile" onclick="openGalleryLightbox('${th.img}', '${kabinetNama}', '${th.caption || alb.title}')">
+                        <img src="${th.img}" alt="${th.caption || alb.title}" onerror="this.onerror=null;this.src='LDK.jpg'" />
+                        <span class="gallery-zoom-badge">🔍 Lihat</span>
+                      </div>
+                    </div>
+                  `).join("")}
+                </div>
+
+                <div class="text-center mt-3 pt-1">
+                  <button type="button" class="btn-gallery-expand" data-toggle-galeri="${alb.id}">
+                    ${isExpanded
+                      ? `<i class="bi bi-chevron-up"></i> Sembunyikan Sebagian Galeri`
+                      : `<i class="bi bi-images"></i> Lihat Selengkapnya (+${hiddenThumbs.length} Foto Lainnya)`}
+                  </button>
+                </div>
+              ` : ""}
+
+              <div class="gallery-highlight-banner">
+                <span class="soft-badge badge-gold mb-2">✨ Sorotan ${kabinetNama}</span>
+                <h4 class="h5 fw-bold mb-1">${alb.highlightTitle || `Dokumentasi Lengkap ${kabinetNama} 📸`}</h4>
+                <p class="small mb-0" style="opacity: 0.92;">${alb.highlightSub || "Menguatkan Ukhuwah dan Langkah Dakwah Kampus UIN Sumatera Utara"}</p>
+              </div>
             </div>
           </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
+
+      stage.querySelectorAll("[data-toggle-galeri]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.toggleGaleri;
+          expandedGaleriCards[id] = !expandedGaleriCards[id];
+          renderHomeGaleri();
+        });
+      });
     }
 
     function renderHomeHubungiKami() {
@@ -3086,63 +3711,7 @@
       });
     });
 
-    const defaultEvents = [
-      {
-        id: "default-1",
-        title: "Kelas Proposal & LPJ (Laporan Pertanggung Jawaban)",
-        author: "Nabila Arifa",
-        dept: "Sekretaris Umum",
-        date: "Ahad, 13 Desember 2026 • 20.15 WIB",
-        place: "Google Meet",
-        status: "Terbuka untuk Anggota Pelopor LDK Al-Izzah UINSU",
-        imageUrl: "KelasProposal&Lpj.jpg",
-        desc: "LDK Al-Izzah Gelar Kelas Proposal & Pengisian LPJ, Bekali Kader Susun Administrasi yang Tertib dan Bertanggung Jawab\n\nMedan — Lembaga Dakwah Kampus (LDK) Al-Izzah UIN Sumatera Utara akan menggelar Kelas Proposal & Pengisian LPJ pada Ahad, 13 Desember 2026 pukul 20.15 WIB hingga selesai melalui Google Meet.\n\nKegiatan ini menghadirkan Nabila Arifa selaku Sekretaris Umum 2026 sebagai pemateri. Melalui Kelas Proposal & Pengisian LPJ, peserta diajak untuk meningkatkan pemahaman dan keterampilan dalam menyusun proposal kegiatan serta membuat Laporan Pertanggungjawaban (LPJ) sebagai bagian penting dari tata kelola organisasi yang tertib, terarah, dan bertanggung jawab.\n\nKelas LPJ (Laporan Pertanggungjawaban) adalah kegiatan pelatihan atau pembekalan teknis yang diadakan untuk memberi arahan kepada para Anggota Pelopor dalam menyusun, mengelola, hingga mempresentasikan laporan akhir program kerja kepengurusan.\n\nSementara itu, Kelas Proposal adalah kelas yang dilaksanakan untuk mengupas isi dalam proposal. Proposal sendiri adalah rancangan tertulis suatu kegiatan yang menjadi pedoman pelaksanaan, dasar memperoleh persetujuan, serta bentuk pertanggungjawaban organisasi.\n\nOrganisasi yang baik bukan hanya tentang merancang dan melaksanakan kegiatan, tetapi juga tentang bagaimana setiap prosesnya dipersiapkan dan dipertanggungjawabkan dengan baik. Oleh karena itu, LDK Al-Izzah mengajak seluruh kader untuk hadir, belajar, dan bertumbuh bersama.\n\nMelalui kegiatan ini, LDK Al-Izzah berharap kader yang berkualitas tidak hanya mampu menjalankan amanah, tetapi juga memahami bagaimana merencanakan dan mempertanggungjawabkannya, sesuai dengan semangat 'Menguatkan Ukhuwah, Menghidupkan Risalah.'"
-      },
-      {
-        id: "default-2",
-        title: "Penyaluran Program NBG (Nasi Berkah Gratis)",
-        author: "Ramadhan Putra",
-        dept: "Humas & Jaringan",
-        date: "Jumat, 11 Desember 2026 • 16.00 WIB",
-        place: "Masjid Ulul Albab, Kampus 1 UIN Sutomo",
-        status: "Terbuka untuk Umum",
-        imageUrl: "NBG.jpg",
-        desc: "LDK Al-Izzah Salurkan Program Berbagi di UIN Sutomo, Wujud Komitmen Membangun Kampus Madani\n\nMedan — Lembaga Dakwah Kampus (LDK) Al-Izzah UIN Sumatera Utara kembali melaksanakan program berbagi berupa penyaluran nasi dan minuman kepada sivitas akademika di UIN Sutomo. Kegiatan tersebut berlangsung dengan lancar sebagai bagian dari komitmen LDK Al-Izzah dalam mewujudkan kampus Madani melalui aksi nyata kepedulian dan kebermanfaatan.\n\nProgram berbagi yang dilaksanakan melalui Departemen Humas dan Jaringan di bawah kepemimpinan Ramadhan Putra ini merupakan bagian dari inisiatif MBGI yang telah menjangkau tiga kampus di lingkungan UIN Sumatera Utara, yakni UIN Sopancing, UIN Sutuntungan, dan UIN Sutomo.\n\nLDK Al-Izzah juga merencanakan penyaluran berikutnya yang akan kembali dilaksanakan di UIN Sutomo sebagai tahap akhir dari rangkaian program berbagi tersebut.\n\nDalam pelaksanaannya, LDK Al-Izzah mengajak seluruh sivitas akademika dan elemen kampus UIN Sumatera Utara untuk turut memberikan dukungan terhadap kegiatan berbagi sebagai upaya menumbuhkan semangat solidaritas, kepedulian sosial, dan nilai-nilai kebaikan di lingkungan kampus.\n\nMelalui program ini, LDK Al-Izzah berharap kegiatan berbagi dapat terus memberikan manfaat bagi masyarakat kampus serta menjadi bagian dari upaya membangun lingkungan akademik yang penuh keberkahan.\n\nLDK Al-Izzah berharap Allah SWT senantiasa memberikan keberkahan atas setiap ikhtiar dan kegiatan yang menghadirkan manfaat bagi sesama."
-      },
-      {
-        id: "default-3",
-        title: "Forum Muslimah & Penguatan Peran Keakhwatan",
-        author: "Nabila Arifa",
-        dept: "Departemen Keakhwatan",
-        date: "Jumat • 13.33 WIB",
-        place: "Ruang Pembinaan Akhwat UINSU",
-        status: "Khusus Muslimah",
-        imageUrl: "LDK.jpg",
-        desc: "Agenda pembinaan ruhiyah, ukhuwah, dan pengembangan kapasitas muslimah kampus dalam menumbuhkan keteladanan, kepedulian sosial, serta peran strategis di kampus maupun masyarakat."
-      },
-      {
-        id: "default-4",
-        title: "Kolaborasi LDF & Pengabdian Dakwah Sosial",
-        author: "Ramadhan Putra",
-        dept: "Humas & Jaringan LDF",
-        date: "Ahad • 09.00 WIB",
-        place: "Simpul LDF Fakultas UINSU",
-        status: "Terbuka untuk Simpul LDF",
-        imageUrl: "LDK.jpg",
-        desc: "Sinergi program kerja bersama simpul LDF fakultas dan mitra komunitas melalui kegiatan bakti sosial, edukasi, serta penguatan ukhuwah lintas fakultas di UIN Sumatera Utara."
-      },
-      {
-        id: "default-5",
-        title: "Kajian Rutin Tsaqofah Islamiyah & Bedah Pemikiran",
-        author: "Tim Media LDK Al-Izzah",
-        dept: "Departemen Kajian",
-        date: "Rabu • 16.30 WIB",
-        place: "Masjid Kampus UIN Sumatera Utara",
-        status: "Terbuka untuk Mahasiswa",
-        imageUrl: "LDK.jpg",
-        desc: "Diskusi mendalam mengenai wawasan keislaman, tantangan generasi muda Muslim di era digital, serta penguatan kapasitas intelektual kader dakwah kampus."
-      }
-    ];
+    const defaultEvents = [];
 
     let eventsData = [...defaultEvents];
     let activeAuthor = "Semua Penulis";
@@ -3206,6 +3775,105 @@
       `).join("");
     }
 
+
+    let articleSlideIndex = 0;
+    let articleSlideList = [];
+    let articleAutoSlideTimer = null;
+
+    function getEventImages(ev) {
+      if (Array.isArray(ev.images) && ev.images.length > 0) {
+        return ev.images.filter(Boolean);
+      }
+      return [ev.imageUrl || "LDK.jpg"];
+    }
+
+    function updateArticleSlidePosition() {
+      const track = document.getElementById("articleSliderTrack");
+      const counter = document.getElementById("articleSliderCounter");
+      const thumbs = document.querySelectorAll("#articleSliderThumbs .article-thumb-dot");
+      if (!track || articleSlideList.length === 0) return;
+
+      track.style.transform = `translateX(-${articleSlideIndex * 100}%)`;
+      if (counter) {
+        counter.textContent = `📸 ${articleSlideIndex + 1} / ${articleSlideList.length}`;
+      }
+      thumbs.forEach((btn, idx) => {
+        btn.classList.toggle("active", idx === articleSlideIndex);
+      });
+    }
+
+    function startArticleAutoSlide() {
+      clearInterval(articleAutoSlideTimer);
+      if (articleSlideList.length <= 1) return;
+      articleAutoSlideTimer = setInterval(() => {
+        articleSlideIndex = (articleSlideIndex + 1) % articleSlideList.length;
+        updateArticleSlidePosition();
+      }, 3800);
+    }
+
+    function setupArticleSlides(ev, dept, judul) {
+      articleSlideList = getEventImages(ev);
+      articleSlideIndex = 0;
+
+      const trackEl = document.getElementById("articleSliderTrack");
+      const thumbsEl = document.getElementById("articleSliderThumbs");
+      const prevBtn = document.getElementById("articleSlidePrev");
+      const nextBtn = document.getElementById("articleSlideNext");
+      const counterEl = document.getElementById("articleSliderCounter");
+
+      trackEl.innerHTML = articleSlideList.map((src, idx) => `
+        <div class="article-slide-item" data-zoom-idx="${idx}">
+          <img src="${src}" alt="${judul} - Foto ${idx + 1}" onerror="this.onerror=null;this.src='LDK.jpg'" />
+        </div>
+      `).join("");
+
+      trackEl.querySelectorAll("[data-zoom-idx]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const i = Number(el.dataset.zoomIdx);
+          openGalleryLightbox(articleSlideList[i], dept, `${judul} (Foto ${i + 1}/${articleSlideList.length})`);
+        });
+      });
+
+      const hasMultiple = articleSlideList.length > 1;
+      prevBtn.classList.toggle("d-none", !hasMultiple);
+      nextBtn.classList.toggle("d-none", !hasMultiple);
+      counterEl.classList.toggle("d-none", !hasMultiple);
+      thumbsEl.classList.toggle("d-none", !hasMultiple);
+
+      if (hasMultiple) {
+        thumbsEl.innerHTML = articleSlideList.map((src, idx) => `
+          <button type="button" class="article-thumb-dot ${idx === 0 ? "active" : ""}" data-thumb-idx="${idx}">
+            <img src="${src}" alt="Thumb ${idx + 1}" onerror="this.onerror=null;this.src='LDK.jpg'" />
+          </button>
+        `).join("");
+
+        thumbsEl.querySelectorAll("[data-thumb-idx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            articleSlideIndex = Number(btn.dataset.thumbIdx);
+            updateArticleSlidePosition();
+            startArticleAutoSlide();
+          });
+        });
+      } else {
+        thumbsEl.innerHTML = "";
+      }
+
+      prevBtn.onclick = () => {
+        articleSlideIndex = (articleSlideIndex - 1 + articleSlideList.length) % articleSlideList.length;
+        updateArticleSlidePosition();
+        startArticleAutoSlide();
+      };
+
+      nextBtn.onclick = () => {
+        articleSlideIndex = (articleSlideIndex + 1) % articleSlideList.length;
+        updateArticleSlidePosition();
+        startArticleAutoSlide();
+      };
+
+      updateArticleSlidePosition();
+      startArticleAutoSlide();
+    }
+
     function openEventDetail(eventId) {
       const ev = eventsData.find((item) => item.id === eventId);
       if (!ev) return;
@@ -3230,15 +3898,9 @@
         heroBg.src = imgUrl;
         heroBg.onerror = () => { heroBg.onerror = null; heroBg.src = "LDK.jpg"; };
       }
-      const mainImg = document.getElementById("articleMainImg");
-      mainImg.src = imgUrl;
-      mainImg.alt = judul;
-      mainImg.onerror = () => { mainImg.onerror = null; mainImg.src = "LDK.jpg"; };
 
       document.getElementById("articleMainCaption").textContent = `${judul} • ${lokasi} (${tgl})`;
-      document.getElementById("articleMainPhotoFrame").onclick = () => {
-        openGalleryLightbox(imgUrl, dept, judul);
-      };
+      setupArticleSlides(ev, dept, judul);
 
       document.getElementById("articleProseBody").innerHTML = formatArticleParagraphs(ev.desc || "");
 
@@ -3478,13 +4140,23 @@
 
       if (filtered.length === 0) {
         featuredContainer.innerHTML = "";
+        const isCompletelyEmpty = eventsData.length === 0;
         grid.innerHTML = `
           <div class="col-12">
             <div class="glass-card p-4 p-md-5 text-center">
               <div class="tab-content-layer">
-                <div class="fs-2 mb-2">🔎</div>
-                <h3 class="h5 fw-bold" style="color: var(--teal-deep);">Kegiatan atau Berita Tidak Ditemukan</h3>
-                <p class="small text-secondary mb-0">Coba ubah filter penulis atau kata kunci pencarian lain.</p>
+                <div class="fs-2 mb-2">${isCompletelyEmpty ? "📰" : "🔎"}</div>
+                <h3 class="h5 fw-bold" style="color: var(--teal-deep);">
+                  ${isCompletelyEmpty ? "Belum Ada Publikasi Berita atau Kegiatan" : "Kegiatan atau Berita Tidak Ditemukan"}
+                </h3>
+                <p class="small text-secondary mb-3">
+                  ${isCompletelyEmpty
+                    ? "Seluruh publikasi berita dan agenda dikelola secara terpusat melalui Panel Admin."
+                    : "Coba ubah filter penulis atau kata kunci pencarian lain."}
+                </p>
+                ${isCompletelyEmpty
+                  ? `<a href="admin.html" class="btn btn-sage btn-sm px-4">⚙️ Kelola Berita di Panel Admin</a>`
+                  : ""}
               </div>
             </div>
           </div>
@@ -3500,7 +4172,7 @@
       const paged = filtered.slice(start, start + homePerPage);
 
       const [featured, ...restEvents] = paged;
-      const featuredImg = featured.imageUrl || "LDK.jpg";
+      const featuredImg = getEventImages(featured)[0];
       const featuredAuthor = getPenulisEvent(featured);
       const featuredExcerpt = (featured.desc || "").replace(/<br\s*\/?>/gi, " ");
 
@@ -3544,7 +4216,7 @@
       `;
 
       grid.innerHTML = restEvents.map((ev) => {
-        const imgUrl = ev.imageUrl || "LDK.jpg";
+        const imgUrl = getEventImages(ev)[0];
         const penulis = getPenulisEvent(ev);
         const cleanDesc = (ev.desc || "").replace(/<br\s*\/?>/gi, " ");
         return `
@@ -3662,6 +4334,74 @@
       homePage = 1;
       renderEvents();
     });
+
+
+    (function initMobileSidebar() {
+      const openBtn = document.getElementById("openMobileSidebarBtn");
+      const closeBtn = document.getElementById("closeMobileSidebarBtn");
+      const sidebar = document.getElementById("mobileNavSidebar");
+      const backdrop = document.getElementById("mobileSidebarBackdrop");
+
+      if (!openBtn || !sidebar || !backdrop) return;
+
+      function openSidebar() {
+        sidebar.classList.add("is-open");
+        backdrop.classList.add("is-open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeSidebar() {
+        sidebar.classList.remove("is-open");
+        backdrop.classList.remove("is-open");
+        document.body.style.overflow = "";
+      }
+
+      openBtn.addEventListener("click", openSidebar);
+      closeBtn?.addEventListener("click", closeSidebar);
+      backdrop.addEventListener("click", closeSidebar);
+
+      function bindAccordion(toggleId, menuId, chevronId) {
+        const tBtn = document.getElementById(toggleId);
+        const menu = document.getElementById(menuId);
+        const chev = document.getElementById(chevronId);
+        if (!tBtn || !menu) return;
+        tBtn.addEventListener("click", () => {
+          const isHidden = menu.classList.toggle("d-none");
+          tBtn.setAttribute("aria-expanded", String(!isHidden));
+          if (chev) {
+            chev.classList.toggle("bi-chevron-down", isHidden);
+            chev.classList.toggle("bi-chevron-up", !isHidden);
+          }
+        });
+      }
+
+      bindAccordion("mobileSbTentangToggle", "mobileSbTentangMenu", "mobileSbTentangChevron");
+      bindAccordion("mobileSbLainnyaToggle", "mobileSbLainnyaMenu", "mobileSbLainnyaChevron");
+
+      sidebar.querySelectorAll("[data-sb-link='true']").forEach((link) => {
+        link.addEventListener("click", (e) => {
+          const href = link.getAttribute("href");
+          closeSidebar();
+          if (href && href.startsWith("#")) {
+            closeArticleDetailToHome(href);
+            e.preventDefault();
+          }
+        });
+      });
+
+      document.getElementById("mobileSbStrukturLink")?.addEventListener("click", (e) => {
+        e.preventDefault();
+        closeSidebar();
+        closeArticleDetailToHome("#struktur-pengurus");
+        tampilkanStrukturPengurusDariHeader(e);
+      });
+
+      document.getElementById("mobileSbExitBtn")?.addEventListener("click", () => {
+        closeSidebar();
+        sessionStorage.setItem("ldk_exit_orbit", "1");
+        window.location.href = "masuk.html";
+      });
+    })();
 
     renderTab("perkenalan");
     renderAuthorFilterBar();
