@@ -145,41 +145,26 @@
   </style>
 </head>
 <body>
-  <!-- Gate Masuk Admin (Firebase Auth + PIN SHA-256) -->
+  <!-- Gate Masuk Admin (Firebase Auth Email & Password) -->
   <div id="pinGate" class="pin-gate">
     <div class="admin-card p-4 p-md-5 text-center" style="max-width: 430px; width: 100%;">
       <img src="LDK.jpg" alt="Logo LDK Al-Izzah" class="mb-3" style="height: 68px; width: auto; border-radius: 10px;" />
       <h2 class="h4 fw-bold mb-1">Panel Admin LDK Al-Izzah</h2>
-      <p class="small text-secondary mb-3">Masuk memakai akun Firebase Auth atau PIN akses admin</p>
-
-      <div class="d-flex justify-content-center gap-2 mb-3">
-        <button type="button" class="btn btn-mint-soft btn-sm active" id="authModeBtnEmail">
-          <i class="bi bi-envelope-lock me-1"></i> Akun Firebase
-        </button>
-        <button type="button" class="btn btn-mint-soft btn-sm" id="authModeBtnPin">
-          <i class="bi bi-shield-lock me-1"></i> PIN Admin
-        </button>
-      </div>
+      <p class="small text-secondary mb-3">Masuk memakai akun email &amp; password admin</p>
 
       <!-- Form Login Email & Password Firebase Auth -->
       <form id="firebaseAuthForm">
         <div class="mb-2 text-start">
           <label for="authEmailInput" class="form-label small fw-bold mb-1">Email Admin</label>
-          <input type="email" id="authEmailInput" class="form-control" placeholder="admin@ldkalizzah.ac.id" autocomplete="username" required />
+          <input type="email" id="authEmailInput" class="form-control" placeholder="Masukkan email admin" autocomplete="username" required />
         </div>
         <div class="mb-3 text-start">
           <label for="authPasswordInput" class="form-label small fw-bold mb-1">Password</label>
           <input type="password" id="authPasswordInput" class="form-control" placeholder="Masukkan password akun" autocomplete="current-password" required />
         </div>
         <button type="submit" class="btn btn-sage w-100" id="firebaseLoginSubmitBtn">
-          <i class="bi bi-box-arrow-in-right me-1"></i> Masuk dengan Firebase Auth
+          <i class="bi bi-box-arrow-in-right me-1"></i> Masuk
         </button>
-      </form>
-
-      <!-- Form Login PIN SHA-256 -->
-      <form id="pinForm" class="d-none">
-        <input type="password" id="pinInput" class="form-control text-center mb-3" placeholder="Masukkan PIN akses admin" autocomplete="off" required />
-        <button type="submit" class="btn btn-sage w-100">Masuk dengan PIN</button>
       </form>
 
       <div id="pinError" class="text-danger small fw-bold mt-2 d-none">Kredensial salah, silakan coba lagi.</div>
@@ -542,42 +527,20 @@
     }
 
     // =========================================================
-    // GATE MASUK: FIREBASE AUTH (EMAIL/PASSWORD) & PIN SHA-256
+    // GATE MASUK: FIREBASE AUTH (EMAIL/PASSWORD)
     // =========================================================
     const pinGate = document.getElementById("pinGate");
     const pinError = document.getElementById("pinError");
-    const authModeBtnEmail = document.getElementById("authModeBtnEmail");
-    const authModeBtnPin = document.getElementById("authModeBtnPin");
     const firebaseAuthForm = document.getElementById("firebaseAuthForm");
-    const pinForm = document.getElementById("pinForm");
     const adminSessionStatus = document.getElementById("adminSessionStatus");
-
-    authModeBtnEmail.addEventListener("click", () => {
-      authModeBtnEmail.classList.add("active");
-      authModeBtnPin.classList.remove("active");
-      firebaseAuthForm.classList.remove("d-none");
-      pinForm.classList.add("d-none");
-      pinError.classList.add("d-none");
-    });
-
-    authModeBtnPin.addEventListener("click", () => {
-      authModeBtnPin.classList.add("active");
-      authModeBtnEmail.classList.remove("active");
-      pinForm.classList.remove("d-none");
-      firebaseAuthForm.classList.add("d-none");
-      pinError.classList.add("d-none");
-    });
 
     function syncGateVisibility() {
       const hasFirebaseUser = Boolean(auth.currentUser);
-      const hasPinSession = sessionStorage.getItem("ldk_admin_unlocked") === "1";
 
-      if (hasFirebaseUser || hasPinSession) {
+      if (hasFirebaseUser) {
         pinGate.classList.add("d-none");
         pinError.classList.add("d-none");
-        adminSessionStatus.textContent = hasFirebaseUser
-          ? `Login: ${auth.currentUser.email}`
-          : "UKM LDK Al-Izzah UIN Sumatera Utara • Sesi PIN";
+        adminSessionStatus.textContent = `Login: ${auth.currentUser.email}`;
       } else {
         pinGate.classList.remove("d-none");
         adminSessionStatus.textContent = "UKM LDK Al-Izzah UIN Sumatera Utara";
@@ -605,43 +568,12 @@
         syncGateVisibility();
       } catch (err) {
         pinError.textContent = err?.code === "auth/invalid-credential"
-          ? "Email atau password Firebase Auth salah."
-          : (err?.message || "Gagal login Firebase Auth.");
+          ? "Email atau password salah."
+          : (err?.message || "Gagal login.");
         pinError.classList.remove("d-none");
       } finally {
         submitBtn.disabled = false;
-        submitBtn.innerHTML = `<i class="bi bi-box-arrow-in-right me-1"></i> Masuk dengan Firebase Auth`;
-      }
-    });
-
-    async function hashPinSha256(plainText) {
-      if (!window.crypto || !window.crypto.subtle) {
-        throw new Error("Akses Web Crypto membutuhkan koneksi aman (https:// atau localhost).");
-      }
-      const encoded = new TextEncoder().encode(plainText);
-      const hashBuffer = await window.crypto.subtle.digest("SHA-256", encoded);
-      const hashArray = Array.from(new Uint8Array(hashBuffer));
-      return hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
-    }
-
-    const EXPECTED_PIN_HASH = "7e0f79da4bb590a2a9c00201f361533f90b34db3ed17a3688fe0c6a4a12c387f";
-
-    pinForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const inputEl = document.getElementById("pinInput");
-      try {
-        const inputHash = await hashPinSha256(inputEl.value.trim());
-        if (inputHash === EXPECTED_PIN_HASH) {
-          sessionStorage.setItem("ldk_admin_unlocked", "1");
-          inputEl.value = "";
-          syncGateVisibility();
-        } else {
-          pinError.textContent = "PIN salah, silakan coba lagi.";
-          pinError.classList.remove("d-none");
-        }
-      } catch (err) {
-        pinError.textContent = err.message || "Gagal memverifikasi PIN.";
-        pinError.classList.remove("d-none");
+        submitBtn.innerHTML = `<i class="bi bi-box-arrow-in-right me-1"></i> Masuk`;
       }
     });
 
@@ -654,7 +586,6 @@
           // Abaikan error signOut bila sesi lokal
         }
       }
-      document.getElementById("pinInput").value = "";
       document.getElementById("authPasswordInput").value = "";
       syncGateVisibility();
     });
@@ -827,6 +758,10 @@
       cachedPengurus = [];
       snap.forEach((d) => cachedPengurus.push({ id: d.id, ...d.data() }));
       renderPengurusTable();
+    }, (err) => {
+      console.error("Error snapshot kepengurusan_ldk:", err);
+      document.getElementById("pengurusTableBody").innerHTML =
+        `<tr><td colspan="4" class="text-center text-danger py-3 small">Gagal memuat pengurus: ${err.message || err}</td></tr>`;
     });
 
     // =========================================================
@@ -977,6 +912,10 @@
       cachedItems = [];
       snap.forEach((d) => cachedItems.push({ id: d.id, ...d.data() }));
       renderAdminTable();
+    }, (err) => {
+      console.error("Error snapshot kegiatan_ldk:", err);
+      document.getElementById("adminTableBody").innerHTML =
+        `<tr><td colspan="4" class="text-center text-danger py-3 small">Gagal memuat konten: ${err.message || err}</td></tr>`;
     });
 
     // =========================================================
@@ -1093,12 +1032,17 @@
       listUtama = [];
       snap.forEach((d) => listUtama.push({ id: d.id, ...d.data() }));
       mergeAndRenderKader();
+    }, (err) => {
+      console.error("Error snapshot pendaftaran_kader:", err);
+      showAlert("Akses pendaftaran_kader terkendala: " + (err.message || err));
     });
 
     onSnapshot(query(colKaderLama, orderBy("dibuatPada", "desc")), (snap) => {
       listLama = [];
       snap.forEach((d) => listLama.push({ id: d.id, ...d.data() }));
       mergeAndRenderKader();
+    }, (err) => {
+      console.error("Error snapshot pendaftar_kader:", err);
     });
   </script>
 </body>
