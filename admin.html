@@ -235,7 +235,7 @@
       <div class="d-flex align-items-center gap-2">
         <img src="LDK.jpg" alt="Logo LDK" style="height: 40px; width: auto; border-radius: 8px;" />
         <div>
-          <div class="fw-bold lh-1">Dashboard Manajemen Dokumentasi Kepengurusan, Berita &amp; Kader</div>
+          <div class="fw-bold lh-1">Dashboard CRUD Kepengurusan, Konten &amp; Kader</div>
           <small class="text-secondary fw-semibold" id="adminSessionStatus">UKM LDK Al-Izzah UIN Sumatera Utara</small>
         </div>
       </div>
@@ -285,15 +285,8 @@
 
             <div class="row g-2 mb-3">
               <div class="col-sm-6">
-                <label for="fCategory" class="form-label fw-bold small">Kategori</label>
-                <select class="form-select" id="fCategory" required>
-                  <option value="Kaderisasi">Kaderisasi</option>
-                  <option value="Kajian & Pelatihan">Kajian &amp; Pelatihan</option>
-                  <option value="Keakhwatan">Keakhwatan</option>
-                  <option value="Humas & Jaringan">Humas &amp; Jaringan</option>
-                  <option value="Dana & Usaha">Dana &amp; Usaha</option>
-                  <option value="Berita">Berita</option>
-                </select>
+                <label for="fPenulis" class="form-label fw-bold small">Penulis</label>
+                <input type="text" class="form-control" id="fPenulis" placeholder="Nama penulis..." required />
               </div>
               <div class="col-sm-6">
                 <label for="fStatus" class="form-label fw-bold small">Status</label>
@@ -335,7 +328,7 @@
             </div>
 
             <button type="submit" class="btn btn-sage w-100" id="saveContentBtn">
-              <i class="bi bi-cloud-arrow-up-fill me-1"></i> Simpan &amp; Publikasikan
+              <i class="bi bi-cloud-arrow-up-fill me-1"></i> Simpan &amp; Publikasikan ke index.html
             </button>
           </form>
         </div>
@@ -346,13 +339,13 @@
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
             <div>
               <h3 class="h5 fw-bold m-0">Daftar Kegiatan, Artikel &amp; Berita</h3>
-              <small class="text-secondary">Semua perubahan langsung muncul di halaman utama.</small>
+              <small class="text-secondary">Semua perubahan langsung muncul di halaman utama (index.html).</small>
             </div>
             <span class="soft-badge" id="totalCountBadge">0 Konten</span>
           </div>
 
           <div class="mb-3">
-            <input type="text" id="adminSearchInput" class="form-control" placeholder="Cari judul, kategori, atau lokasi..." />
+            <input type="text" id="adminSearchInput" class="form-control" placeholder="Cari judul, penulis, atau lokasi..." />
           </div>
 
           <div class="table-responsive">
@@ -361,7 +354,7 @@
                 <tr class="small text-secondary">
                   <th>Flyer</th>
                   <th>Judul &amp; Detail</th>
-                  <th>Kategori</th>
+                  <th>Penulis</th>
                   <th class="text-end">Aksi CRUD</th>
                 </tr>
               </thead>
@@ -867,6 +860,7 @@
       editDocIdEl.value = "";
       currentImageList = [];
       renderMultiImagePreviews();
+      if (document.getElementById("fPenulis")) document.getElementById("fPenulis").value = "";
       document.getElementById("fDept").value = "LDK Al-Izzah UINSU";
       document.getElementById("fStatus").value = "Terbuka untuk Mahasiswa";
       formModeBadge.innerHTML = `<i class="bi bi-plus-circle-fill"></i> Create • Tambah Konten`;
@@ -882,7 +876,8 @@
       const finalImages = currentImageList.length > 0 ? currentImageList : ["LDK.jpg"];
       const payload = {
         title: document.getElementById("fTitle").value.trim(),
-        category: document.getElementById("fCategory").value,
+        penulis: document.getElementById("fPenulis").value.trim(),
+        category: document.getElementById("fPenulis").value.trim(),
         status: document.getElementById("fStatus").value.trim(),
         date: document.getElementById("fDate").value.trim(),
         place: document.getElementById("fPlace").value.trim(),
@@ -921,7 +916,7 @@
       const list = cachedItems.filter((item) =>
         !kw ||
         (item.title || "").toLowerCase().includes(kw) ||
-        (item.category || "").toLowerCase().includes(kw) ||
+        (item.penulis || item.category || "").toLowerCase().includes(kw) ||
         (item.place || "").toLowerCase().includes(kw)
       );
 
@@ -939,7 +934,7 @@
             <div class="fw-bold small">${item.title}</div>
             <div class="text-secondary" style="font-size: 0.74rem;">${item.date} • ${item.place}</div>
           </td>
-          <td><span class="soft-badge" style="font-size: 0.7rem;">${item.category}</span></td>
+          <td><span class="soft-badge" style="font-size: 0.7rem;">${item.penulis || item.category || "-"}</span></td>
           <td class="text-end text-nowrap">
             <button type="button" class="btn btn-sm btn-outline-success rounded-pill fw-bold me-1" data-edit="${item.id}">
               <i class="bi bi-pencil-square"></i> Edit
@@ -957,7 +952,7 @@
           if (!target) return;
           editDocIdEl.value = target.id;
           document.getElementById("fTitle").value = target.title || "";
-          document.getElementById("fCategory").value = target.category || "Kaderisasi";
+          document.getElementById("fPenulis").value = target.penulis || target.category || "";
           document.getElementById("fStatus").value = target.status || "";
           document.getElementById("fDate").value = target.date || "";
           document.getElementById("fPlace").value = target.place || "";
@@ -1325,4 +1320,4 @@
     });
   </script>
 </body>
-</html>
+</html
