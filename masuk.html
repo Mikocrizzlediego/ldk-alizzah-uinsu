@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Masuk • UKM LDK Al-Izzah UIN Sumatera Utara</title>
+  <link rel="icon" type="image/jpeg" href="LDK.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
@@ -622,9 +623,11 @@
 
       setTimeout(() => {
         if (mode === "masuk") {
-          window.location.href = "index.html#beranda";
+          sessionStorage.setItem("ldk_entered_from_masuk", "1");
+          window.location.href = "index.html?from=masuk#beranda";
         } else {
           sessionStorage.removeItem("ldk_exit_orbit");
+          sessionStorage.removeItem("ldk_entered_from_masuk");
           orbitOverlay.classList.remove("active");
           document.body.classList.remove("orbit-locked");
           if (splashInner) splashInner.classList.remove("is-hidden");
