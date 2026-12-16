@@ -1867,6 +1867,17 @@
       .filter-pill-btn { font-size: 0.72rem; padding: 5px 11px; }
     }
   </style>
+  <script>
+    (function enforceMasukFirst() {
+      const params = new URLSearchParams(window.location.search);
+      const enteredViaMasuk = params.get("from") === "masuk" || sessionStorage.getItem("ldk_entered_from_masuk") === "1";
+      const hasDirectId = Boolean(params.get("id"));
+      const isExiting = sessionStorage.getItem("ldk_exit_orbit") === "1";
+      if (!enteredViaMasuk && !hasDirectId && !isExiting) {
+        window.location.replace("masuk.html");
+      }
+    })();
+  </script>
 </head>
 <body>
   <div class="vangogh-cosmos" id="vangoghCosmos" aria-hidden="true">
@@ -2678,6 +2689,8 @@
     const exitBtn = document.getElementById("btnExitToSplash");
     if (exitBtn) {
       exitBtn.addEventListener("click", () => {
+        sessionStorage.removeItem("ldk_entered_from_masuk");
+        sessionStorage.removeItem("ldk_entered_from_masuk");
         sessionStorage.setItem("ldk_exit_orbit", "1");
         window.location.href = "masuk.html";
       });
@@ -4467,6 +4480,7 @@
 
       document.getElementById("mobileSbExitBtn")?.addEventListener("click", () => {
         closeSidebar();
+        sessionStorage.removeItem("ldk_entered_from_masuk");
         sessionStorage.setItem("ldk_exit_orbit", "1");
         window.location.href = "masuk.html";
       });
